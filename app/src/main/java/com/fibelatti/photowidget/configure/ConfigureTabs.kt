@@ -1,6 +1,7 @@
 package com.fibelatti.photowidget.configure
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,6 +52,7 @@ inline fun ConfigureTabs(
 
     Column(
         modifier = modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         PrimaryScrollableTabRow(
             selectedTabIndex = selectedTabIndex,
