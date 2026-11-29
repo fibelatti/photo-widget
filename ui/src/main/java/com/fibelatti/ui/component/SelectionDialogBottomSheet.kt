@@ -177,6 +177,7 @@ private fun <T> SelectionDialogLazyListContent(
                 colors = ListItemDefaults.colors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    supportingContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ),
             )
         }
