@@ -254,10 +254,25 @@ private fun PhotoPicker(
     val scheduleMap: Map<String, Time> = (cycleMode as? PhotoWidgetCycleMode.AdvancedSchedule)?.schedule.orEmpty()
     var timePickerPhoto: LocalPhoto? by rememberSaveable { mutableStateOf(null) }
 
-    Box(
+    Column(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.BottomCenter,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        PhotoPickerHeader(
+            pickerButtonText = stringResource(
+                id = when (source) {
+                    PhotoWidgetSource.PHOTOS -> R.string.photo_widget_configure_pick_photo
+                    PhotoWidgetSource.DIRECTORY -> R.string.photo_widget_configure_pick_folder
+                    PhotoWidgetSource.GIF -> R.string.photo_widget_configure_pick_gif
+                },
+            ),
+            onPickFromSourceClick = onPickFromSourceClick,
+            onChangeSourceClick = onChangeSourceClick,
+            showImportPrompt = isImportAvailable && photos.isEmpty() && removedPhotos.isEmpty(),
+            onImportClick = onImportClick,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
         PhotoGrid(
             photos = photos,
             source = source,
@@ -271,22 +286,7 @@ private fun PhotoPicker(
             scheduleMap = scheduleMap,
             onTimeClick = { photo -> timePickerPhoto = photo },
             onTimeLongClick = onClearPhotoTime,
-            contentPadding = PaddingValues(start = 16.dp, top = 68.dp, end = 16.dp, bottom = 240.dp),
-        )
-
-        PhotoPickerHeader(
-            pickerButtonText = stringResource(
-                id = when (source) {
-                    PhotoWidgetSource.PHOTOS -> R.string.photo_widget_configure_pick_photo
-                    PhotoWidgetSource.DIRECTORY -> R.string.photo_widget_configure_pick_folder
-                    PhotoWidgetSource.GIF -> R.string.photo_widget_configure_pick_gif
-                },
-            ),
-            onPickFromSourceClick = onPickFromSourceClick,
-            onChangeSourceClick = onChangeSourceClick,
-            showImportPrompt = isImportAvailable && photos.isEmpty() && removedPhotos.isEmpty(),
-            onImportClick = onImportClick,
-            modifier = Modifier.align(Alignment.TopCenter),
+            contentPadding = PaddingValues(all = 16.dp),
         )
 
         PhotoPickerFooter(
@@ -298,7 +298,7 @@ private fun PhotoPicker(
             aspectRatio = aspectRatio,
             shapeId = shapeId,
             shapeRotation = shapeRotation,
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 
@@ -325,18 +325,7 @@ private fun PhotoPickerHeader(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(
-                brush = Brush.verticalGradient(
-                    colorStops = arrayOf(
-                        0f to MaterialTheme.colorScheme.background,
-                        0.8f to MaterialTheme.colorScheme.background.copy(alpha = 0.95f),
-                        1f to Color.Transparent,
-                    ),
-                ),
-            )
-            .padding(all = 16.dp),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -476,7 +465,9 @@ private fun PhotoGrid(
                     currentPhotos.size,
                     currentPhotos.size,
                 ),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 32.dp),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.labelMedium,
