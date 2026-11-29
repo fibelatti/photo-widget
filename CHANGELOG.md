@@ -7,10 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [v1.50.1] - 2026-11-29
+[v1.50.1]: https://github.com/fibelatti/photo-widget/releases/tag/v1.50.1
+
+### Changed
+
+* Progressive blur at the edges of scrolling lists
+
 ### Fixed
 
 * A crash when duplicating, restoring or importing photos from another widget
 * Creating a backup could fail while widgets were updating
+* Low contrast of option descriptions in selection dialogs
 
 ## [v1.50.0] - 2026-11-23
 [v1.50.0]: https://github.com/fibelatti/photo-widget/releases/tag/v1.50.0

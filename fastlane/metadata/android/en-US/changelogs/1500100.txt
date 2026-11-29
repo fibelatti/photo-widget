@@ -1,0 +1,5 @@
+This version brings the following updates:
+
+* Fix a crash when duplicating, restoring or importing photos
+
+Thanks for using the app!
