@@ -10,5 +10,5 @@ import androidx.navigation3.runtime.NavKey
  */
 @IgnorableReturnValue
 fun <T : NavKey> NavBackStack<T>.popNavKey(): T? {
-    return if (size > 1) removeLastOrNull() else null
+    return ifOrNull(size > 1) { removeLastOrNull() }
 }

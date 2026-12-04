@@ -63,5 +63,5 @@ fun LocalPhoto.getPhotoPath(viewOriginalPhoto: Boolean = false): String? {
  * must not be used as a version for them.
  */
 fun LocalPhoto.getPhotoVersion(viewOriginalPhoto: Boolean = false): Long? {
-    return timestamp.takeIf { getPhotoPath(viewOriginalPhoto = viewOriginalPhoto) == externalUri?.toString() }
+    return ifOrNull(getPhotoPath(viewOriginalPhoto = viewOriginalPhoto) == externalUri?.toString()) { timestamp }
 }

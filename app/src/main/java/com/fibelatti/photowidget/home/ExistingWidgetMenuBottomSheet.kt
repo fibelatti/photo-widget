@@ -87,10 +87,8 @@ fun ExistingWidgetMenuBottomSheet(
         },
         modifier = modifier,
         optionSupportingText = { option ->
-            if (data.canLock && (option == MyWidgetOptions.LOCK || option == MyWidgetOptions.UNLOCK)) {
+            ifOrNull(data.canLock && (option == MyWidgetOptions.LOCK || option == MyWidgetOptions.UNLOCK)) {
                 localResources.getString(R.string.photo_widget_home_my_widget_lock_explainer)
-            } else {
-                null
             }
         },
     )

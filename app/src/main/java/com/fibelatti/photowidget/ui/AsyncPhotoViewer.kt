@@ -67,12 +67,10 @@ fun AsyncPhotoViewer(
 
     var viewerState: AsyncPhotoViewerState? by remember {
         mutableStateOf(
-            if (localInspectionMode) {
+            ifOrNull(localInspectionMode) {
                 BitmapFactory.decodeResource(localResources, R.drawable.widget_preview)
                     ?.asImageBitmap()
                     ?.let(AsyncPhotoViewerState::Success)
-            } else {
-                null
             },
         )
     }

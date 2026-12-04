@@ -407,10 +407,8 @@ class PhotoWidgetInternalFileStorage @Inject constructor(
                         photoId = fileName,
                         croppedPhotoPath = croppedPhotoPath,
                         originalPhotoPath = "$originalPhotosDir/$fileName",
-                        launcherUri = if (source == PhotoWidgetSource.GIF) {
+                        launcherUri = ifOrNull(source == PhotoWidgetSource.GIF) {
                             uriPermissionGrantor(path = croppedPhotoPath)
-                        } else {
-                            null
                         },
                     )
                 }
@@ -604,7 +602,7 @@ class PhotoWidgetInternalFileStorage @Inject constructor(
      */
     private fun getFileName(uri: Uri): String {
         val displayName: String? = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-            ?.use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+            ?.use { cursor -> ifOrNull(cursor.moveToFirst()) { cursor.getString(0) } }
 
         return (displayName ?: uri.lastPathSegment)
             ?.substringAfterLast("/")

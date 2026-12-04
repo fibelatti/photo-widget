@@ -374,12 +374,10 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                 }
             }.awaitAll().filterNotNull()
 
-            val message = if (newPhotos.size < source.size) {
+            val message = ifOrNull(newPhotos.size < source.size) {
                 PhotoWidgetConfigureState.Message.UserPrompt(
                     textRes = R.string.photo_widget_configure_import_error,
                 )
-            } else {
-                null
             }
 
             val shouldTriggerCrop = newPhotos.isNotEmpty() && newPhotos.size <= 5
@@ -418,12 +416,10 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                 source = source,
             )
 
-            val message = if (gifFrames.frames.isEmpty()) {
+            val message = ifOrNull(gifFrames.frames.isEmpty()) {
                 PhotoWidgetConfigureState.Message.UserPrompt(
                     textRes = R.string.photo_widget_configure_import_error,
                 )
-            } else {
-                null
             }
 
             _state.update { current ->

@@ -43,7 +43,7 @@ internal fun RemoteViews.setWidgetTapActions(
 
     // A transparent widget is invisible, so users can't tell the tap zones apart. When a side zone
     // has no action of its own, fall back to the center action so the whole surface stays tappable.
-    val sideFallback: PendingIntent? = centerPendingIntent.takeIf { fillSidesWithCenter }
+    val sideFallback: PendingIntent? = ifOrNull(fillSidesWithCenter) { centerPendingIntent }
 
     val tapLeftPendingIntent: PendingIntent? = pendingIntentArgs(photoWidget.tapActions.left) ?: sideFallback
     if (tapLeftPendingIntent != null) {

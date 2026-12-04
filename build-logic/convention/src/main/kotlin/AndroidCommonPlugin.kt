@@ -69,6 +69,7 @@ class AndroidCommonPlugin : Plugin<Project> {
                     buildList {
                         addAll(freeCompilerArgs.get())
                         add("-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi")
+                        add("-opt-in=kotlin.ExperimentalStdlibApi")
                     },
                 )
             }

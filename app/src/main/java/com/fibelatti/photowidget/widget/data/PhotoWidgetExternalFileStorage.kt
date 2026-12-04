@@ -194,7 +194,7 @@ class PhotoWidgetExternalFileStorage @Inject constructor(
                 /* selectionArgs = */ null,
                 /* sortOrder = */ null,
             )?.use { cursor ->
-                if (cursor.moveToFirst()) cursor.getLong(0) else null
+                ifOrNull(cursor.moveToFirst()) { cursor.getLong(0) }
             }
         }.onFailure { throwable ->
             ensureActive()

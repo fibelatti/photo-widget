@@ -128,7 +128,7 @@ private fun PhotoCropContent(
                 setImageUriAsync(sourceUri)
                 setImageCropOptions(cropImageOptions)
                 setOnCropImageCompleteListener { _: CropImageView, result: CropImageView.CropResult ->
-                    onCropComplete(cropOutput.file.takeIf { result.isSuccessful && result.uriContent != null })
+                    onCropComplete(ifOrNull(result.isSuccessful && result.uriContent != null) { cropOutput.file })
                 }
             }
         }

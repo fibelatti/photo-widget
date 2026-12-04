@@ -31,7 +31,7 @@ fun scheduledAlarms(): List<Long> {
             val triggerAtMillis: Long = ALARM_HEADER.find(header)?.groupValues?.get(1)?.toLong()
                 ?: return@mapNotNull null
 
-            triggerAtMillis.takeIf { next.trim() == tag }
+            ifOrNull(next.trim() == tag) { triggerAtMillis }
         }
         .toList()
 }

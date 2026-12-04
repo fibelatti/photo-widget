@@ -19,7 +19,7 @@ fun Context.resolveAppFolderEntries(shortcuts: List<String>): List<AppFolderReso
     val decoded: List<AppFolderShortcut> = shortcuts.map(AppFolderShortcut::from)
 
     val packagesWithShortcuts: Set<String> = decoded.mapNotNullTo(mutableSetOf()) { entry ->
-        entry.packageName.takeIf { entry.shortcutId != null }
+        ifOrNull(entry.shortcutId != null) { entry.packageName }
     }
     val shortcutsByPackage: Map<String, List<AppShortcutInfo>> = if (packagesWithShortcuts.isEmpty()) {
         emptyMap()

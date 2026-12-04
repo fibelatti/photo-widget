@@ -133,10 +133,8 @@ class UserPreferencesStorage @Inject constructor(@ApplicationContext context: Co
                 0,
             )
 
-            return if (bytes > 0 && displayPixels > 0) {
+            return ifOrNull(bytes > 0 && displayPixels > 0) {
                 RemoteViewsBitmapMemoryCap(bytes = bytes, displayPixels = displayPixels)
-            } else {
-                null
             }
         }
         set(value) {

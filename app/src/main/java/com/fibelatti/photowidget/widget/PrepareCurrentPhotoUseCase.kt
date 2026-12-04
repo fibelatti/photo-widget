@@ -150,10 +150,8 @@ class PrepareCurrentPhotoUseCase @Inject constructor(
         // photo.
         val shouldInvalidateCache: Boolean = !shouldPersist && photoWidget.source != PhotoWidgetSource.GIF
 
-        val directoryName: String? = if (shouldPersist || shouldInvalidateCache) {
+        val directoryName: String? = ifOrNull(shouldPersist || shouldInvalidateCache) {
             widgetDirectoryDao.getDirectoryName(appWidgetId)
-        } else {
-            null
         }
 
         if ((shouldPersist || shouldInvalidateCache) && directoryName == null) {

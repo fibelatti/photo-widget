@@ -562,10 +562,8 @@ class PhotoWidgetStorage @Inject constructor(
             croppedPhotoPath = croppedPhotoPath,
             originalPhotoPath = originalPhotoPath,
             externalUri = externalUri?.toUri(),
-            launcherUri = if (source == PhotoWidgetSource.GIF && croppedPhotoPath != null) {
+            launcherUri = ifOrNull(source == PhotoWidgetSource.GIF && croppedPhotoPath != null) {
                 uriPermissionGrantor(croppedPhotoPath)
-            } else {
-                null
             },
             timestamp = timestamp,
             displayName = displayName,

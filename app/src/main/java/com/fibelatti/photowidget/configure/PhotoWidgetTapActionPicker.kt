@@ -990,11 +990,9 @@ private fun AppPicker(
 
     val installedApp: InstalledApp? = remember(packageName) { localContext.getInstalledApp(packageName) }
     val shortcut: AppShortcutInfo? by produceState(initialValue = null, key1 = packageName, key2 = shortcutId) {
-        value = if (packageName != null && shortcutId != null) {
+        value = ifOrNull(packageName != null && shortcutId != null) {
             withContext(Dispatchers.IO) { localContext.getAppShortcuts(packageName) }
                 .find { it.id == shortcutId }
-        } else {
-            null
         }
     }
 
