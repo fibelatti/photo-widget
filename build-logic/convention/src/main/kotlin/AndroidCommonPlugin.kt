@@ -1,12 +1,18 @@
 import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.variant.AndroidComponentsExtension
+import com.android.build.api.variant.Component
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 @Suppress("Unused")
@@ -47,7 +53,15 @@ class AndroidCommonPlugin : Plugin<Project> {
         }
     }
 
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
     private fun Project.configureKotlin() {
+        val extension = extensions.getByType<KotlinProjectExtension>()
+
+        extension.returnValueCheckerMode.set(ReturnValueCheckerMode.Full)
+        extension.returnValueCheckerModeForTests.set(ReturnValueCheckerMode.Disabled)
+
+        configureAndroidReturnValueCheckerMode(extension)
+
         tasks.withType<KotlinCompile>().configureEach {
             compilerOptions {
                 jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
@@ -62,6 +76,32 @@ class AndroidCommonPlugin : Plugin<Project> {
 
         dependencies {
             implementation("coroutines-core")
+        }
+    }
+
+    /**
+     * Applies the Kotlin extension's return value checker modes to the compile tasks of Android components.
+     *
+     * The Kotlin Gradle Plugin only applies these modes to the compilations it creates, which excludes the ones
+     * registered by AGP's built-in Kotlin support. Every component nested in a variant (unit tests, instrumented
+     * tests and test fixtures) is considered test code.
+     */
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    @Suppress("UnstableApiUsage")
+    private fun Project.configureAndroidReturnValueCheckerMode(extension: KotlinProjectExtension) {
+        val mainMode = extension.returnValueCheckerMode
+        val testMode = extension.returnValueCheckerModeForTests.orElse(mainMode)
+
+        extensions.getByType(AndroidComponentsExtension::class.java).onVariants { variant ->
+            val componentModes = listOf(variant to mainMode) + variant.nestedComponents.map { it to testMode }
+
+            for ((component: Component, mode: Provider<ReturnValueCheckerMode>) in componentModes) {
+                val taskName: String = component.computeTaskName("compile", "Kotlin")
+
+                tasks.withType<KotlinCompile>()
+                    .named { it == taskName }
+                    .configureEach { returnValueCheckerMode.set(mode) }
+            }
         }
     }
 

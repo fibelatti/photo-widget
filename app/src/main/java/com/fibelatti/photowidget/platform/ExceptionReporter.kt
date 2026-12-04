@@ -41,7 +41,7 @@ class ExceptionReporter @Inject constructor(
      * written.
      */
     fun collectReportBlocking(throwable: Throwable) {
-        runCatching { writeReport(throwable = throwable) }
+        val _ = runCatching { writeReport(throwable = throwable) }
     }
 
     private fun writeReport(throwable: Throwable) {

@@ -42,7 +42,7 @@ class PhotoWidgetProvider : AppWidgetProvider() {
         val finishOnce: () -> Unit = {
             if (finished.compareAndSet(false, true)) {
                 Timber.i("Finishing async receiver...")
-                runCatching { pendingResult.finish() }
+                runCatching { pendingResult.finish() }.onFailure { e -> Timber.w(e, "Failed to finish async receiver") }
             }
         }
 

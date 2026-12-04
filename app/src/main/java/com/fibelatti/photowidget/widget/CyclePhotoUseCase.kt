@@ -19,6 +19,7 @@ class CyclePhotoUseCase @Inject constructor(
      * @param currentPhoto The ID of the current photo being displayed by the widget.
      * @return The ID of the new photo to display.
      */
+    @IgnorableReturnValue
     suspend operator fun invoke(
         appWidgetId: Int,
         direction: Direction = Direction.NEXT,

@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.NavKey
  *
  * @return the removed [NavKey] if pop did happen, null otherwise.
  */
+@IgnorableReturnValue
 fun <T : NavKey> NavBackStack<T>.popNavKey(): T? {
     return if (size > 1) removeLastOrNull() else null
 }

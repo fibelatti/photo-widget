@@ -18,13 +18,17 @@ class AppShortcutLauncherActivity : AppCompatActivity() {
         if (shortcutIntent != null) {
             runCatching { startActivity(shortcutIntent) }.onFailure { e ->
                 Timber.w(e, "Failed to launch shortcut, falling back to app launch")
-                getLaunchIntent(intent.shortcutPackageName)?.let { runCatching { startActivity(it) } }
+                getLaunchIntent(intent.shortcutPackageName)?.let(::launchApp)
             }
         } else {
-            getLaunchIntent(intent.shortcutPackageName)?.let { runCatching { startActivity(it) } }
+            getLaunchIntent(intent.shortcutPackageName)?.let(::launchApp)
         }
 
         finish()
+    }
+
+    private fun launchApp(launchIntent: Intent) {
+        runCatching { startActivity(launchIntent) }.onFailure { e -> Timber.w(e, "Failed to launch app") }
     }
 
     companion object {

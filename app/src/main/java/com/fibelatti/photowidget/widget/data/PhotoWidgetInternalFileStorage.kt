@@ -786,6 +786,7 @@ class PhotoWidgetInternalFileStorage @Inject constructor(
      *
      * @return false if [source] was deleted before it could be read
      */
+    @IgnorableReturnValue
     private fun copyFileIfExists(source: File, target: File): Boolean {
         val input: FileInputStream = try {
             FileInputStream(source)
@@ -844,11 +845,17 @@ class PhotoWidgetInternalFileStorage @Inject constructor(
             val exportOriginalPhotosDir: File = getOriginalPhotosDir(exportDir).apply { mkdirs() }
 
             for (croppedPhoto in listPhotoFiles(dir = widgetDir)) {
-                copyFileIfExists(source = croppedPhoto, target = File(exportDir, croppedPhoto.name))
+                copyFileIfExists(
+                    source = croppedPhoto,
+                    target = File(exportDir, croppedPhoto.name),
+                )
             }
 
             for (originalPhoto in listPhotoFiles(dir = getOriginalPhotosDir(widgetDir))) {
-                copyFileIfExists(source = originalPhoto, target = File(exportOriginalPhotosDir, originalPhoto.name))
+                copyFileIfExists(
+                    source = originalPhoto,
+                    target = File(exportOriginalPhotosDir, originalPhoto.name),
+                )
             }
 
             val fonts: List<File> = File(widgetDir, FONTS_DIR_NAME).listFiles().orEmpty()

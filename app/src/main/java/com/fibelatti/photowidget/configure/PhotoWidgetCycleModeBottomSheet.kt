@@ -343,7 +343,7 @@ private fun PhotoCycleModeIntervalContent(
                 )
             }
 
-            items.onEachIndexed { index, (timeUnit, label) ->
+            items.entries.forEachIndexed { index, (timeUnit, label) ->
                 val weight by animateFloatAsState(
                     targetValue = if (interval.timeUnit == timeUnit) 1.2f else .8f,
                 )

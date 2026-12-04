@@ -12,6 +12,7 @@ import timber.log.Timber
  *
  * @return true if the request was launched, false otherwise.
  */
+@IgnorableReturnValue
 fun <I> ActivityResultLauncher<I>.launchOrNotify(context: Context, input: I): Boolean {
     return try {
         launch(input)

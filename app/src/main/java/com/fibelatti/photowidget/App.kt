@@ -85,7 +85,7 @@ class App : Application(), Configuration.Provider {
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             // The report and the log entries are written on this thread: anything queued elsewhere
             // dies with the process. Guarded so a failure here still lets the crash through.
-            runCatching {
+            val _ = runCatching {
                 Timber.e(throwable, "Uncaught exception")
                 if (!throwable.skipReporting()) {
                     exceptionReporter.collectReportBlocking(throwable = throwable)

@@ -94,7 +94,7 @@ class PhotoWidgetStorage @Inject constructor(
      * called explicitly when they are saved.
      */
     suspend fun ensureWidgetDirectory(appWidgetId: Int) {
-        getOrCreateDirectoryName(appWidgetId = appWidgetId)
+        val _ = getOrCreateDirectoryName(appWidgetId = appWidgetId)
     }
 
     private suspend fun getOrCreateDirectoryName(appWidgetId: Int): String {
@@ -604,6 +604,7 @@ class PhotoWidgetStorage @Inject constructor(
      * Returns whether the cache actually changed (photos added, removed, or when an existing photo
      * whose file was modified in place).
      */
+    @IgnorableReturnValue
     suspend fun syncWidgetPhotos(
         appWidgetId: Int,
         currentPhotos: List<LocalPhoto>? = null,

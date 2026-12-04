@@ -71,7 +71,7 @@ class FileLoggingTree @Inject constructor(
     }
 
     private fun write(entry: String) {
-        runCatching {
+        val _ = runCatching {
             val file: File = currentFile
 
             if (file.length() + entry.length >= MAX_FILE_SIZE_BYTES) {
@@ -98,7 +98,7 @@ class FileLoggingTree @Inject constructor(
 
     private fun submit(action: () -> Unit) {
         // The executor rejects work once the process is shutting down, dropping the entry.
-        runCatching { executor.execute(action) }
+        val _ = runCatching { executor.execute(action) }
     }
 
     /**
@@ -107,7 +107,7 @@ class FileLoggingTree @Inject constructor(
      */
     fun flushPendingEntries() {
         // Reporting a slightly shorter log is better than making the caller wait on the queue.
-        runCatching { executor.submit { }.get(FLUSH_TIMEOUT_SECONDS, TimeUnit.SECONDS) }
+        val _ = runCatching { executor.submit { }.get(FLUSH_TIMEOUT_SECONDS, TimeUnit.SECONDS) }
     }
 
     private fun priorityLabel(priority: Int): Char = when (priority) {

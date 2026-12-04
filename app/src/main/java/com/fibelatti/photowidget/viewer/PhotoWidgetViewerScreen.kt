@@ -451,7 +451,7 @@ private fun ViewerHeaderControls(
 }
 
 private fun LocalPhoto.externalPhotoPathString(): String? {
-    externalUri ?: return null
+    if (externalUri == null) return null
 
     return externalUri.toString()
         .substringAfterLast("/")

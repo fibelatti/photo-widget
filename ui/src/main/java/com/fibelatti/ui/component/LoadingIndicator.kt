@@ -68,7 +68,7 @@ fun LoadingIndicator(
     var currentMorphIndex by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(Unit) {
-        val morphAnimationBlock = {
+        val morphAnimationBlock: () -> Unit = {
             launch {
                 val morphAnimationSpec = spring(dampingRatio = 0.6f, stiffness = 200f, visibilityThreshold = 0.1f)
                 while (true) {
@@ -89,7 +89,7 @@ fun LoadingIndicator(
             }
         }
 
-        val rotationAnimationBlock = {
+        val rotationAnimationBlock: () -> Unit = {
             launch {
                 globalRotation.animateTo(
                     targetValue = FULL_ROTATION,

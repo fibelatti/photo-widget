@@ -394,7 +394,7 @@ private fun RatioShortcuts(
             .height(IntrinsicSize.Max),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
     ) {
-        items.onEachIndexed { index: Int, (label: String, action: () -> Unit) ->
+        items.entries.forEachIndexed { index: Int, (label: String, action: () -> Unit) ->
             val weight by animateFloatAsState(
                 targetValue = if (index == selectionIndex) 1.2f else .8f,
             )

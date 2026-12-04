@@ -11,6 +11,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import java.io.File
 
+@IgnorableReturnValue
 fun Intent.setIdentifierCompat(value: String?): Intent = apply {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         setIdentifier(value)

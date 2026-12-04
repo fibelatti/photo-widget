@@ -67,6 +67,7 @@ interface WidgetProviders {
      *
      * @param allowCrossfade Whether the render may crossfade from the previous photo.
      */
+    @IgnorableReturnValue
     fun updatePhotoWidget(appWidgetId: Int, allowCrossfade: Boolean = false): Job
 
     /** Suspends until the in-flight render of the photo widget [appWidgetId], if any, completes. */
@@ -118,6 +119,7 @@ class DefaultWidgetProviders @Inject constructor(
         updateJobMap[appWidgetId]?.join()
     }
 
+    @IgnorableReturnValue
     private fun updatePhotoWidget(appWidgetId: Int, allowCrossfade: Boolean, recoveryAttempt: Int): Job {
         Timber.i("Updating widget %s", mapOf("appWidgetId" to appWidgetId))
 
