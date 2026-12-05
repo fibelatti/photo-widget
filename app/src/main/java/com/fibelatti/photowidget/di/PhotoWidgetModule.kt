@@ -29,7 +29,6 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNamingStrategy
 
@@ -107,7 +106,6 @@ object PhotoWidgetModule {
         .build()
 
     @Provides
-    @OptIn(ExperimentalSerializationApi::class)
     fun json(): Json = Json {
         encodeDefaults = true
         explicitNulls = false

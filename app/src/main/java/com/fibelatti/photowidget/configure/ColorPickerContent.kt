@@ -23,13 +23,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,8 +40,6 @@ import com.github.skydoves.colorpicker.compose.BrightnessSlider
 import com.github.skydoves.colorpicker.compose.ColorPickerController
 import com.github.skydoves.colorpicker.compose.HsvColorPicker
 import com.github.skydoves.colorpicker.compose.rememberColorPickerController
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.filter
 
 /**
  * An HSV color picker with a brightness slider and a hex input, next to a [preview] of the
@@ -64,20 +60,19 @@ fun ColorPickerContent(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         val colorPickerController: ColorPickerController = rememberColorPickerController()
-        val colorHexTextState: TextFieldState = rememberTextFieldState(currentColorHex)
         // The last hex reported by the picker, so that echoing it into the text field doesn't push it back
         var pickerColorHex: String? by remember { mutableStateOf(null) }
         val currentOnColorChange: (String) -> Unit by rememberUpdatedState(onColorChange)
-
-        LaunchedEffect(colorHexTextState, colorPickerController) {
-            snapshotFlow { colorHexTextState.text.toString() }
-                .drop(1)
-                .filter { hex -> hex.length == 6 && !hex.equals(pickerColorHex, ignoreCase = true) }
-                .collect { hex ->
+        val colorHexTextState: TextFieldState = rememberTextFieldState(
+            initialText = currentColorHex,
+            onTextChanged = { text ->
+                val hex: String = text.toString()
+                if (hex.length == 6 && !hex.equals(pickerColorHex, ignoreCase = true)) {
                     colorPickerController.selectByColor(color = Color("#$hex".toColorInt()), fromUser = true)
                     currentOnColorChange(hex)
                 }
-        }
+            },
+        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),

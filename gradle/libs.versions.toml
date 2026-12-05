@@ -1,9 +1,9 @@
 [versions]
 agp = "9.5.3"
 coil = "3.6.3"
-composeMaterial3 = "1.5.0"
-composeRuntime = "1.13.1"
-composeUi = "1.13.1"
+composeMaterial3 = "1.6.0-alpha02"
+composeRuntime = "1.14.0-alpha02"
+composeUi = "1.14.0-alpha02"
 coroutines = "1.11.0"
 espresso = "3.7.0"
 hilt = "2.61"

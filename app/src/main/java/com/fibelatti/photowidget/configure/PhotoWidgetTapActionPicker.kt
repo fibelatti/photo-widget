@@ -39,6 +39,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -934,15 +937,10 @@ private fun TapActionCustomizationContent(
         }
 
         is PhotoWidgetTapAction.UrlShortcut -> {
-            TextField(
-                value = tapAction.url.orEmpty(),
-                onValueChange = { newValue -> onTapActionChange(tapAction.copy(url = newValue)) },
-                modifier = modifier.heightIn(min = ListItem.MinHeight),
-                placeholder = { Text(text = "https://...") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
-                singleLine = true,
-                shape = Shapes.StandaloneShape,
-                colors = TextFieldDefaults.tonalColors(),
+            UrlShortcutCustomizationContent(
+                value = tapAction,
+                onValueChange = onTapActionChange,
+                modifier = modifier,
             )
         }
 
@@ -1260,6 +1258,28 @@ private fun ToggleCyclingCustomizationContent(
                 .padding(horizontal = 16.dp),
         )
     }
+}
+
+@Composable
+private fun UrlShortcutCustomizationContent(
+    value: PhotoWidgetTapAction.UrlShortcut,
+    onValueChange: (PhotoWidgetTapAction.UrlShortcut) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val urlState: TextFieldState = rememberTextFieldState(
+        initialText = value.url.orEmpty(),
+        onTextChanged = { url -> onValueChange(value.copy(url = url.toString())) },
+    )
+
+    TextField(
+        state = urlState,
+        modifier = modifier.heightIn(min = ListItem.MinHeight),
+        placeholder = { Text(text = "https://...") },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+        lineLimits = TextFieldLineLimits.SingleLine,
+        shape = Shapes.StandaloneShape,
+        colors = TextFieldDefaults.tonalColors(),
+    )
 }
 
 @Composable
