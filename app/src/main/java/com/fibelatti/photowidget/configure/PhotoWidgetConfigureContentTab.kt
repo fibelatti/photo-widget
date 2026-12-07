@@ -286,7 +286,7 @@ private fun PhotoPicker(
             scheduleMap = scheduleMap,
             onTimeClick = { photo -> timePickerPhoto = photo },
             onTimeLongClick = onClearPhotoTime,
-            contentPadding = PaddingValues(all = 16.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp),
         )
 
         PhotoPickerFooter(
@@ -328,7 +328,9 @@ private fun PhotoPickerHeader(
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val interactionSources: Array<MutableInteractionSource> = remember {
@@ -455,23 +457,27 @@ private fun PhotoGrid(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "photo-quantity", span = { GridItemSpan(4) }) {
-            Text(
-                text = pluralStringResource(
-                    if (source == PhotoWidgetSource.GIF) {
-                        R.plurals.photo_widget_configure_photo_quantity_gif
-                    } else {
-                        R.plurals.photo_widget_configure_photo_quantity
-                    },
-                    currentPhotos.size,
-                    currentPhotos.size,
-                ),
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 32.dp),
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.labelMedium,
-            )
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = pluralStringResource(
+                        if (source == PhotoWidgetSource.GIF) {
+                            R.plurals.photo_widget_configure_photo_quantity_gif
+                        } else {
+                            R.plurals.photo_widget_configure_photo_quantity
+                        },
+                        currentPhotos.size,
+                        currentPhotos.size,
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
         }
 
         items(currentPhotos, key = { photo -> photo }, contentType = { "photo" }) { photo ->
