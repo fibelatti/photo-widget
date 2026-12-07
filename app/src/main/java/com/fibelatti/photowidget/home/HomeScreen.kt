@@ -3,8 +3,6 @@ package com.fibelatti.photowidget.home
 import android.content.Intent
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -13,8 +11,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalSharedAxisNavigationTransitions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -111,15 +108,9 @@ fun HomeScreenNavDisplay(
 
     NavDisplay(
         backStack = navBackStack,
-        transitionSpec = {
-            slideInHorizontally(initialOffsetX = { it }) togetherWith ExitTransition.KeepUntilTransitionsFinished
-        },
-        popTransitionSpec = {
-            EnterTransition.None togetherWith slideOutHorizontally(targetOffsetX = { it })
-        },
-        predictivePopTransitionSpec = {
-            EnterTransition.None togetherWith ExitTransition.None
-        },
+        transitionSpec = { HorizontalSharedAxisNavigationTransitions.forwardTransform() },
+        popTransitionSpec = { HorizontalSharedAxisNavigationTransitions.backwardTransform() },
+        predictivePopTransitionSpec = { HorizontalSharedAxisNavigationTransitions.backwardTransform() },
         entryProvider = entryProvider {
             entry<HomeNav.Home> {
                 HomeScreen(

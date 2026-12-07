@@ -7,14 +7,9 @@ import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -46,6 +41,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalSharedAxisNavigationTransitions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -167,12 +163,8 @@ fun PhotoWidgetConfigureScreen(
 
     NavDisplay(
         backStack = configureBackStack,
-        transitionSpec = {
-            slideInHorizontally(initialOffsetX = { it }) togetherWith ExitTransition.KeepUntilTransitionsFinished
-        },
-        popTransitionSpec = {
-            EnterTransition.None togetherWith slideOutHorizontally(targetOffsetX = { it })
-        },
+        transitionSpec = { HorizontalSharedAxisNavigationTransitions.forwardTransform() },
+        popTransitionSpec = { HorizontalSharedAxisNavigationTransitions.backwardTransform() },
         entryProvider = entryProvider {
             entry<PhotoWidgetConfigureNav.Home> {
                 PhotoWidgetConfigureHomeScreen(
