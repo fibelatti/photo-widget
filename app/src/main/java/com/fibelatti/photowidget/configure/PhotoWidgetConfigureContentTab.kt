@@ -447,7 +447,7 @@ private fun PhotoGrid(
     }
 
     LazyVerticalGrid(
-        columns = GridCells.Fixed(count = 4),
+        columns = GridCells.Adaptive(minSize = 72.dp),
         modifier = modifier
             .fillMaxSize()
             .fadingEdges(scrollState = lazyGridState),
@@ -456,7 +456,7 @@ private fun PhotoGrid(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        item(key = "photo-quantity", span = { GridItemSpan(4) }) {
+        item(key = "photo-quantity", span = { GridItemSpan(maxLineSpan) }) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

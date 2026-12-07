@@ -687,10 +687,11 @@ private fun PhotoWidgetEditor(
 @PreviewAll
 private fun PhotoWidgetConfigureScreenPreview() {
     ExtendedTheme {
+        val photoWidget = PhotoWidget(
+            photos = List(20) { index -> LocalPhoto(photoId = "photo-$index") },
+        )
         PhotoWidgetConfigureScreen(
-            photoWidget = PhotoWidget(
-                photos = List(20) { index -> LocalPhoto(photoId = "photo-$index") },
-            ),
+            photoWidget = photoWidget,
             selectedPhoto = LocalPhoto(photoId = "photo-0"),
             isProcessing = false,
             onNavClick = {},
@@ -698,7 +699,18 @@ private fun PhotoWidgetConfigureScreenPreview() {
             onRemoveClick = {},
             onMoveLeftClick = {},
             onMoveRightClick = {},
-            contentTab = {},
+            contentTab = {
+                PhotoWidgetConfigureContentTab(
+                    photoWidget = photoWidget,
+                    onChangeSourceClick = {},
+                    isImportAvailable = false,
+                    onImportClick = {},
+                    onPickFromSourceClick = {},
+                    onPhotoClick = {},
+                    onReorderFinish = {},
+                    onRemovedPhotoClick = {},
+                )
+            },
             appearanceTab = {},
             textTab = {},
             behaviorTab = {},
@@ -712,13 +724,14 @@ private fun PhotoWidgetConfigureScreenPreview() {
 @PreviewAll
 private fun PhotoWidgetConfigureScreenTallPreview() {
     ExtendedTheme {
+        val photoWidget = PhotoWidget(
+            source = PhotoWidgetSource.DIRECTORY,
+            photos = List(20) { index -> LocalPhoto(photoId = "photo-$index") },
+            aspectRatio = PhotoWidgetAspectRatio.TALL,
+            colors = PhotoWidgetColors(opacity = 80f),
+        )
         PhotoWidgetConfigureScreen(
-            photoWidget = PhotoWidget(
-                source = PhotoWidgetSource.DIRECTORY,
-                photos = List(20) { index -> LocalPhoto(photoId = "photo-$index") },
-                aspectRatio = PhotoWidgetAspectRatio.TALL,
-                colors = PhotoWidgetColors(opacity = 80f),
-            ),
+            photoWidget = photoWidget,
             selectedPhoto = LocalPhoto(photoId = "photo-0"),
             isProcessing = false,
             onNavClick = {},
@@ -726,7 +739,18 @@ private fun PhotoWidgetConfigureScreenTallPreview() {
             onRemoveClick = {},
             onMoveLeftClick = {},
             onMoveRightClick = {},
-            contentTab = {},
+            contentTab = {
+                PhotoWidgetConfigureContentTab(
+                    photoWidget = photoWidget,
+                    onChangeSourceClick = {},
+                    isImportAvailable = false,
+                    onImportClick = {},
+                    onPickFromSourceClick = {},
+                    onPhotoClick = {},
+                    onReorderFinish = {},
+                    onRemovedPhotoClick = {},
+                )
+            },
             appearanceTab = {},
             textTab = {},
             behaviorTab = {},
