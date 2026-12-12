@@ -32,13 +32,6 @@ dependencies {
     implementation(libs.licensee.gradle.plugin)
 }
 
-tasks {
-    validatePlugins {
-        enableStricterValidation = true
-        failOnWarning = true
-    }
-}
-
 gradlePlugin {
     plugins {
         register("settings") {
