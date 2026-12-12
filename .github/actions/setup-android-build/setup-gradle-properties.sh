@@ -16,9 +16,11 @@ write_common_properties() {
     write_property "org.gradle.caching=true"
     write_property "org.gradle.configuration-cache=true"
     write_property "org.gradle.configuration-cache.parallel=true"
+    write_property "org.gradle.configuration-cache.read-only=true"
     write_property "org.gradle.configureondemand=true"
     write_property "org.gradle.daemon=true"
     write_property "org.gradle.parallel=true"
+    write_property "org.gradle.tooling.parallel=true"
     write_property "org.gradle.logging.stacktrace=all"
 
     # Kotlin properties common to all build environments
