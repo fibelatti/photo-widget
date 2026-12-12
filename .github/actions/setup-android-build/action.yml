@@ -1,6 +1,14 @@
 name: "Setup Android Build"
 description: "Common steps before running a Gradle command"
 
+inputs:
+  cache-name:
+    description: >
+      Name of the Gradle User Home cache entry of the job. The `build` entry holds the dependencies of the
+      main build; jobs that need other dependencies use their own name to keep them in a separate entry.
+    required: false
+    default: "build"
+
 outputs:
   gradle-cache-key:
     description: "The key of the Gradle User Home cache entry for this build"
@@ -20,13 +28,14 @@ runs:
 
     # The month is part of the cache key so that a new entry starts from scratch once a month,
     # dropping the dependencies that are no longer used.
-    - name: Compute Gradle cache period
-      id: gradle-cache-period
+    - name: Compute Gradle cache key prefix
+      id: gradle-cache-prefix
       shell: bash
-      run: echo "period=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      run: echo "prefix=gradle-home-${{ runner.os }}-${{ runner.arch }}-$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
 
-    # Falls back to the latest entry of the same month when the build files change, so that a
-    # dependency update only downloads what changed. Saving is done by the job that warms the cache.
+    # When the build files change, a job falls back to its own latest entry of the same month, which
+    # already has the dependencies specific to the job, then to the `build` entry, then to any entry of
+    # the same month. A dependency update then only downloads what changed.
     - name: Restore Gradle cache
       id: gradle-cache
       uses: actions/cache/restore@v6
@@ -34,9 +43,18 @@ runs:
         path: |
           ~/.gradle/caches
           ~/.gradle/wrapper
-        key: gradle-home-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle-cache-period.outputs.period }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}
+        key: ${{ steps.gradle-cache-prefix.outputs.prefix }}-${{ inputs.cache-name }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}
         restore-keys: |
-          gradle-home-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle-cache-period.outputs.period }}-
+          ${{ steps.gradle-cache-prefix.outputs.prefix }}-${{ inputs.cache-name }}-
+          ${{ steps.gradle-cache-prefix.outputs.prefix }}-build-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/*.versions.toml') }}
+          ${{ steps.gradle-cache-prefix.outputs.prefix }}-build-
+          ${{ steps.gradle-cache-prefix.outputs.prefix }}-
+
+    # Marks the restored state, so that the save-gradle-cache action can tell whether the job
+    # downloaded anything.
+    - name: Mark restored Gradle cache
+      shell: bash
+      run: touch "$RUNNER_TEMP/gradle-cache-restored"
 
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v6

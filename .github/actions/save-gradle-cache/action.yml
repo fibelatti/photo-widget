@@ -1,0 +1,39 @@
+name: "Save Gradle Cache"
+description: "Saves the Gradle User Home cache entry restored by setup-android-build when the job downloaded anything"
+
+inputs:
+  key:
+    description: "The `gradle-cache-key` output of setup-android-build"
+    required: true
+  cache-hit:
+    description: "The `gradle-cache-hit` output of setup-android-build"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    # Only the default branch saves, since its entries are the only ones that every branch can restore.
+    # An entry is only saved when the job downloaded files that the restored entry didn't have:
+    # otherwise it would duplicate the restored entry and count against the repository cache limit.
+    - name: Check for new Gradle downloads
+      id: gradle-downloads
+      if: github.ref_name == github.event.repository.default_branch && inputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        downloaded=$(find ~/.gradle/caches/modules-2/files-2.1 ~/.gradle/wrapper/dists -type f -newer "$RUNNER_TEMP/gradle-cache-restored" -print -quit 2>/dev/null || true)
+        echo "found=$([ -n "$downloaded" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+    # The daemon is stopped first so that it doesn't hold locks on the files being saved.
+    - name: Stop Gradle daemon
+      if: steps.gradle-downloads.outputs.found == 'true'
+      shell: bash
+      run: ./gradlew --stop
+
+    - name: Save Gradle cache
+      if: steps.gradle-downloads.outputs.found == 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: ${{ inputs.key }}

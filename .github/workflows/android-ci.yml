@@ -27,21 +27,13 @@ jobs:
       - name: Build
         run: ./gradlew assemble
 
-      # The other jobs wait for this one and restore the Gradle cache it saves, so that only this job
-      # downloads dependencies after the build files change. The daemon is stopped first so that it
-      # doesn't hold locks on the files being saved.
-      - name: Stop Gradle daemon
-        if: success() && github.ref_name == github.event.repository.default_branch && steps.setup-android-build.outputs.gradle-cache-hit != 'true'
-        run: ./gradlew --stop
-
+      # The other jobs wait for this one, so that a job without its own entry for the current build files
+      # restores the entry saved here instead of downloading the dependencies of the main build.
       - name: Save Gradle cache
-        if: success() && github.ref_name == github.event.repository.default_branch && steps.setup-android-build.outputs.gradle-cache-hit != 'true'
-        uses: actions/cache/save@v6
+        uses: ./.github/actions/save-gradle-cache
         with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
           key: ${{ steps.setup-android-build.outputs.gradle-cache-key }}
+          cache-hit: ${{ steps.setup-android-build.outputs.gradle-cache-hit }}
 
       - name: Upload APK
         if: success()
@@ -66,7 +58,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Android build
+        id: setup-android-build
         uses: ./.github/actions/setup-android-build
+        with:
+          cache-name: instrumented-tests
 
       - name: AVD cache
         uses: actions/cache@v6
@@ -125,6 +120,12 @@ jobs:
         if: steps.instrumented-tests.outcome != 'success'
         run: exit 1
 
+      - name: Save Gradle cache
+        uses: ./.github/actions/save-gradle-cache
+        with:
+          key: ${{ steps.setup-android-build.outputs.gradle-cache-key }}
+          cache-hit: ${{ steps.setup-android-build.outputs.gradle-cache-hit }}
+
   code_analysis:
     name: Code Analysis
     runs-on: ubuntu-latest
@@ -134,10 +135,19 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Android build
+        id: setup-android-build
         uses: ./.github/actions/setup-android-build
+        with:
+          cache-name: code-analysis
 
       - name: Spotless check
         run: ./gradlew spotlessCheck
+
+      - name: Save Gradle cache
+        uses: ./.github/actions/save-gradle-cache
+        with:
+          key: ${{ steps.setup-android-build.outputs.gradle-cache-key }}
+          cache-hit: ${{ steps.setup-android-build.outputs.gradle-cache-hit }}
 
   lint:
     name: Lint
@@ -149,10 +159,19 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Android build
+        id: setup-android-build
         uses: ./.github/actions/setup-android-build
+        with:
+          cache-name: lint
 
       - name: Run lint checks
         run: ./gradlew lint
+
+      - name: Save Gradle cache
+        uses: ./.github/actions/save-gradle-cache
+        with:
+          key: ${{ steps.setup-android-build.outputs.gradle-cache-key }}
+          cache-hit: ${{ steps.setup-android-build.outputs.gradle-cache-hit }}
 
   license-check:
     name: License Check
@@ -163,10 +182,19 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Android build
+        id: setup-android-build
         uses: ./.github/actions/setup-android-build
+        with:
+          cache-name: license-check
 
       - name: Run license checks
         run: ./gradlew licensee
+
+      - name: Save Gradle cache
+        uses: ./.github/actions/save-gradle-cache
+        with:
+          key: ${{ steps.setup-android-build.outputs.gradle-cache-key }}
+          cache-hit: ${{ steps.setup-android-build.outputs.gradle-cache-hit }}
 
   permissions-check:
     name: Permissions Check
@@ -177,7 +205,16 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Android build
+        id: setup-android-build
         uses: ./.github/actions/setup-android-build
+        with:
+          cache-name: permissions-check
 
       - name: Run permission checks
         run: ./gradlew checkReleaseManifestPermissions
+
+      - name: Save Gradle cache
+        uses: ./.github/actions/save-gradle-cache
+        with:
+          key: ${{ steps.setup-android-build.outputs.gradle-cache-key }}
+          cache-hit: ${{ steps.setup-android-build.outputs.gradle-cache-hit }}
