@@ -17,4 +17,4 @@ updates:
         patterns:
           - "org.jetbrains.kotlin:*"
           - "org.jetbrains.kotlinx:*"
-          - "com.google.devtools.ksp"
+          - "com.google.devtools.ksp:*"

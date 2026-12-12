@@ -75,25 +75,35 @@ compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", versio
 truth = { module = "com.google.truth:truth", version = "1.4.5" }
 
 # Dependencies of the included build-logic
-android-gradle-plugin = { module = "com.android.tools.build:gradle-api", version.ref = "agp" }
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
 compose-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+ksp-gradle-plugin = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version = "2.3.15" }
+hilt-gradle-plugin = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "hilt" }
+room-gradle-plugin = { module = "androidx.room:room-gradle-plugin", version.ref = "room" }
 spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
+cache-fix-gradle-plugin = { module = "gradle.plugin.org.gradle.android:android-cache-fix-gradle-plugin", version = "3.0.3" }
+about-libraries-gradle-plugin = { module = "com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin", version.ref = "aboutLibraries" }
+licensee-gradle-plugin = { module = "app.cash.licensee:licensee-gradle-plugin", version = "1.14.1" }
 
 [plugins]
-android-application = { id = "com.android.application", version.ref = "agp" }
-android-library = { id = "com.android.library", version.ref = "agp" }
-kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-ksp = { id = "com.google.devtools.ksp", version = "2.3.15" }
-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
-room = { id = "androidx.room", version.ref = "room" }
-spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
-cache-fix = { id = "org.gradle.android.cache-fix", version = "3.0.3" }
-about-libraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
-licensee = { id = "app.cash.licensee", version = "1.14.1" }
+# Versions are declared by the build-logic dependencies, which load every plugin in the settings classloader
+android-application = { id = "com.android.application" }
+android-library = { id = "com.android.library" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose" }
+ksp = { id = "com.google.devtools.ksp" }
+hilt = { id = "com.google.dagger.hilt.android" }
+room = { id = "androidx.room" }
+spotless = { id = "com.diffplug.spotless" }
+cache-fix = { id = "org.gradle.android.cache-fix" }
+about-libraries = { id = "com.mikepenz.aboutlibraries.plugin" }
+licensee = { id = "app.cash.licensee" }
 
 # Plugins from the included build-logic
+fibelatti-settings = { id = "com.fibelatti.settings" }
 fibelatti-android-common = { id = "com.fibelatti.android-common" }
 fibelatti-manifest-permission-validation = { id = "com.fibelatti.manifest-permission-validation" }
 fibelatti-spotless = { id = "com.fibelatti.spotless" }

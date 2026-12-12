@@ -19,9 +19,17 @@ kotlin {
 }
 
 dependencies {
-    compileOnly(libs.android.gradle.plugin)
-    compileOnly(libs.compose.gradle.plugin)
-    compileOnly(libs.spotless.gradle.plugin)
+    implementation(libs.android.gradle.plugin)
+    implementation(libs.kotlin.gradle.plugin)
+    implementation(libs.kotlin.serialization.gradle.plugin)
+    implementation(libs.compose.gradle.plugin)
+    implementation(libs.ksp.gradle.plugin)
+    implementation(libs.hilt.gradle.plugin)
+    implementation(libs.room.gradle.plugin)
+    implementation(libs.spotless.gradle.plugin)
+    implementation(libs.cache.fix.gradle.plugin)
+    implementation(libs.about.libraries.gradle.plugin)
+    implementation(libs.licensee.gradle.plugin)
 }
 
 tasks {
@@ -33,6 +41,11 @@ tasks {
 
 gradlePlugin {
     plugins {
+        register("settings") {
+            id = libs.plugins.fibelatti.settings.get().pluginId
+            implementationClass = "SettingsPlugin"
+        }
+
         register("androidCommon") {
             id = libs.plugins.fibelatti.android.common.get().pluginId
             implementationClass = "AndroidCommonPlugin"
