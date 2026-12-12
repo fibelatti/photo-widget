@@ -407,6 +407,19 @@
     <string name="photo_widget_action_delete_permanently">Eliminar permanentemente</string>
     <string name="photo_widget_action_reset">Restablecer</string>
     <string name="photo_widget_action_retry">Reintentar</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Salvapantallas</string>
+    <string name="screen_saver_settings_description">Elige un widget para mostrarlo en pantalla completa mientras el salvapantallas esté activo. Las fotos cambian según el intervalo del widget y los GIF se reproducen en bucle.</string>
+    <string name="screen_saver_settings_empty">Todavía no hay widgets que se puedan usar como salvapantallas. Crea o edita un widget de GIF, o un widget con varias fotos que cambien en un intervalo, para usarlo aquí.</string>
+    <string name="screen_saver_settings_selected">Seleccionado</string>
+    <string name="screen_saver_settings_link">Usar un widget como salvapantallas</string>
+    <string name="screen_saver_settings_link_description">Muestra las fotos de un widget en pantalla completa cuando se activa el salvapantallas</string>
+    <string name="screen_saver_settings_show_clock">Mostrar reloj</string>
+    <string name="screen_saver_settings_background_match_photo">Según la foto</string>
+    <string name="screen_saver_no_widget">Elige un widget en los ajustes del salvapantallas para mostrar sus fotos aquí</string>
+    <string name="screen_saver_widget_unavailable">No se puede mostrar el widget elegido para el salvapantallas. Edítalo o elige otro widget en los ajustes del salvapantallas</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">El salvapantallas no puede mostrar este widget con su configuración actual. Debe ser un GIF o tener dos o más fotos que cambien en un intervalo.</string>
+    <string name="screen_saver_settings_edit_hint">Para mostrar un reloj o cambiar cómo se muestran las fotos, edita el widget seleccionado y abre su pestaña %1$s.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Desplázate para ver más</string>
     <string name="warning_experimental">Experimental</string>

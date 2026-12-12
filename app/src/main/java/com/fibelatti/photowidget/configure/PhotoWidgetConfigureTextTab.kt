@@ -190,23 +190,7 @@ fun PhotoWidgetConfigureTextTab(
                     item { shape: Shape ->
                         PickerListItem(
                             headlineText = stringResource(R.string.photo_widget_configure_text_color),
-                            currentValue = buildString {
-                                append(stringResource(photoWidgetText.color.label))
-
-                                when (val color: PhotoWidgetTextColor = photoWidgetText.color) {
-                                    is PhotoWidgetTextColor.Colored -> {
-                                        append(" (#${color.colorHex.toUpperCase(LocalLocale.current)})")
-                                    }
-
-                                    is PhotoWidgetTextColor.Dynamic -> {
-                                        append(" (${stringResource(color.type.label)})")
-                                    }
-
-                                    is PhotoWidgetTextColor.Palette -> {
-                                        append(" (${stringResource(color.type.label)})")
-                                    }
-                                }
-                            },
+                            currentValue = photoWidgetText.color.displayValue(),
                             onClick = colorSheetState::showBottomSheet,
                             shape = shape,
                         )
@@ -215,15 +199,7 @@ fun PhotoWidgetConfigureTextTab(
                     item { shape: Shape ->
                         PickerListItem(
                             headlineText = stringResource(R.string.photo_widget_configure_text_font),
-                            currentValue = when (val font = photoWidgetText.font) {
-                                is PhotoWidgetTextFont.Default -> stringResource(
-                                    R.string.photo_widget_configure_text_font_default,
-                                )
-
-                                is PhotoWidgetTextFont.GoogleFont -> font.family
-
-                                is PhotoWidgetTextFont.Custom -> font.fileName
-                            },
+                            currentValue = photoWidgetText.font.displayValue(),
                             onClick = fontSheetState::showBottomSheet,
                             shape = shape,
                         )
@@ -315,10 +291,19 @@ fun PhotoWidgetConfigureTextTab(
     PhotoWidgetTextSizePicker(
         appSheetState = textSizeSheetState,
         currentValue = photoWidgetText.size,
-        font = photoWidgetText.font,
-        color = photoWidgetText.color,
         onApplyClick = { newValue: Int ->
             onPhotoWidgetTextChange(photoWidgetText.copyStyle(size = newValue))
+        },
+        sizeRange = PhotoWidgetText.SIZE_RANGE,
+        preview = { size: Int ->
+            TextSamplePreview(
+                text = PhotoWidgetText.Label(
+                    value = stringResource(R.string.photo_widget_configure_text_sample),
+                    size = size,
+                    font = photoWidgetText.font,
+                    color = photoWidgetText.color,
+                ),
+            )
         },
     )
 
@@ -326,13 +311,47 @@ fun PhotoWidgetConfigureTextTab(
         appSheetState = verticalOffsetSheetState,
         currentPosition = photoWidgetText.position,
         currentOffset = photoWidgetText.verticalOffset,
-        font = photoWidgetText.font,
-        color = photoWidgetText.color,
         onApplyClick = { newPosition: PhotoWidgetTextPosition, newOffset: Int ->
             onPhotoWidgetTextChange(photoWidgetText.copyStyle(position = newPosition, verticalOffset = newOffset))
         },
+        offsetRange = PhotoWidgetText.VERTICAL_OFFSET_RANGE,
+        preview = { position: PhotoWidgetTextPosition, offset: Int ->
+            TextSamplePreview(
+                text = PhotoWidgetText.Label(
+                    value = stringResource(R.string.photo_widget_configure_text_sample),
+                    position = position,
+                    verticalOffset = offset,
+                    font = photoWidgetText.font,
+                    color = photoWidgetText.color,
+                ),
+            )
+        },
     )
     // endregion Sheets
+}
+
+/**
+ * The label of this color in a list item, with its value.
+ */
+@Composable
+internal fun PhotoWidgetTextColor.displayValue(): String = buildString {
+    append(stringResource(label))
+
+    when (val color: PhotoWidgetTextColor = this@displayValue) {
+        is PhotoWidgetTextColor.Colored -> append(" (#${color.colorHex.toUpperCase(LocalLocale.current)})")
+        is PhotoWidgetTextColor.Dynamic -> append(" (${stringResource(color.type.label)})")
+        is PhotoWidgetTextColor.Palette -> append(" (${stringResource(color.type.label)})")
+    }
+}
+
+/**
+ * The name of this font in a list item.
+ */
+@Composable
+internal fun PhotoWidgetTextFont.displayValue(): String = when (this) {
+    is PhotoWidgetTextFont.Default -> stringResource(R.string.photo_widget_configure_text_font_default)
+    is PhotoWidgetTextFont.GoogleFont -> family
+    is PhotoWidgetTextFont.Custom -> fileName
 }
 
 // region Pickers
@@ -437,7 +456,7 @@ private fun PhotoWidgetTextValuePicker(
 }
 
 @Composable
-private fun PhotoWidgetTextColorPicker(
+internal fun PhotoWidgetTextColorPicker(
     appSheetState: AppSheetState,
     currentValue: PhotoWidgetTextColor,
     font: PhotoWidgetTextFont,
@@ -606,13 +625,13 @@ private fun TextColorPreview(
 }
 
 @Composable
-private fun PhotoWidgetTextFontPicker(
+internal fun PhotoWidgetTextFontPicker(
     appSheetState: AppSheetState,
     currentValue: PhotoWidgetTextFont,
     text: String,
     isGoogleFontsAvailable: Boolean,
     onOptionSelect: (PhotoWidgetTextFont) -> Unit,
-    onChooseCustomFontClick: () -> Unit,
+    onChooseCustomFontClick: (() -> Unit)?,
 ) {
     AppBottomSheet(
         sheetState = appSheetState,
@@ -656,6 +675,7 @@ private fun PhotoWidgetTextFontPicker(
         }
 
         val listState: LazyListState = rememberLazyListState()
+        val fontCount: Int = if (onChooseCustomFontClick != null) fonts.size + 1 else fonts.size
 
         LaunchedEffect(Unit) {
             val selectedIndex = if (currentValue is PhotoWidgetTextFont.Custom) {
@@ -738,23 +758,25 @@ private fun PhotoWidgetTextFontPicker(
                         }
                         appSheetState.hideBottomSheet()
                     },
-                    shape = Shapes.segment(index = index, count = fonts.size + 1),
+                    shape = Shapes.segment(index = index, count = fontCount),
                 )
             }
 
-            item(key = "custom", contentType = "font") {
-                FontListItem(
-                    headlineText = stringResource(R.string.photo_widget_configure_text_font_custom),
-                    supportingText = (currentValue as? PhotoWidgetTextFont.Custom)?.fileName,
-                    typeface = Typeface.DEFAULT,
-                    isLoading = false,
-                    selected = currentValue is PhotoWidgetTextFont.Custom,
-                    onClick = {
-                        onChooseCustomFontClick()
-                        appSheetState.hideBottomSheet()
-                    },
-                    shape = Shapes.segment(index = fonts.size, count = fonts.size + 1),
-                )
+            if (onChooseCustomFontClick != null) {
+                item(key = "custom", contentType = "font") {
+                    FontListItem(
+                        headlineText = stringResource(R.string.photo_widget_configure_text_font_custom),
+                        supportingText = (currentValue as? PhotoWidgetTextFont.Custom)?.fileName,
+                        typeface = Typeface.DEFAULT,
+                        isLoading = false,
+                        selected = currentValue is PhotoWidgetTextFont.Custom,
+                        onClick = {
+                            onChooseCustomFontClick()
+                            appSheetState.hideBottomSheet()
+                        },
+                        shape = Shapes.segment(index = fonts.size, count = fontCount),
+                    )
+                }
             }
         }
     }
@@ -834,12 +856,12 @@ private fun FontListItem(
 }
 
 @Composable
-private fun PhotoWidgetTextSizePicker(
+internal fun PhotoWidgetTextSizePicker(
     appSheetState: AppSheetState,
     currentValue: Int,
-    font: PhotoWidgetTextFont,
-    color: PhotoWidgetTextColor,
     onApplyClick: (Int) -> Unit,
+    sizeRange: IntRange,
+    preview: @Composable (size: Int) -> Unit,
 ) {
     AppBottomSheet(
         sheetState = appSheetState,
@@ -849,28 +871,15 @@ private fun PhotoWidgetTextSizePicker(
         ) {
             var updatedValue: Int by rememberSaveable(currentValue) { mutableIntStateOf(currentValue) }
 
-            WidgetPositionViewer(
-                photoWidget = PhotoWidget(
-                    currentPhoto = LocalSamplePhoto.current,
-                    text = PhotoWidgetText.Label(
-                        value = stringResource(R.string.photo_widget_configure_text_sample),
-                        size = updatedValue,
-                        font = font,
-                        color = color,
-                    ),
-                ),
-                modifier = Modifier
-                    .width(200.dp)
-                    .aspectRatio(.75f),
-            )
+            preview(updatedValue)
 
             NumberSpinner(
                 value = updatedValue,
                 onIncreaseClick = { updatedValue++ },
                 onDecreaseClick = { updatedValue-- },
                 modifier = Modifier.align(Alignment.CenterHorizontally),
-                lowerBound = PhotoWidgetText.SIZE_RANGE.first,
-                upperBound = PhotoWidgetText.SIZE_RANGE.last,
+                lowerBound = sizeRange.first,
+                upperBound = sizeRange.last,
             )
 
             Button(
@@ -890,13 +899,13 @@ private fun PhotoWidgetTextSizePicker(
 }
 
 @Composable
-private fun PhotoWidgetVerticalOffsetPicker(
+internal fun PhotoWidgetVerticalOffsetPicker(
     appSheetState: AppSheetState,
     currentPosition: PhotoWidgetTextPosition,
     currentOffset: Int,
-    font: PhotoWidgetTextFont,
-    color: PhotoWidgetTextColor,
     onApplyClick: (PhotoWidgetTextPosition, Int) -> Unit,
+    offsetRange: IntRange,
+    preview: @Composable (position: PhotoWidgetTextPosition, offset: Int) -> Unit,
 ) {
     AppBottomSheet(
         sheetState = appSheetState,
@@ -911,21 +920,7 @@ private fun PhotoWidgetVerticalOffsetPicker(
                 mutableIntStateOf(currentOffset)
             }
 
-            WidgetPositionViewer(
-                photoWidget = PhotoWidget(
-                    currentPhoto = LocalSamplePhoto.current,
-                    text = PhotoWidgetText.Label(
-                        value = stringResource(R.string.photo_widget_configure_text_sample),
-                        position = updatedPosition,
-                        verticalOffset = updatedOffset,
-                        font = font,
-                        color = color,
-                    ),
-                ),
-                modifier = Modifier
-                    .width(200.dp)
-                    .aspectRatio(.75f),
-            )
+            preview(updatedPosition, updatedOffset)
 
             Row(
                 modifier = Modifier
@@ -955,8 +950,8 @@ private fun PhotoWidgetVerticalOffsetPicker(
                 value = updatedOffset,
                 onIncreaseClick = { updatedOffset++ },
                 onDecreaseClick = { updatedOffset-- },
-                lowerBound = updatedPosition.verticalOffsetRange.first,
-                upperBound = updatedPosition.verticalOffsetRange.last,
+                lowerBound = updatedPosition.verticalOffsetRange(range = offsetRange).first,
+                upperBound = updatedPosition.verticalOffsetRange(range = offsetRange).last,
             )
 
             DefaultSheetFooterButtons(
@@ -972,10 +967,26 @@ private fun PhotoWidgetVerticalOffsetPicker(
         }
     }
 }
+
+/**
+ * The sample text over the sample photo, as the widget draws it.
+ */
+@Composable
+private fun TextSamplePreview(text: PhotoWidgetText.Label) {
+    WidgetPositionViewer(
+        photoWidget = PhotoWidget(
+            currentPhoto = LocalSamplePhoto.current,
+            text = text,
+        ),
+        modifier = Modifier
+            .width(200.dp)
+            .aspectRatio(.75f),
+    )
+}
 // endregion Pickers
 
 @Composable
-private fun rememberIsGoogleFontsAvailable(): Boolean {
+internal fun rememberIsGoogleFontsAvailable(): Boolean {
     val localContext = LocalContext.current
     val localInspectionMode: Boolean = LocalInspectionMode.current
 

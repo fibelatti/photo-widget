@@ -235,7 +235,7 @@ class PhotoWidgetConfigureActivity : AppCompatActivity() {
     }
 
     private fun widgetAdded(appWidgetId: Int) {
-        viewModel.widgetAdded()
+        viewModel.widgetAdded(addedWidgetId = appWidgetId)
 
         val resultValue = Intent().apply {
             this.appWidgetId = appWidgetId

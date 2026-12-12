@@ -477,6 +477,20 @@
     <string name="photo_widget_action_reset">Reset</string>
     <string name="photo_widget_action_retry">Retry</string>
 
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Screen saver</string>
+    <string name="screen_saver_settings_description">Choose a widget to show in full screen while the screen saver is on. Photos change according to the widget interval, and GIFs play on a loop.</string>
+    <string name="screen_saver_settings_empty">There are no widgets that can be used as a screen saver yet. Create or edit a GIF widget, or a widget with multiple photos that change on an interval, to use it here.</string>
+    <string name="screen_saver_settings_selected">Selected</string>
+    <string name="screen_saver_settings_link">Use a widget as screen saver</string>
+    <string name="screen_saver_settings_link_description">Show a widget\'s photos in full screen when the screen saver turns on</string>
+    <string name="screen_saver_settings_show_clock">Show clock</string>
+    <string name="screen_saver_settings_background_match_photo">Match photo</string>
+    <string name="screen_saver_no_widget">Choose a widget in the screen saver settings to show its photos here</string>
+    <string name="screen_saver_widget_unavailable">The widget chosen for the screen saver can\'t be shown. Edit it or choose another widget in the screen saver settings</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">The screen saver can\'t show this widget with its current settings. It needs to be a GIF, or have two or more photos that change on an interval.</string>
+    <string name="screen_saver_settings_edit_hint">To show a clock or change how the photos are displayed, edit the selected widget and open its %1$s tab.</string>
+
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Scroll to view more</string>
 

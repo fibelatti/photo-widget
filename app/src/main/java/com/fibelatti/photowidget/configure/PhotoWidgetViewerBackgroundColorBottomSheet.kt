@@ -1,6 +1,7 @@
 package com.fibelatti.photowidget.configure
 
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +50,7 @@ fun PhotoWidgetViewerBackgroundColorBottomSheet(
     currentColorHex: String?,
     onApplyClick: (String) -> Unit,
     onResetClick: () -> Unit,
+    @StringRes resetLabel: Int = R.string.photo_widget_configure_tap_action_viewer_background_color_default,
 ) {
     AppBottomSheet(
         sheetState = sheetState,
@@ -59,6 +61,7 @@ fun PhotoWidgetViewerBackgroundColorBottomSheet(
                 onApplyClick(hex)
                 sheetState.hideBottomSheet()
             },
+            resetLabel = resetLabel,
             onResetClick = {
                 onResetClick()
                 sheetState.hideBottomSheet()
@@ -71,6 +74,7 @@ fun PhotoWidgetViewerBackgroundColorBottomSheet(
 private fun ViewerBackgroundColorContent(
     currentColorHex: String?,
     onApplyClick: (String) -> Unit,
+    @StringRes resetLabel: Int,
     onResetClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -125,9 +129,7 @@ private fun ViewerBackgroundColorContent(
                     modifier = Modifier.weight(1f),
                 ) {
                     AutoSizeText(
-                        text = stringResource(
-                            R.string.photo_widget_configure_tap_action_viewer_background_color_default,
-                        ),
+                        text = stringResource(resetLabel),
                         maxLines = 1,
                     )
                 }
@@ -151,6 +153,7 @@ private fun ViewerBackgroundColorContentPreview() {
         ViewerBackgroundColorContent(
             currentColorHex = null,
             onApplyClick = {},
+            resetLabel = R.string.photo_widget_configure_tap_action_viewer_background_color_default,
             onResetClick = {},
         )
     }

@@ -408,6 +408,19 @@
     <string name="photo_widget_action_delete_permanently">Elimina definitivamente</string>
     <string name="photo_widget_action_reset">Reimposta</string>
     <string name="photo_widget_action_retry">Riprova</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Salvaschermo</string>
+    <string name="screen_saver_settings_description">Scegli un widget da mostrare a schermo intero mentre il salvaschermo è attivo. Le foto cambiano in base all\'intervallo del widget e le GIF vengono riprodotte in loop.</string>
+    <string name="screen_saver_settings_empty">Non ci sono ancora widget utilizzabili come salvaschermo. Crea o modifica un widget GIF, o un widget con più foto che cambiano a intervalli, per usarlo qui.</string>
+    <string name="screen_saver_settings_selected">Selezionato</string>
+    <string name="screen_saver_settings_link">Usa un widget come salvaschermo</string>
+    <string name="screen_saver_settings_link_description">Mostra le foto di un widget a schermo intero quando si attiva il salvaschermo</string>
+    <string name="screen_saver_settings_show_clock">Mostra orologio</string>
+    <string name="screen_saver_settings_background_match_photo">Come la foto</string>
+    <string name="screen_saver_no_widget">Scegli un widget nelle impostazioni del salvaschermo per mostrarne le foto qui</string>
+    <string name="screen_saver_widget_unavailable">Il widget scelto per il salvaschermo non può essere mostrato. Modificalo o scegli un altro widget nelle impostazioni del salvaschermo</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">Il salvaschermo non può mostrare questo widget con le impostazioni attuali. Deve essere una GIF o avere due o più foto che cambiano a intervalli.</string>
+    <string name="screen_saver_settings_edit_hint">Per mostrare un orologio o cambiare il modo in cui vengono mostrate le foto, modifica il widget selezionato e apri la sua scheda %1$s.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Scorri per visualizzare altro</string>
     <string name="warning_experimental">Sperimentale</string>

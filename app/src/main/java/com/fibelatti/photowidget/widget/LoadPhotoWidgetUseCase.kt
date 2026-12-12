@@ -129,6 +129,7 @@ class LoadPhotoWidgetUseCase @Inject constructor(
             text = getWidgetText(appWidgetId = appWidgetId),
             gifInterval = getWidgetGifInterval(appWidgetId = appWidgetId),
             deletionTimestamp = getWidgetDeletionTimestamp(appWidgetId = appWidgetId),
+            screenSaver = getWidgetScreenSaver(appWidgetId = appWidgetId),
         )
     }
 }

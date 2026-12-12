@@ -405,6 +405,19 @@
     <string name="photo_widget_action_delete_permanently">Permanenteng burahin</string>
     <string name="photo_widget_action_reset">I-reset</string>
     <string name="photo_widget_action_retry">Subukang muli</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Screen saver</string>
+    <string name="screen_saver_settings_description">Pumili ng widget na ipapakita sa full screen habang naka-on ang screen saver. Nagbabago ang mga larawan ayon sa interval ng widget, at paulit-ulit na nagpe-play ang mga GIF.</string>
+    <string name="screen_saver_settings_empty">Wala pang mga widget na magagamit bilang screen saver. Gumawa o mag-edit ng GIF widget, o ng widget na may maraming larawan na nagbabago ayon sa interval, para magamit ito rito.</string>
+    <string name="screen_saver_settings_selected">Napili</string>
+    <string name="screen_saver_settings_link">Gumamit ng widget bilang screen saver</string>
+    <string name="screen_saver_settings_link_description">Ipakita ang mga larawan ng isang widget sa full screen kapag nag-on ang screen saver</string>
+    <string name="screen_saver_settings_show_clock">Ipakita ang orasan</string>
+    <string name="screen_saver_settings_background_match_photo">Itugma sa larawan</string>
+    <string name="screen_saver_no_widget">Pumili ng widget sa mga setting ng screen saver para ipakita ang mga larawan nito rito</string>
+    <string name="screen_saver_widget_unavailable">Hindi maipakita ang widget na pinili para sa screen saver. I-edit ito o pumili ng ibang widget sa mga setting ng screen saver</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">Hindi maipapakita ng screen saver ang widget na ito sa kasalukuyang mga setting nito. Kailangan itong maging GIF, o magkaroon ng dalawa o higit pang larawan na nagbabago ayon sa interval.</string>
+    <string name="screen_saver_settings_edit_hint">Para magpakita ng orasan o baguhin kung paano ipinapakita ang mga larawan, i-edit ang napiling widget at buksan ang %1$s tab nito.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Mag-scroll para makita pa</string>
     <string name="warning_experimental">Pang-eksperimento</string>

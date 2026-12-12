@@ -407,6 +407,19 @@
     <string name="photo_widget_action_delete_permanently">Dauerhaft löschen</string>
     <string name="photo_widget_action_reset">Zurücksetzen</string>
     <string name="photo_widget_action_retry">Erneut versuchen</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Bildschirmschoner</string>
+    <string name="screen_saver_settings_description">Wähle ein Widget aus, um es im Vollbild anzuzeigen, während der Bildschirmschoner aktiv ist. Die Fotos wechseln entsprechend dem Intervall des Widgets und GIFs werden in einer Schleife abgespielt.</string>
+    <string name="screen_saver_settings_empty">Es gibt noch keine Widgets, die als Bildschirmschoner verwendet werden können. Erstelle oder bearbeite ein GIF-Widget oder ein Widget mit mehreren Fotos, die in einem Intervall wechseln, um es hier zu verwenden.</string>
+    <string name="screen_saver_settings_selected">Ausgewählt</string>
+    <string name="screen_saver_settings_link">Ein Widget als Bildschirmschoner verwenden</string>
+    <string name="screen_saver_settings_link_description">Die Fotos eines Widgets im Vollbild anzeigen, wenn der Bildschirmschoner startet</string>
+    <string name="screen_saver_settings_show_clock">Uhr anzeigen</string>
+    <string name="screen_saver_settings_background_match_photo">Wie das Foto</string>
+    <string name="screen_saver_no_widget">Wähle in den Bildschirmschoner-Einstellungen ein Widget aus, um seine Fotos hier anzuzeigen</string>
+    <string name="screen_saver_widget_unavailable">Das für den Bildschirmschoner ausgewählte Widget kann nicht angezeigt werden. Bearbeite es oder wähle in den Bildschirmschoner-Einstellungen ein anderes Widget aus</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">Der Bildschirmschoner kann dieses Widget mit den aktuellen Einstellungen nicht anzeigen. Es muss ein GIF sein oder mindestens zwei Fotos haben, die in einem Intervall wechseln.</string>
+    <string name="screen_saver_settings_edit_hint">Um eine Uhr anzuzeigen oder die Darstellung der Fotos zu ändern, bearbeite das ausgewählte Widget und öffne den %1$s-Tab.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Scrollen, um mehr anzuzeigen</string>
     <string name="warning_experimental">Experimentell</string>

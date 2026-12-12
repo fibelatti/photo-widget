@@ -413,6 +413,19 @@
     <string name="photo_widget_action_delete_permanently">מחק לצמיתות</string>
     <string name="photo_widget_action_reset">איפוס</string>
     <string name="photo_widget_action_retry">ניסיון חוזר</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">שומר מסך</string>
+    <string name="screen_saver_settings_description">בחר ווידג\'ט להצגה במסך מלא בזמן ששומר המסך פועל. התמונות מתחלפות לפי מרווח הזמן של הווידג\'ט, וקובצי ה-GIF מתנגנים בלולאה.</string>
+    <string name="screen_saver_settings_empty">עדיין אין ווידג\'טים שאפשר להשתמש בהם כשומר מסך. צור או ערוך ווידג\'ט של GIF, או ווידג\'ט עם כמה תמונות שמתחלפות לפי מרווח זמן, כדי להשתמש בו כאן.</string>
+    <string name="screen_saver_settings_selected">נבחר</string>
+    <string name="screen_saver_settings_link">שימוש בווידג\'ט כשומר מסך</string>
+    <string name="screen_saver_settings_link_description">הצג את התמונות של ווידג\'ט במסך מלא כששומר המסך מופעל</string>
+    <string name="screen_saver_settings_show_clock">הצגת שעון</string>
+    <string name="screen_saver_settings_background_match_photo">התאמה לתמונה</string>
+    <string name="screen_saver_no_widget">בחר ווידג\'ט בהגדרות שומר המסך כדי להציג כאן את התמונות שלו</string>
+    <string name="screen_saver_widget_unavailable">לא ניתן להציג את הווידג\'ט שנבחר לשומר המסך. ערוך אותו או בחר ווידג\'ט אחר בהגדרות שומר המסך</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">שומר המסך לא יכול להציג את הווידג\'ט הזה עם ההגדרות הנוכחיות שלו. הוא צריך להיות GIF, או לכלול שתי תמונות או יותר שמתחלפות לפי מרווח זמן.</string>
+    <string name="screen_saver_settings_edit_hint">כדי להציג שעון או לשנות את אופן הצגת התמונות, ערוך את הווידג\'ט שנבחר ופתח את לשונית %1$s שלו.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">גלול כדי לראות עוד</string>
     <string name="warning_experimental">ניסיוני</string>

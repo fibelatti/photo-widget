@@ -1,5 +1,6 @@
 package com.fibelatti.photowidget.preferences
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import androidx.core.content.edit
 import com.fibelatti.photowidget.model.DirectorySorting
@@ -112,6 +113,21 @@ class UserPreferencesStorage @Inject constructor(@ApplicationContext context: Co
         set(value) {
             sharedPreferences.edit { putBoolean(Preference.HIGHLIGHT_TRANSPARENT_WIDGETS.value, value) }
             _userPreferences.update { current -> current.copy(highlightTransparentWidgets = value) }
+        }
+
+    /**
+     * The ID of the widget whose photos are shown by the screen saver, or
+     * [AppWidgetManager.INVALID_APPWIDGET_ID] if none was chosen.
+     */
+    var screenSaverWidgetId: Int
+        get() {
+            return sharedPreferences.getInt(
+                Preference.SCREEN_SAVER_WIDGET_ID.value,
+                AppWidgetManager.INVALID_APPWIDGET_ID,
+            )
+        }
+        set(value) {
+            sharedPreferences.edit { putInt(Preference.SCREEN_SAVER_WIDGET_ID.value, value) }
         }
     // endregion App
 
@@ -395,6 +411,7 @@ class UserPreferencesStorage @Inject constructor(@ApplicationContext context: Co
         USE_TRUE_BLACK(value = "user_preferences_use_true_black"),
         APP_DYNAMIC_COLORS(value = "user_preferences_dynamic_colors"),
         HIGHLIGHT_TRANSPARENT_WIDGETS(value = "user_preferences_highlight_transparent_widgets"),
+        SCREEN_SAVER_WIDGET_ID(value = "user_preferences_screen_saver_widget_id"),
         WIDGET_ENABLE_CROSSFADE(value = "widget_settings_enable_crossfade"),
         FOLDER_SYNC_INTERVAL(value = "widget_settings_folder_sync_interval"),
         REMOTE_VIEWS_BITMAP_MEMORY_CAP(value = "remote_views_bitmap_memory_cap"),

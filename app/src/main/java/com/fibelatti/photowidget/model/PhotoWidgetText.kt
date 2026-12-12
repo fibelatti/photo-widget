@@ -202,12 +202,15 @@ enum class PhotoWidgetTextPosition(@StringRes val label: Int) {
     BOTTOM(label = R.string.photo_widget_configure_text_position_bottom),
     ;
 
-    val verticalOffsetRange: IntRange
-        get() = when (this) {
-            TOP -> 0..PhotoWidgetText.VERTICAL_OFFSET_RANGE.last
-            CENTER -> PhotoWidgetText.VERTICAL_OFFSET_RANGE
-            BOTTOM -> PhotoWidgetText.VERTICAL_OFFSET_RANGE.first..0
-        }
+    /**
+     * The part of [range] that keeps the text within the bounds from this position: only downwards
+     * from the top, and only upwards from the bottom.
+     */
+    fun verticalOffsetRange(range: IntRange): IntRange = when (this) {
+        TOP -> 0..range.last
+        CENTER -> range
+        BOTTOM -> range.first..0
+    }
 }
 
 /**
@@ -218,18 +221,24 @@ enum class PhotoWidgetTextPosition(@StringRes val label: Int) {
  * for [PhotoWidgetTextPosition.CENTER].
  */
 val PhotoWidgetText.verticalPadding: Pair<Int, Int>
-    get() {
-        val padding: Int = when (position) {
-            PhotoWidgetTextPosition.CENTER -> abs(verticalOffset) * 2
-            else -> abs(verticalOffset)
-        }
+    get() = position.verticalPadding(verticalOffset = verticalOffset)
 
-        return when {
-            verticalOffset > 0 -> padding to 0
-            verticalOffset < 0 -> 0 to padding
-            else -> 0 to 0
-        }
+/**
+ * The (top, bottom) padding that moves content [verticalOffset] units from this position: down when
+ * positive, up when negative. See [PhotoWidgetText.verticalPadding].
+ */
+fun PhotoWidgetTextPosition.verticalPadding(verticalOffset: Int): Pair<Int, Int> {
+    val padding: Int = when (this) {
+        PhotoWidgetTextPosition.CENTER -> abs(verticalOffset) * 2
+        else -> abs(verticalOffset)
     }
+
+    return when {
+        verticalOffset > 0 -> padding to 0
+        verticalOffset < 0 -> 0 to padding
+        else -> 0 to 0
+    }
+}
 
 /**
  * Creates a [Bitmap] representation of this [PhotoWidgetText].

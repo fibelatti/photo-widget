@@ -421,6 +421,19 @@
     <string name="photo_widget_action_delete_permanently">Удалить навсегда</string>
     <string name="photo_widget_action_reset">Сбросить</string>
     <string name="photo_widget_action_retry">Повторить</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Заставка</string>
+    <string name="screen_saver_settings_description">Выберите виджет, чтобы показывать его на весь экран, пока включена заставка. Фотографии меняются с интервалом виджета, а GIF воспроизводятся по кругу.</string>
+    <string name="screen_saver_settings_empty">Пока нет виджетов, которые можно использовать в качестве заставки. Создайте или измените виджет с GIF или виджет с несколькими фотографиями, которые меняются с заданным интервалом, чтобы использовать его здесь.</string>
+    <string name="screen_saver_settings_selected">Выбрано</string>
+    <string name="screen_saver_settings_link">Использовать виджет как заставку</string>
+    <string name="screen_saver_settings_link_description">Показывать фотографии виджета на весь экран при включении заставки</string>
+    <string name="screen_saver_settings_show_clock">Показывать часы</string>
+    <string name="screen_saver_settings_background_match_photo">Как на фото</string>
+    <string name="screen_saver_no_widget">Выберите виджет в настройках заставки, чтобы показывать здесь его фотографии</string>
+    <string name="screen_saver_widget_unavailable">Виджет, выбранный для заставки, не может быть показан. Измените его или выберите другой виджет в настройках заставки</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">Заставка не может показывать этот виджет с текущими настройками. Это должен быть GIF или виджет с двумя или более фотографиями, которые меняются с интервалом.</string>
+    <string name="screen_saver_settings_edit_hint">Чтобы показывать часы или изменить отображение фотографий, отредактируйте выбранный виджет и откройте вкладку «%1$s».</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Прокрутите, чтобы увидеть больше</string>
     <string name="warning_experimental">Экспериментальный</string>

@@ -397,6 +397,19 @@
     <string name="photo_widget_action_delete_permanently">永久删除</string>
     <string name="photo_widget_action_reset">重置</string>
     <string name="photo_widget_action_retry">重试</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">屏幕保护程序</string>
+    <string name="screen_saver_settings_description">选择一个小组件，在屏幕保护程序开启时全屏显示。照片会按照小组件的间隔切换，GIF 会循环播放。</string>
+    <string name="screen_saver_settings_empty">目前还没有可用作屏幕保护程序的小组件。创建或编辑一个 GIF 小组件，或包含多张照片并按间隔切换的小组件，即可在此使用。</string>
+    <string name="screen_saver_settings_selected">已选择</string>
+    <string name="screen_saver_settings_link">将小组件用作屏幕保护程序</string>
+    <string name="screen_saver_settings_link_description">屏幕保护程序开启时，全屏显示小组件的照片</string>
+    <string name="screen_saver_settings_show_clock">显示时钟</string>
+    <string name="screen_saver_settings_background_match_photo">匹配照片</string>
+    <string name="screen_saver_no_widget">在屏幕保护程序设置中选择一个小组件，即可在此显示其照片</string>
+    <string name="screen_saver_widget_unavailable">无法显示为屏幕保护程序选择的小组件。请编辑该小组件，或在屏幕保护程序设置中选择其他小组件</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">屏幕保护程序无法以当前设置显示此小组件。它需要是 GIF，或包含两张或更多按间隔切换的照片。</string>
+    <string name="screen_saver_settings_edit_hint">如需显示时钟或更改照片的显示方式，请编辑所选小组件并打开其“%1$s”页。</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">滚动查看更多</string>
     <string name="warning_experimental">实验性功能</string>

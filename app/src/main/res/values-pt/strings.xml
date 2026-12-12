@@ -405,6 +405,19 @@
     <string name="photo_widget_action_delete_permanently">Excluir permanentemente</string>
     <string name="photo_widget_action_reset">Redefinir</string>
     <string name="photo_widget_action_retry">Tentar novamente</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Protetor de tela</string>
+    <string name="screen_saver_settings_description">Escolha um widget para mostrar em tela cheia enquanto o protetor de tela estiver ativo. As fotos mudam de acordo com o intervalo do widget, e os GIFs são reproduzidos em loop.</string>
+    <string name="screen_saver_settings_empty">Ainda não há widgets que possam ser usados como protetor de tela. Crie ou edite um widget de GIF, ou um widget com várias fotos que mudam em um intervalo, para usá-lo aqui.</string>
+    <string name="screen_saver_settings_selected">Selecionado</string>
+    <string name="screen_saver_settings_link">Usar um widget como protetor de tela</string>
+    <string name="screen_saver_settings_link_description">Mostre as fotos de um widget em tela cheia quando o protetor de tela for ativado</string>
+    <string name="screen_saver_settings_show_clock">Mostrar relógio</string>
+    <string name="screen_saver_settings_background_match_photo">Combinar com a foto</string>
+    <string name="screen_saver_no_widget">Escolha um widget nas configurações do protetor de tela para mostrar suas fotos aqui</string>
+    <string name="screen_saver_widget_unavailable">O widget escolhido para o protetor de tela não pode ser exibido. Edite-o ou escolha outro widget nas configurações do protetor de tela</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">O protetor de tela não pode exibir este widget com as configurações atuais. Ele precisa ser um GIF ou ter duas ou mais fotos que mudem em um intervalo.</string>
+    <string name="screen_saver_settings_edit_hint">Para mostrar um relógio ou mudar como as fotos são exibidas, edite o widget selecionado e abra a aba %1$s.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Role para ver mais</string>
     <string name="warning_experimental">Experimental</string>

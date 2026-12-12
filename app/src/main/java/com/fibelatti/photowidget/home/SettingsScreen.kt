@@ -1,7 +1,9 @@
 package com.fibelatti.photowidget.home
 
 import android.app.AlarmManager
+import android.content.Intent
 import android.os.PowerManager
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -51,6 +53,7 @@ import com.fibelatti.ui.component.SegmentedColumn
 import com.fibelatti.ui.component.rememberAppSheetState
 import com.fibelatti.ui.foundation.Shapes
 import com.fibelatti.ui.icons.Alarm
+import com.fibelatti.ui.icons.Album
 import com.fibelatti.ui.icons.AppIcons
 import com.fibelatti.ui.icons.Appearance
 import com.fibelatti.ui.icons.Backup
@@ -73,6 +76,7 @@ import com.google.android.material.color.DynamicColors
 fun SettingsScreen(
     onDefaultsClick: () -> Unit,
     onWidgetSettingsClick: () -> Unit,
+    onScreenSaverClick: () -> Unit,
     onDataSaverClick: () -> Unit,
     onKeepAliveClick: () -> Unit,
     onAppearanceClick: () -> Unit,
@@ -117,6 +121,7 @@ fun SettingsScreen(
     SettingsScreen(
         onDefaultsClick = onDefaultsClick,
         onWidgetSettingsClick = onWidgetSettingsClick,
+        onScreenSaverClick = onScreenSaverClick,
         onDataSaverClick = onDataSaverClick,
         canScheduleExactAlarms = canScheduleExactAlarms,
         onScheduleExactAlarmsClick = { showExactAlarmsDialog = true },
@@ -160,6 +165,7 @@ fun SettingsScreen(
 private fun SettingsScreen(
     onDefaultsClick: () -> Unit,
     onWidgetSettingsClick: () -> Unit,
+    onScreenSaverClick: () -> Unit,
     onDataSaverClick: () -> Unit,
     canScheduleExactAlarms: Boolean,
     onScheduleExactAlarmsClick: () -> Unit,
@@ -178,6 +184,11 @@ private fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val showDynamicColors: Boolean = DynamicColors.isDynamicColorAvailable() || LocalInspectionMode.current
+    val localContext = LocalContext.current
+    // Devices without screen saver support usually have no screen saver settings either
+    val showScreenSaver: Boolean = remember(localContext) {
+        Intent(Settings.ACTION_DREAM_SETTINGS).resolveActivity(localContext.packageManager) != null
+    } || LocalInspectionMode.current
 
     Column(
         modifier = modifier
@@ -209,6 +220,18 @@ private fun SettingsScreen(
                     description = R.string.widget_settings_description,
                     shape = shape,
                 )
+            }
+
+            if (showScreenSaver) {
+                item { shape: Shape ->
+                    SettingsListItem(
+                        icon = rememberVectorPainter(AppIcons.Album),
+                        label = R.string.screen_saver_settings_link,
+                        onClick = onScreenSaverClick,
+                        description = R.string.screen_saver_settings_link_description,
+                        shape = shape,
+                    )
+                }
             }
         }
 
@@ -465,6 +488,7 @@ private fun SettingsScreenPreview() {
         SettingsScreen(
             onDefaultsClick = {},
             onWidgetSettingsClick = {},
+            onScreenSaverClick = {},
             onDataSaverClick = {},
             canScheduleExactAlarms = false,
             onScheduleExactAlarmsClick = {},

@@ -397,6 +397,19 @@
     <string name="photo_widget_action_delete_permanently">完全に削除</string>
     <string name="photo_widget_action_reset">リセット</string>
     <string name="photo_widget_action_retry">再試行</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">スクリーンセーバー</string>
+    <string name="screen_saver_settings_description">スクリーンセーバーの動作中に全画面で表示するウィジェットを選択してください。写真はウィジェットの間隔に従って切り替わり、GIFはループ再生されます。</string>
+    <string name="screen_saver_settings_empty">スクリーンセーバーとして使用できるウィジェットはまだありません。ここで使用するには、GIFウィジェット、または一定間隔で切り替わる複数の写真を含むウィジェットを作成または編集してください。</string>
+    <string name="screen_saver_settings_selected">選択中</string>
+    <string name="screen_saver_settings_link">ウィジェットをスクリーンセーバーとして使用</string>
+    <string name="screen_saver_settings_link_description">スクリーンセーバーの起動時にウィジェットの写真を全画面で表示します</string>
+    <string name="screen_saver_settings_show_clock">時計を表示</string>
+    <string name="screen_saver_settings_background_match_photo">写真に合わせる</string>
+    <string name="screen_saver_no_widget">スクリーンセーバーの設定でウィジェットを選択すると、ここに写真が表示されます</string>
+    <string name="screen_saver_widget_unavailable">スクリーンセーバーに選択したウィジェットを表示できません。ウィジェットを編集するか、スクリーンセーバーの設定で別のウィジェットを選択してください</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">現在の設定では、スクリーンセーバーでこのウィジェットを表示できません。GIFであるか、一定の間隔で切り替わる2枚以上の写真が必要です。</string>
+    <string name="screen_saver_settings_edit_hint">時計を表示したり写真の表示方法を変更したりするには、選択したウィジェットを編集して「%1$s」タブを開いてください。</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">スクロールしてもっと表示</string>
     <string name="warning_experimental">試験的</string>

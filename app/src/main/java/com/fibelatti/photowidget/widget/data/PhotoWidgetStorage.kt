@@ -9,6 +9,7 @@ import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
+import com.fibelatti.photowidget.model.PhotoWidgetScreenSaver
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.PhotoWidgetTapAction
 import com.fibelatti.photowidget.model.PhotoWidgetText
@@ -1042,6 +1043,14 @@ class PhotoWidgetStorage @Inject constructor(
 
     fun getWidgetGifInterval(appWidgetId: Int): Long {
         return sharedPreferences.getWidgetGifInterval(appWidgetId = appWidgetId)
+    }
+
+    fun saveWidgetScreenSaver(appWidgetId: Int, screenSaver: PhotoWidgetScreenSaver) {
+        sharedPreferences.saveWidgetScreenSaver(appWidgetId = appWidgetId, screenSaver = screenSaver)
+    }
+
+    fun getWidgetScreenSaver(appWidgetId: Int): PhotoWidgetScreenSaver {
+        return sharedPreferences.getWidgetScreenSaver(appWidgetId = appWidgetId)
     }
 
     fun saveWidgetDeletionTimestamp(appWidgetId: Int, timestamp: Long?) {

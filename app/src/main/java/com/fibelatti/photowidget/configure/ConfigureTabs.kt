@@ -39,16 +39,20 @@ enum class ConfigureTab(
     APPEARANCE(title = R.string.photo_widget_configure_tab_appearance),
     TEXT(title = R.string.photo_widget_configure_tab_text),
     BEHAVIOR(title = R.string.photo_widget_configure_tab_behavior),
+    SCREEN_SAVER(title = R.string.screen_saver_settings_title),
 }
 
 @Composable
 inline fun ConfigureTabs(
+    tabs: List<ConfigureTab>,
     modifier: Modifier = Modifier,
     tabHeight: Dp = 48.dp,
     tabContent: @Composable (ConfigureTab) -> Unit,
 ) {
     var selectedTab: ConfigureTab by rememberSaveable { mutableStateOf(ConfigureTab.CONTENT) }
-    val selectedTabIndex: Int = selectedTab.ordinal
+    // The restored tab may not be available yet, e.g. the screen saver tab before the widget loads
+    val currentTab: ConfigureTab = if (selectedTab in tabs) selectedTab else tabs.first()
+    val selectedTabIndex: Int = tabs.indexOf(currentTab)
 
     Column(
         modifier = modifier.fillMaxSize(),
@@ -69,9 +73,9 @@ inline fun ConfigureTabs(
             divider = {},
             minTabWidth = 105.dp,
         ) {
-            ConfigureTab.entries.forEach { tab ->
+            tabs.forEach { tab ->
                 Tab(
-                    selected = selectedTab == tab,
+                    selected = currentTab == tab,
                     onClick = { selectedTab = tab },
                     modifier = Modifier
                         .height(tabHeight)
@@ -92,7 +96,7 @@ inline fun ConfigureTabs(
                 .fillMaxWidth()
                 .weight(1f),
         ) {
-            tabContent(selectedTab)
+            tabContent(currentTab)
         }
     }
 }
@@ -104,6 +108,7 @@ inline fun ConfigureTabs(
 private fun ConfigureTabsPreview() {
     ExtendedTheme {
         ConfigureTabs(
+            tabs = ConfigureTab.entries,
             modifier = Modifier.systemBarsPadding(),
             tabContent = {},
         )

@@ -45,6 +45,8 @@ class SavePhotoWidgetUseCase @Inject constructor(
 
         photoWidgetStorage.saveWidgetGifInterval(appWidgetId = appWidgetId, interval = photoWidget.gifInterval)
 
+        photoWidgetStorage.saveWidgetScreenSaver(appWidgetId = appWidgetId, screenSaver = photoWidget.screenSaver)
+
         // Last, so the sync reads everything that was just saved, such as the directory sorting
         syncMissingDisplayNames(appWidgetId = appWidgetId, photoWidget = photoWidget)
 

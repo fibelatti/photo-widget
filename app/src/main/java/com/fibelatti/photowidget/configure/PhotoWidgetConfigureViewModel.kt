@@ -15,6 +15,7 @@ import com.fibelatti.photowidget.model.PhotoWidgetBorder
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
 import com.fibelatti.photowidget.model.PhotoWidgetLoadStage
 import com.fibelatti.photowidget.model.PhotoWidgetLoopingInterval
+import com.fibelatti.photowidget.model.PhotoWidgetScreenSaver
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.PhotoWidgetTapActions
 import com.fibelatti.photowidget.model.PhotoWidgetText
@@ -113,6 +114,8 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                 current.copy(
                     widgetId = effectiveWidgetId,
                     knownWidgets = knownWidgets,
+                    isScreenSaverSource = !PhotoWidget.isDraftWidgetId(effectiveWidgetId) &&
+                        effectiveWidgetId == userPreferencesStorage.screenSaverWidgetId,
                 )
             }
 
@@ -809,6 +812,12 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
         }
     }
 
+    fun screenSaverChanged(screenSaver: PhotoWidgetScreenSaver) {
+        _state.update { current ->
+            current.copy(photoWidget = current.photoWidget.copy(screenSaver = screenSaver))
+        }
+    }
+
     fun tapActionSelected(tapActions: PhotoWidgetTapActions) {
         _state.update { current ->
             current.copy(photoWidget = current.photoWidget.copy(tapActions = tapActions))
@@ -999,10 +1008,17 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
         }
     }
 
-    fun widgetAdded() {
+    fun widgetAdded(addedWidgetId: Int) {
+        val restoredId: Int = restoreFromId ?: return
+
+        // The restored widget replaces the original, including as the screen saver source
+        if (userPreferencesStorage.screenSaverWidgetId == restoredId) {
+            userPreferencesStorage.screenSaverWidgetId = addedWidgetId
+        }
+
         scope.launch {
             withContext(NonCancellable) {
-                restoreFromId?.let { photoWidgetStorage.deleteWidgetData(appWidgetId = it) }
+                photoWidgetStorage.deleteWidgetData(appWidgetId = restoredId)
             }
         }
     }

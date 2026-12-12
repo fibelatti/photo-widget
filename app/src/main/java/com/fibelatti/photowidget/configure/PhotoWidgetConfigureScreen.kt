@@ -300,6 +300,14 @@ private fun PhotoWidgetConfigureHomeScreen(
                     modifier = tabContentModifier,
                 )
             },
+            screenSaverTab = ifOrNull(state.isScreenSaverSource) {
+                {
+                    PhotoWidgetConfigureScreenSaverTab(
+                        viewModel = viewModel,
+                        modifier = tabContentModifier,
+                    )
+                }
+            },
             isUpdating = isUpdating,
             onAddToHomeClick = viewModel::addNewWidget,
         )
@@ -320,6 +328,7 @@ fun PhotoWidgetConfigureScreen(
     appearanceTab: @Composable () -> Unit,
     textTab: @Composable () -> Unit,
     behaviorTab: @Composable () -> Unit,
+    screenSaverTab: (@Composable () -> Unit)?,
     isUpdating: Boolean,
     onAddToHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -346,6 +355,7 @@ fun PhotoWidgetConfigureScreen(
             appearanceTab = appearanceTab,
             textTab = textTab,
             behaviorTab = behaviorTab,
+            screenSaverTab = screenSaverTab,
             isUpdating = isUpdating,
             onAddToHomeClick = onAddToHomeClick,
             modifier = Modifier
@@ -384,6 +394,7 @@ private fun PhotoWidgetConfigureContent(
     appearanceTab: @Composable () -> Unit,
     textTab: @Composable () -> Unit,
     behaviorTab: @Composable () -> Unit,
+    screenSaverTab: (@Composable () -> Unit)?,
     isUpdating: Boolean,
     onAddToHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -400,6 +411,7 @@ private fun PhotoWidgetConfigureContent(
     val currentAppearanceTab by rememberUpdatedState(appearanceTab)
     val currentTextTab by rememberUpdatedState(textTab)
     val currentBehaviorTab by rememberUpdatedState(behaviorTab)
+    val currentScreenSaverTab by rememberUpdatedState(screenSaverTab)
     val currentIsUpdating by rememberUpdatedState(isUpdating)
     val currentOnAddToHomeClick by rememberUpdatedState(onAddToHomeClick)
 
@@ -427,6 +439,7 @@ private fun PhotoWidgetConfigureContent(
                 appearanceTab = currentAppearanceTab,
                 textTab = currentTextTab,
                 behaviorTab = currentBehaviorTab,
+                screenSaverTab = currentScreenSaverTab,
                 isUpdating = currentIsUpdating,
                 onAddToHomeClick = currentOnAddToHomeClick,
                 contentWindowInsets = insets,
@@ -628,6 +641,7 @@ private fun PhotoWidgetEditor(
     appearanceTab: @Composable () -> Unit,
     textTab: @Composable () -> Unit,
     behaviorTab: @Composable () -> Unit,
+    screenSaverTab: (@Composable () -> Unit)?,
     isUpdating: Boolean,
     onAddToHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -641,6 +655,11 @@ private fun PhotoWidgetEditor(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ConfigureTabs(
+            tabs = if (screenSaverTab != null) {
+                ConfigureTab.entries
+            } else {
+                ConfigureTab.entries - ConfigureTab.SCREEN_SAVER
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
@@ -650,6 +669,7 @@ private fun PhotoWidgetEditor(
                 ConfigureTab.APPEARANCE -> appearanceTab()
                 ConfigureTab.TEXT -> textTab()
                 ConfigureTab.BEHAVIOR -> behaviorTab()
+                ConfigureTab.SCREEN_SAVER -> screenSaverTab?.invoke()
             }
         }
 
@@ -706,6 +726,7 @@ private fun PhotoWidgetConfigureScreenPreview() {
             appearanceTab = {},
             textTab = {},
             behaviorTab = {},
+            screenSaverTab = null,
             isUpdating = false,
             onAddToHomeClick = {},
         )
@@ -746,6 +767,7 @@ private fun PhotoWidgetConfigureScreenTallPreview() {
             appearanceTab = {},
             textTab = {},
             behaviorTab = {},
+            screenSaverTab = null,
             isUpdating = false,
             onAddToHomeClick = {},
         )

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+* Use widgets as a screen saver while charging your phone
+
 ## [v1.50.1] - 2026-11-29
 [v1.50.1]: https://github.com/fibelatti/photo-widget/releases/tag/v1.50.1
 

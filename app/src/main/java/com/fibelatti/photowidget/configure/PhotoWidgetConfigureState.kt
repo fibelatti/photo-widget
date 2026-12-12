@@ -23,6 +23,7 @@ data class PhotoWidgetConfigureState(
     val widgetId: Int = AppWidgetManager.INVALID_APPWIDGET_ID,
     val knownWidgets: Map<Int, PhotoWidgetSource> = emptyMap(),
     val inaccessibleDirs: Set<Uri> = emptySet(),
+    val isScreenSaverSource: Boolean = false,
 ) {
 
     val isImportAvailable: Boolean

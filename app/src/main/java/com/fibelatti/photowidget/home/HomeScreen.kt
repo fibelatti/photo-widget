@@ -1,5 +1,6 @@
 package com.fibelatti.photowidget.home
 
+import android.content.Context
 import android.content.Intent
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -80,6 +81,7 @@ import com.fibelatti.photowidget.preferences.DataSaverBottomSheet
 import com.fibelatti.photowidget.preferences.KeepAliveServiceBottomSheet
 import com.fibelatti.photowidget.preferences.WidgetDefaultsScreen
 import com.fibelatti.photowidget.preferences.WidgetSettingsScreen
+import com.fibelatti.photowidget.screensaver.ScreenSaverSettingsActivity
 import com.fibelatti.ui.component.rememberAppSheetState
 import com.fibelatti.ui.foundation.dpToPx
 import com.fibelatti.ui.icons.AppIcons
@@ -105,6 +107,7 @@ fun HomeScreenNavDisplay(
     onShareClick: () -> Unit,
 ) {
     val navBackStack: NavBackStack<NavKey> = rememberNavBackStack(HomeNav.Home)
+    val localContext: Context = LocalContext.current
 
     NavDisplay(
         backStack = navBackStack,
@@ -121,6 +124,9 @@ fun HomeScreenNavDisplay(
                     onCreateTransparentWidgetClick = onCreateTransparentWidgetClick,
                     onDefaultsClick = { navBackStack.add(HomeNav.WidgetDefaults) },
                     onWidgetSettingsClick = { navBackStack.add(HomeNav.WidgetSettings) },
+                    onScreenSaverClick = {
+                        localContext.startActivity(ScreenSaverSettingsActivity.newIntent(localContext))
+                    },
                     onBackupClick = { navBackStack.add(HomeNav.WidgetBackup) },
                     onAppLanguageClick = onAppLanguageClick,
                     onShareClick = onShareClick,
@@ -223,6 +229,7 @@ private fun HomeScreen(
     onCreateTransparentWidgetClick: () -> Unit,
     onDefaultsClick: () -> Unit,
     onWidgetSettingsClick: () -> Unit,
+    onScreenSaverClick: () -> Unit,
     onBackupClick: () -> Unit,
     onAppLanguageClick: () -> Unit,
     onShareClick: () -> Unit,
@@ -292,6 +299,7 @@ private fun HomeScreen(
         },
         onDefaultsClick = onDefaultsClick,
         onWidgetSettingsClick = onWidgetSettingsClick,
+        onScreenSaverClick = onScreenSaverClick,
         onAppearanceClick = appAppearanceSheetState::showBottomSheet,
         onColorsClick = appColorsSheetState::showBottomSheet,
         onAppLanguageClick = onAppLanguageClick,
@@ -357,6 +365,7 @@ fun HomeScreen(
     onWidgetClick: (id: Int, PhotoWidget) -> Unit,
     onDefaultsClick: () -> Unit,
     onWidgetSettingsClick: () -> Unit,
+    onScreenSaverClick: () -> Unit,
     onAppearanceClick: () -> Unit,
     onColorsClick: () -> Unit,
     onAppLanguageClick: () -> Unit,
@@ -433,6 +442,7 @@ fun HomeScreen(
                     SettingsScreen(
                         onDefaultsClick = onDefaultsClick,
                         onWidgetSettingsClick = onWidgetSettingsClick,
+                        onScreenSaverClick = onScreenSaverClick,
                         onDataSaverClick = dataSaverSheetState::showBottomSheet,
                         onKeepAliveClick = keepAliveSheetState::showBottomSheet,
                         onAppearanceClick = onAppearanceClick,
@@ -555,6 +565,7 @@ private fun HomeScreenPreview() {
             onWidgetClick = { _, _ -> },
             onDefaultsClick = {},
             onWidgetSettingsClick = {},
+            onScreenSaverClick = {},
             onAppearanceClick = {},
             onColorsClick = {},
             onAppLanguageClick = {},

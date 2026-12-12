@@ -413,6 +413,19 @@
     <string name="photo_widget_action_delete_permanently">Избриши трајно</string>
     <string name="photo_widget_action_reset">Ресетуј</string>
     <string name="photo_widget_action_retry">Покушај поново</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Чувар екрана</string>
+    <string name="screen_saver_settings_description">Изабери виџет који ће се приказивати преко целог екрана док је чувар екрана укључен. Фотографије се мењају према интервалу виџета, а ГИФ-ови се пуштају у петљи.</string>
+    <string name="screen_saver_settings_empty">Још увек нема виџета који могу да се користе као чувар екрана. Направи или измени ГИФ виџет, или виџет са више фотографија које се мењају у интервалу, да би га користио овде.</string>
+    <string name="screen_saver_settings_selected">Изабрано</string>
+    <string name="screen_saver_settings_link">Користи виџет као чувар екрана</string>
+    <string name="screen_saver_settings_link_description">Прикажи фотографије виџета преко целог екрана када се укључи чувар екрана</string>
+    <string name="screen_saver_settings_show_clock">Прикажи сат</string>
+    <string name="screen_saver_settings_background_match_photo">Према фотографији</string>
+    <string name="screen_saver_no_widget">Изабери виџет у подешавањима чувара екрана да би се његове фотографије приказивале овде</string>
+    <string name="screen_saver_widget_unavailable">Виџет изабран за чувар екрана не може да се прикаже. Измени га или изабери други виџет у подешавањима чувара екрана</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">Чувар екрана не може да прикаже овај виџет са тренутним подешавањима. Мора да буде ГИФ или да има две или више фотографија које се мењају у интервалу.</string>
+    <string name="screen_saver_settings_edit_hint">Да би се приказао сат или променио начин приказа фотографија, измени изабрани виџет и отвори његову картицу %1$s.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Померите да видите више</string>
     <string name="warning_experimental">Експериментално</string>

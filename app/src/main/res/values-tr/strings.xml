@@ -405,6 +405,19 @@
     <string name="photo_widget_action_delete_permanently">Kalıcı olarak sil</string>
     <string name="photo_widget_action_reset">Sıfırla</string>
     <string name="photo_widget_action_retry">Tekrar dene</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Ekran koruyucu</string>
+    <string name="screen_saver_settings_description">Ekran koruyucu açıkken tam ekranda göstermek için bir widget seçin. Fotoğraflar widget\'ın aralığına göre değişir ve GIF\'ler döngü halinde oynatılır.</string>
+    <string name="screen_saver_settings_empty">Henüz ekran koruyucu olarak kullanılabilecek bir widget yok. Burada kullanmak için bir GIF widget\'ı veya belirli aralıklarla değişen birden fazla fotoğrafa sahip bir widget oluşturun ya da düzenleyin.</string>
+    <string name="screen_saver_settings_selected">Seçildi</string>
+    <string name="screen_saver_settings_link">Bir widget\'ı ekran koruyucu olarak kullan</string>
+    <string name="screen_saver_settings_link_description">Ekran koruyucu açıldığında bir widget\'ın fotoğraflarını tam ekranda göster</string>
+    <string name="screen_saver_settings_show_clock">Saati göster</string>
+    <string name="screen_saver_settings_background_match_photo">Fotoğrafa uygun</string>
+    <string name="screen_saver_no_widget">Fotoğraflarını burada göstermek için ekran koruyucu ayarlarından bir widget seçin</string>
+    <string name="screen_saver_widget_unavailable">Ekran koruyucu için seçilen widget gösterilemiyor. Widget\'ı düzenleyin veya ekran koruyucu ayarlarından başka bir widget seçin</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">Ekran koruyucu bu widget\'ı mevcut ayarlarıyla gösteremez. Widget\'ın bir GIF olması veya belirli aralıklarla değişen iki ya da daha fazla fotoğrafa sahip olması gerekir.</string>
+    <string name="screen_saver_settings_edit_hint">Saat göstermek veya fotoğrafların görünümünü değiştirmek için seçili widget\'ı düzenleyin ve %1$s sekmesini açın.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Daha fazlasını görmek için kaydırın</string>
     <string name="warning_experimental">Deneysel</string>

@@ -11,6 +11,7 @@ import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
 import com.fibelatti.photowidget.model.PhotoWidgetLoopingInterval
+import com.fibelatti.photowidget.model.PhotoWidgetScreenSaver
 import com.fibelatti.photowidget.model.PhotoWidgetShapeRotation
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.PhotoWidgetTapAction
@@ -18,6 +19,8 @@ import com.fibelatti.photowidget.model.PhotoWidgetText
 import com.fibelatti.photowidget.model.PhotoWidgetTextColor
 import com.fibelatti.photowidget.model.PhotoWidgetTextFont
 import com.fibelatti.photowidget.model.PhotoWidgetTextPosition
+import com.fibelatti.photowidget.model.ScreenSaverBackground
+import com.fibelatti.photowidget.model.ScreenSaverClock
 import com.fibelatti.photowidget.model.SyncDir
 import com.fibelatti.photowidget.model.TapActionArea
 import com.fibelatti.photowidget.model.Time
@@ -748,6 +751,82 @@ class PhotoWidgetSharedPreferences @Inject constructor(
         }
     }
 
+    fun saveWidgetScreenSaver(appWidgetId: Int, screenSaver: PhotoWidgetScreenSaver) {
+        sharedPreferences.edit {
+            val viewOriginalPhotoKey = "${PreferencePrefix.SCREEN_SAVER_VIEW_ORIGINAL_PHOTO}$appWidgetId"
+            if (screenSaver.viewOriginalPhoto != null) {
+                putBoolean(viewOriginalPhotoKey, screenSaver.viewOriginalPhoto)
+            } else {
+                remove(viewOriginalPhotoKey)
+            }
+
+            putString("${PreferencePrefix.SCREEN_SAVER_BACKGROUND}$appWidgetId", screenSaver.background?.serializedName)
+            putString(
+                "${PreferencePrefix.SCREEN_SAVER_BACKGROUND_COLOR}$appWidgetId",
+                (screenSaver.background as? ScreenSaverBackground.Color)?.colorHex,
+            )
+
+            val clock: ScreenSaverClock = screenSaver.clock
+            putBoolean("${PreferencePrefix.SCREEN_SAVER_CLOCK_ENABLED}$appWidgetId", clock.enabled)
+            putInt("${PreferencePrefix.SCREEN_SAVER_CLOCK_SIZE}$appWidgetId", clock.size)
+            putString(
+                "${PreferencePrefix.SCREEN_SAVER_CLOCK_FONT_FAMILY}$appWidgetId",
+                (clock.font as? PhotoWidgetTextFont.GoogleFont)?.family,
+            )
+            putString("${PreferencePrefix.SCREEN_SAVER_CLOCK_COLOR}$appWidgetId", clock.color.serializedName)
+            putString("${PreferencePrefix.SCREEN_SAVER_CLOCK_COLOR_VALUE}$appWidgetId", clock.color.serializedValue)
+            putString("${PreferencePrefix.SCREEN_SAVER_CLOCK_POSITION}$appWidgetId", clock.position.name)
+            putInt("${PreferencePrefix.SCREEN_SAVER_CLOCK_VERTICAL_OFFSET}$appWidgetId", clock.verticalOffset)
+        }
+    }
+
+    fun getWidgetScreenSaver(appWidgetId: Int): PhotoWidgetScreenSaver = with(sharedPreferences) {
+        val viewOriginalPhotoKey = "${PreferencePrefix.SCREEN_SAVER_VIEW_ORIGINAL_PHOTO}$appWidgetId"
+        val background: ScreenSaverBackground? = when (
+            getString("${PreferencePrefix.SCREEN_SAVER_BACKGROUND}$appWidgetId", null)
+        ) {
+            ScreenSaverBackground.SERIALIZED_NAME_MATCH_PHOTO -> ScreenSaverBackground.MatchPhoto
+
+            ScreenSaverBackground.SERIALIZED_NAME_COLOR -> {
+                getString("${PreferencePrefix.SCREEN_SAVER_BACKGROUND_COLOR}$appWidgetId", null)
+                    ?.let(ScreenSaverBackground::Color)
+            }
+
+            else -> null
+        }
+        val defaultClock = ScreenSaverClock()
+        val savedClock = ScreenSaverClock(
+            enabled = getBoolean(
+                "${PreferencePrefix.SCREEN_SAVER_CLOCK_ENABLED}$appWidgetId",
+                defaultClock.enabled,
+            ),
+            size = getInt("${PreferencePrefix.SCREEN_SAVER_CLOCK_SIZE}$appWidgetId", defaultClock.size),
+            font = getString("${PreferencePrefix.SCREEN_SAVER_CLOCK_FONT_FAMILY}$appWidgetId", null)
+                ?.let(PhotoWidgetTextFont::GoogleFont)
+                ?: PhotoWidgetTextFont.Default,
+            color = PhotoWidgetTextColor.fromSerialized(
+                serializedName = getString("${PreferencePrefix.SCREEN_SAVER_CLOCK_COLOR}$appWidgetId", null),
+                serializedValue = getString(
+                    "${PreferencePrefix.SCREEN_SAVER_CLOCK_COLOR_VALUE}$appWidgetId",
+                    null,
+                ),
+            ),
+            position = enumValueOfOrNull<PhotoWidgetTextPosition>(
+                getString("${PreferencePrefix.SCREEN_SAVER_CLOCK_POSITION}$appWidgetId", null),
+            ) ?: defaultClock.position,
+            verticalOffset = getInt(
+                "${PreferencePrefix.SCREEN_SAVER_CLOCK_VERTICAL_OFFSET}$appWidgetId",
+                defaultClock.verticalOffset,
+            ),
+        )
+
+        return PhotoWidgetScreenSaver(
+            viewOriginalPhoto = ifOrNull(contains(viewOriginalPhotoKey)) { getBoolean(viewOriginalPhotoKey, false) },
+            background = background,
+            clock = savedClock,
+        )
+    }
+
     fun saveWidgetGifInterval(appWidgetId: Int, interval: Long?) {
         sharedPreferences.edit {
             if (interval != null) {
@@ -946,6 +1025,17 @@ class PhotoWidgetSharedPreferences @Inject constructor(
         TEXT_COLOR_VALUE(value = "appwidget_text_color_value_"),
 
         GIF_INTERVAL(value = "appwidget_gif_interval_"),
+
+        SCREEN_SAVER_VIEW_ORIGINAL_PHOTO(value = "appwidget_screen_saver_view_original_photo_"),
+        SCREEN_SAVER_BACKGROUND(value = "appwidget_screen_saver_background_"),
+        SCREEN_SAVER_BACKGROUND_COLOR(value = "appwidget_screen_saver_background_color_"),
+        SCREEN_SAVER_CLOCK_ENABLED(value = "appwidget_screen_saver_clock_enabled_"),
+        SCREEN_SAVER_CLOCK_SIZE(value = "appwidget_screen_saver_clock_size_"),
+        SCREEN_SAVER_CLOCK_FONT_FAMILY(value = "appwidget_screen_saver_clock_font_family_"),
+        SCREEN_SAVER_CLOCK_COLOR(value = "appwidget_screen_saver_clock_color_"),
+        SCREEN_SAVER_CLOCK_COLOR_VALUE(value = "appwidget_screen_saver_clock_color_value_"),
+        SCREEN_SAVER_CLOCK_POSITION(value = "appwidget_screen_saver_clock_position_"),
+        SCREEN_SAVER_CLOCK_VERTICAL_OFFSET(value = "appwidget_screen_saver_clock_vertical_offset_"),
 
         DELETION_TIMESTAMP(value = "appwidget_deletion_timestamp_"),
         ;

@@ -407,6 +407,19 @@
     <string name="photo_widget_action_delete_permanently">Supprimer définitivement</string>
     <string name="photo_widget_action_reset">Réinitialiser</string>
     <string name="photo_widget_action_retry">Réessayer</string>
+    <!-- Screen saver -->
+    <string name="screen_saver_settings_title">Économiseur d\'écran</string>
+    <string name="screen_saver_settings_description">Choisissez un widget à afficher en plein écran lorsque l\'économiseur d\'écran est actif. Les photos changent selon l\'intervalle du widget et les GIF sont lus en boucle.</string>
+    <string name="screen_saver_settings_empty">Aucun widget ne peut encore être utilisé comme économiseur d\'écran. Créez ou modifiez un widget GIF, ou un widget avec plusieurs photos qui changent à intervalle régulier, pour l\'utiliser ici.</string>
+    <string name="screen_saver_settings_selected">Sélectionné</string>
+    <string name="screen_saver_settings_link">Utiliser un widget comme économiseur d\'écran</string>
+    <string name="screen_saver_settings_link_description">Affichez les photos d\'un widget en plein écran lorsque l\'économiseur d\'écran s\'active</string>
+    <string name="screen_saver_settings_show_clock">Afficher l\'horloge</string>
+    <string name="screen_saver_settings_background_match_photo">Assortie à la photo</string>
+    <string name="screen_saver_no_widget">Choisissez un widget dans les paramètres de l\'économiseur d\'écran pour afficher ses photos ici</string>
+    <string name="screen_saver_widget_unavailable">Le widget choisi pour l\'économiseur d\'écran ne peut pas être affiché. Modifiez-le ou choisissez un autre widget dans les paramètres de l\'économiseur d\'écran</string>
+    <string name="screen_saver_settings_widget_unavailable_warning">L\'économiseur d\'écran ne peut pas afficher ce widget avec ses paramètres actuels. Il doit être un GIF ou contenir au moins deux photos qui changent selon un intervalle.</string>
+    <string name="screen_saver_settings_edit_hint">Pour afficher une horloge ou modifier l\'affichage des photos, modifiez le widget sélectionné et ouvrez son onglet %1$s.</string>
     <!-- Hints -->
     <string name="hint_scroll_to_view_more">Faites défiler pour en voir plus</string>
     <string name="warning_experimental">Expérimental</string>

@@ -31,6 +31,7 @@ data class PhotoWidget(
     val removedPhotos: List<LocalPhoto> = emptyList(),
     val loadStage: PhotoWidgetLoadStage = PhotoWidgetLoadStage.SOURCE_PHOTOS,
     val transparent: Boolean = false,
+    val screenSaver: PhotoWidgetScreenSaver = PhotoWidgetScreenSaver(),
 ) : Parcelable {
 
     companion object {
@@ -126,6 +127,14 @@ val PhotoWidget.tapActionViewerShowShare: Boolean
 
 val PhotoWidget.tapActionViewerShowPhotoPath: Boolean
     get() = tapActions.viewerShowPhotoPath
+
+val PhotoWidget.screenSaverViewOriginalPhoto: Boolean
+    get() = screenSaver.viewOriginalPhoto ?: tapActionViewOriginalPhoto
+
+val PhotoWidget.screenSaverBackground: ScreenSaverBackground
+    get() = screenSaver.background
+        ?: tapActionViewerBackgroundColorHex?.let(ScreenSaverBackground::Color)
+        ?: ScreenSaverBackground.MatchPhoto
 
 fun PhotoWidget.orderedPhotosForDisplay(): List<LocalPhoto> {
     if (cycleMode !is PhotoWidgetCycleMode.AdvancedSchedule) return photos
