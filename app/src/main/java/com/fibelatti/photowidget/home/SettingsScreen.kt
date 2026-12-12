@@ -5,7 +5,6 @@ import android.os.PowerManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -211,16 +210,6 @@ private fun SettingsScreen(
                     shape = shape,
                 )
             }
-
-            item { shape: Shape ->
-                SettingsListItem(
-                    icon = rememberVectorPainter(AppIcons.HardDrive),
-                    label = R.string.photo_widget_home_data_saver,
-                    onClick = onDataSaverClick,
-                    description = R.string.photo_widget_home_data_saver_description,
-                    shape = shape,
-                )
-            }
         }
 
         SettingsSectionHeader(
@@ -263,12 +252,27 @@ private fun SettingsScreen(
             text = R.string.photo_widget_home_section_data,
         )
 
-        SettingsListItem(
-            icon = rememberVectorPainter(AppIcons.Backup),
-            label = R.string.photo_widget_home_backup,
-            onClick = onBackupClick,
-            description = R.string.photo_widget_home_backup_description,
-        )
+        SegmentedColumn {
+            item { shape: Shape ->
+                SettingsListItem(
+                    icon = rememberVectorPainter(AppIcons.HardDrive),
+                    label = R.string.photo_widget_home_data_saver,
+                    onClick = onDataSaverClick,
+                    description = R.string.photo_widget_home_data_saver_description,
+                    shape = shape,
+                )
+            }
+
+            item { shape: Shape ->
+                SettingsListItem(
+                    icon = rememberVectorPainter(AppIcons.Backup),
+                    label = R.string.photo_widget_home_backup,
+                    onClick = onBackupClick,
+                    description = R.string.photo_widget_home_backup_description,
+                    shape = shape,
+                )
+            }
+        }
 
         SettingsSectionHeader(
             text = R.string.photo_widget_home_section_appearance,
