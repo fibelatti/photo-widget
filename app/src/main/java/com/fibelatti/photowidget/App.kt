@@ -12,6 +12,7 @@ import androidx.work.Configuration
 import com.fibelatti.photowidget.platform.ConfigurationChangedReceiver
 import com.fibelatti.photowidget.platform.ExceptionReporter
 import com.fibelatti.photowidget.platform.FileLoggingTree
+import com.fibelatti.photowidget.platform.doWhenUserUnlocked
 import com.fibelatti.photowidget.platform.skipReporting
 import com.fibelatti.photowidget.preferences.Appearance
 import com.fibelatti.photowidget.preferences.UserPreferencesStorage
@@ -148,7 +149,9 @@ class App : Application(), Configuration.Provider {
     private fun getReadyToWork() {
         ConfigurationChangedReceiver.register(context = this)
 
-        PhotoWidgetRescheduleWorker.enqueueWork(context = this)
-        PhotoWidgetSyncWorker.enqueueWork(context = this)
+        doWhenUserUnlocked { context ->
+            PhotoWidgetRescheduleWorker.enqueueWork(context = context)
+            PhotoWidgetSyncWorker.enqueueWork(context = context)
+        }
     }
 }
