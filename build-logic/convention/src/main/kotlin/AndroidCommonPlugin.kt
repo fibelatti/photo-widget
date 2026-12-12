@@ -1,6 +1,9 @@
+import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.variant.AndroidComponentsExtension
 import com.android.build.api.variant.Component
+import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.provider.Provider
@@ -25,6 +28,7 @@ class AndroidCommonPlugin : Plugin<Project> {
             configureKotlin()
             configureCompose()
             configureCoreLibraryDesugaring()
+            configureLibraryBuildTypes()
         }
     }
 
@@ -143,6 +147,34 @@ class AndroidCommonPlugin : Plugin<Project> {
 
         dependencies {
             "coreLibraryDesugaring"(versionCatalog.findLibrary("core-library-desugaring").get())
+        }
+    }
+
+    /**
+     * Disables the debug build type in library modules, building only their release variant.
+     *
+     * The app's debug variant falls back to the release variant of its library dependencies.
+     */
+    private fun Project.configureLibraryBuildTypes() {
+        pluginManager.withPlugin("com.android.library") {
+            extensions.getByType<LibraryExtension>().apply {
+                testBuildType = "release"
+            }
+            extensions.getByType<LibraryAndroidComponentsExtension>().apply {
+                beforeVariants(selector().withBuildType("debug")) { builder ->
+                    builder.enable = false
+                }
+            }
+        }
+
+        pluginManager.withPlugin("com.android.application") {
+            extensions.getByType<ApplicationExtension>().apply {
+                buildTypes {
+                    debug {
+                        matchingFallbacks += "release"
+                    }
+                }
+            }
         }
     }
 }
