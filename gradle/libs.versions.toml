@@ -1,6 +1,6 @@
 [versions]
 agp = "9.5.3"
-coil = "3.6.3"
+coil = "3.7.0"
 composeMaterial3 = "1.6.0-alpha02"
 composeRuntime = "1.14.0-alpha02"
 composeUi = "1.14.0-alpha02"
