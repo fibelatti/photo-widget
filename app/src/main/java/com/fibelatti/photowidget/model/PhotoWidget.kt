@@ -72,6 +72,12 @@ data class PhotoWidget(
          */
         const val POSITIONING_MULTIPLIER: Int = 4
 
+        /**
+         * The horizontal and vertical offsets offered by the UI picker. Widgets can have a saved
+         * offset outside of this range, which is still respected.
+         */
+        val OFFSET_RANGE: IntRange = -100..100
+
         fun isDraftWidgetId(widgetId: Int): Boolean = widgetId < 0
     }
 }

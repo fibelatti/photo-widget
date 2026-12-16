@@ -18,7 +18,7 @@ import com.fibelatti.photowidget.ui.DefaultSheetContent
 import com.fibelatti.photowidget.ui.DefaultSheetFooterButtons
 import com.fibelatti.photowidget.ui.LocalSamplePhoto
 import com.fibelatti.photowidget.ui.WidgetPositionViewer
-import com.fibelatti.ui.component.NumberSpinner
+import com.fibelatti.ui.component.NumberSliderItem
 
 @Composable
 fun PhotoWidgetPaddingPicker(
@@ -42,13 +42,11 @@ fun PhotoWidgetPaddingPicker(
                 .aspectRatio(.75f),
         )
 
-        NumberSpinner(
+        NumberSliderItem(
             value = value,
-            onIncreaseClick = { value++ },
-            onDecreaseClick = { value-- },
+            onValueChange = { newValue -> value = newValue },
+            valueRange = 0..20,
             modifier = Modifier.padding(horizontal = 16.dp),
-            upperBound = 20,
-            lowerBound = 0,
         )
 
         DefaultSheetFooterButtons(

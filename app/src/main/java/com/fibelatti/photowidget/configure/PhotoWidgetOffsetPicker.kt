@@ -2,19 +2,15 @@ package com.fibelatti.photowidget.configure
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -24,7 +20,8 @@ import com.fibelatti.photowidget.ui.DefaultSheetContent
 import com.fibelatti.photowidget.ui.DefaultSheetFooterButtons
 import com.fibelatti.photowidget.ui.LocalSamplePhoto
 import com.fibelatti.photowidget.ui.WidgetPositionViewer
-import com.fibelatti.ui.component.NumberSpinner
+import com.fibelatti.ui.component.NumberSliderItem
+import com.fibelatti.ui.foundation.Shapes
 import com.fibelatti.ui.preview.PreviewAll
 import com.fibelatti.ui.theme.ExtendedTheme
 
@@ -39,54 +36,38 @@ fun PhotoWidgetOffsetPicker(
         title = stringResource(id = R.string.photo_widget_configure_offset),
         modifier = modifier,
     ) {
-        var horizontalValue by remember(horizontalOffset) { mutableIntStateOf(horizontalOffset) }
-        var verticalValue by remember(verticalOffset) { mutableIntStateOf(verticalOffset) }
+        // Saved offsets can be out of range, and are only replaced when applying
+        var horizontalValue: Int by rememberSaveable(horizontalOffset) {
+            mutableIntStateOf(horizontalOffset.coerceIn(PhotoWidget.OFFSET_RANGE))
+        }
+        var verticalValue: Int by rememberSaveable(verticalOffset) {
+            mutableIntStateOf(verticalOffset.coerceIn(PhotoWidget.OFFSET_RANGE))
+        }
 
         PhotoWidgetOffsetViewer(
             horizontalValue = horizontalValue,
             verticalValue = verticalValue,
         )
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = stringResource(id = R.string.photo_widget_configure_offset_current_horizontal),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleMedium,
-                )
+            NumberSliderItem(
+                value = horizontalValue,
+                onValueChange = { newValue -> horizontalValue = newValue },
+                valueRange = PhotoWidget.OFFSET_RANGE,
+                label = stringResource(id = R.string.photo_widget_configure_offset_current_horizontal),
+                shape = Shapes.TopShape,
+            )
 
-                NumberSpinner(
-                    value = horizontalValue,
-                    onIncreaseClick = { horizontalValue++ },
-                    onDecreaseClick = { horizontalValue-- },
-                )
-            }
-
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = stringResource(id = R.string.photo_widget_configure_offset_current_vertical),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleMedium,
-                )
-
-                NumberSpinner(
-                    value = verticalValue,
-                    onIncreaseClick = { verticalValue++ },
-                    onDecreaseClick = { verticalValue-- },
-                )
-            }
+            NumberSliderItem(
+                value = verticalValue,
+                onValueChange = { newValue -> verticalValue = newValue },
+                valueRange = PhotoWidget.OFFSET_RANGE,
+                label = stringResource(id = R.string.photo_widget_configure_offset_current_vertical),
+                shape = Shapes.BottomShape,
+            )
         }
 
         DefaultSheetFooterButtons(

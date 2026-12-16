@@ -102,7 +102,7 @@ import com.fibelatti.ui.component.AppSheetState
 import com.fibelatti.ui.component.BooleanListItem
 import com.fibelatti.ui.component.ConnectedButtonRowItem
 import com.fibelatti.ui.component.ListItem
-import com.fibelatti.ui.component.NumberSpinner
+import com.fibelatti.ui.component.NumberSliderItem
 import com.fibelatti.ui.component.PickerListItem
 import com.fibelatti.ui.component.RadioGroup
 import com.fibelatti.ui.component.SegmentedColumn
@@ -873,13 +873,11 @@ internal fun PhotoWidgetTextSizePicker(
 
             preview(updatedValue)
 
-            NumberSpinner(
+            NumberSliderItem(
                 value = updatedValue,
-                onIncreaseClick = { updatedValue++ },
-                onDecreaseClick = { updatedValue-- },
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                lowerBound = sizeRange.first,
-                upperBound = sizeRange.last,
+                onValueChange = { newValue -> updatedValue = newValue },
+                valueRange = sizeRange,
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
 
             Button(
@@ -946,12 +944,11 @@ internal fun PhotoWidgetVerticalOffsetPicker(
                 }
             }
 
-            NumberSpinner(
+            NumberSliderItem(
                 value = updatedOffset,
-                onIncreaseClick = { updatedOffset++ },
-                onDecreaseClick = { updatedOffset-- },
-                lowerBound = updatedPosition.verticalOffsetRange(range = offsetRange).first,
-                upperBound = updatedPosition.verticalOffsetRange(range = offsetRange).last,
+                onValueChange = { newValue -> updatedOffset = newValue },
+                valueRange = updatedPosition.verticalOffsetRange(range = offsetRange),
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
 
             DefaultSheetFooterButtons(
