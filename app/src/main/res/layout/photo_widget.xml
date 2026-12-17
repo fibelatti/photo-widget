@@ -59,6 +59,7 @@
         android:id="@+id/iv_widget_fill_prev"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:cropToPadding="true"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop"
         android:visibility="gone" />
@@ -68,6 +69,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="@string/photo_widget_cd_host"
+        android:cropToPadding="true"
         android:scaleType="centerCrop"
         android:visibility="gone"
         tools:src="@drawable/widget_preview" />

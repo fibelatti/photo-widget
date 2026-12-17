@@ -232,15 +232,14 @@ class SavePhotoWidgetUseCase @Inject constructor(
                 horizontalOffset = photoWidget.horizontalOffset,
                 verticalOffset = photoWidget.verticalOffset,
             )
-
-            photoWidgetStorage.saveWidgetPadding(
-                appWidgetId = appWidgetId,
-                padding = photoWidget.padding,
-            )
         } else {
             photoWidgetStorage.saveWidgetOffset(appWidgetId = appWidgetId, horizontalOffset = 0, verticalOffset = 0)
-            photoWidgetStorage.saveWidgetPadding(appWidgetId = appWidgetId, padding = 0)
         }
+
+        photoWidgetStorage.saveWidgetPadding(
+            appWidgetId = appWidgetId,
+            padding = photoWidget.padding,
+        )
     }
 
     private suspend fun saveWidgetBehavior(

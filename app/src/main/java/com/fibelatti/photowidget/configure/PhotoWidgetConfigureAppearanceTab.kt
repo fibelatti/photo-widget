@@ -1,7 +1,5 @@
 package com.fibelatti.photowidget.configure
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -302,15 +300,15 @@ fun PhotoWidgetConfigureAppearanceTab(
                     shape = shape,
                 )
             }
+        }
 
-            item { shape: Shape ->
-                PickerListItem(
-                    headlineText = stringResource(id = R.string.photo_widget_configure_padding),
-                    currentValue = photoWidget.padding.toString(),
-                    onClick = onPaddingClick,
-                    shape = shape,
-                )
-            }
+        item { shape: Shape ->
+            PickerListItem(
+                headlineText = stringResource(id = R.string.photo_widget_configure_padding),
+                currentValue = photoWidget.padding.toString(),
+                onClick = onPaddingClick,
+                shape = shape,
+            )
         }
     }
 }

@@ -82,14 +82,12 @@ class LoadPhotoWidgetUseCase @Inject constructor(
         val border: PhotoWidgetBorder
         val horizontalOffset: Int
         val verticalOffset: Int
-        val padding: Int
 
         if (aspectRatio == PhotoWidgetAspectRatio.FILL_WIDGET) {
             cornerRadius = PhotoWidget.DEFAULT_CORNER_RADIUS
             border = PhotoWidgetBorder.None
             horizontalOffset = 0
             verticalOffset = 0
-            padding = 0
         } else {
             cornerRadius = getWidgetCornerRadius(appWidgetId = appWidgetId)
             border = getWidgetBorder(appWidgetId = appWidgetId)
@@ -98,7 +96,6 @@ class LoadPhotoWidgetUseCase @Inject constructor(
 
             horizontalOffset = offset.horizontal
             verticalOffset = offset.vertical
-            padding = getWidgetPadding(appWidgetId = appWidgetId)
         }
 
         return PhotoWidget(
@@ -125,7 +122,7 @@ class LoadPhotoWidgetUseCase @Inject constructor(
             ),
             horizontalOffset = horizontalOffset,
             verticalOffset = verticalOffset,
-            padding = padding,
+            padding = getWidgetPadding(appWidgetId = appWidgetId),
             text = getWidgetText(appWidgetId = appWidgetId),
             gifInterval = getWidgetGifInterval(appWidgetId = appWidgetId),
             deletionTimestamp = getWidgetDeletionTimestamp(appWidgetId = appWidgetId),
