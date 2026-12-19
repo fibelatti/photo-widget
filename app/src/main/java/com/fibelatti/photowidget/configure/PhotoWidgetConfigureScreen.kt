@@ -193,6 +193,8 @@ fun PhotoWidgetConfigureScreen(
             }
 
             entry<PhotoWidgetConfigureNav.TapActionPicker> {
+                BackHandler(enabled = isTransparent, onBack = onBack)
+
                 PhotoWidgetTapActionPicker(
                     onNavClick = { if (isTransparent) onBack() else configureBackStack.popNavKey() },
                     currentTapActions = state.photoWidget.tapActions,
