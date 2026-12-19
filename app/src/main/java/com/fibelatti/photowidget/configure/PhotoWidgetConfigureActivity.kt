@@ -122,7 +122,7 @@ class PhotoWidgetConfigureActivity : AppCompatActivity() {
             stateValue.hasEdits -> showExitConfirmationDialog()
 
             else -> {
-                if (stateValue.isDraft) {
+                if (stateValue.isDraft && !stateValue.isSavedDraft) {
                     viewModel.discardDraft()
                 }
                 finish()

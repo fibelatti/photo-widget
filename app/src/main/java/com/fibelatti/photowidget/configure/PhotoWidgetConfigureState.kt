@@ -20,6 +20,7 @@ data class PhotoWidgetConfigureState(
     val messages: List<Message> = emptyList(),
     val hasEdits: Boolean = false,
     val isDraft: Boolean = false,
+    val isSavedDraft: Boolean = false,
     val widgetId: Int = AppWidgetManager.INVALID_APPWIDGET_ID,
     val knownWidgets: Map<Int, PhotoWidgetSource> = emptyMap(),
     val inaccessibleDirs: Set<Uri> = emptySet(),

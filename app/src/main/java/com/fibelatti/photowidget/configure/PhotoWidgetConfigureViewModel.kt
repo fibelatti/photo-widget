@@ -223,6 +223,8 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                 isProcessing = photoWidget.loadStage < PhotoWidgetLoadStage.CACHED_PHOTOS,
                 hasEdits = hasEdits,
                 isDraft = PhotoWidget.isDraftWidgetId(effectiveWidgetId),
+                // New widgets are opened without an ID, only a saved draft is opened with a draft ID
+                isSavedDraft = PhotoWidget.isDraftWidgetId(appWidgetId),
                 inaccessibleDirs = inaccessibleDirs,
             )
         }
