@@ -68,6 +68,7 @@ class AndroidCommonPlugin : Plugin<Project> {
 
         tasks.withType<KotlinCompile>().configureEach {
             compilerOptions {
+                allWarningsAsErrors.set(true)
                 jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
                 freeCompilerArgs.set(
                     buildList {
