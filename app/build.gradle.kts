@@ -24,17 +24,16 @@ object AppInfo {
     private const val VERSION_PATCH = 1
     private const val VERSION_BUILD = 0
 
-    val versionCode: Int = (VERSION_MAJOR * 1_000_000)
-        .plus(VERSION_MINOR * 10_000)
-        .plus(VERSION_PATCH * 100)
-        .plus(VERSION_BUILD)
-        .also { println("versionCode: $it") }
+    const val VERSION_CODE: Int = VERSION_MAJOR * 1_000_000 +
+        VERSION_MINOR * 10_000 +
+        VERSION_PATCH * 100 +
+        VERSION_BUILD
 
     @Suppress("KotlinConstantConditions", "SimplifyBooleanWithConstants")
-    val versionName: String = StringBuilder("$VERSION_MAJOR.$VERSION_MINOR")
-        .apply { if (VERSION_PATCH != 0) append(".$VERSION_PATCH") }
-        .toString()
-        .also { println("versionName: $it") }
+    val versionName: String = buildString {
+        append("$VERSION_MAJOR.$VERSION_MINOR")
+        if (VERSION_PATCH != 0) append(".$VERSION_PATCH")
+    }
 }
 
 android {
@@ -54,7 +53,7 @@ android {
 
     defaultConfig {
         applicationId = AppInfo.APPLICATION_ID
-        versionCode = AppInfo.versionCode
+        versionCode = AppInfo.VERSION_CODE
         versionName = AppInfo.versionName
         targetSdk = targetSdkVersion
 
@@ -237,12 +236,20 @@ dependencies {
     androidTestImplementation(libs.truth)
 }
 
-/**
- * Prints the current version code. Used for GitHub releases.
- */
-val printReleaseVersionCode = tasks.register("printReleaseVersionCode") {
-    description = "Prints the current version code to the console."
+// Logs the version being built. Every variant build depends on `preBuild`.
+tasks.named("preBuild") {
+    val versionCode = AppInfo.VERSION_CODE
+    val versionName = AppInfo.versionName
     doLast {
-        println(AppInfo.versionCode)
+        logger.lifecycle("App version: $versionName ($versionCode)")
+    }
+}
+
+// Prints the current version code. Used for GitHub releases.
+tasks.register("printReleaseVersionCode") {
+    description = "Prints the current version code to the console."
+    val versionCode = AppInfo.VERSION_CODE
+    doLast {
+        println(versionCode)
     }
 }
