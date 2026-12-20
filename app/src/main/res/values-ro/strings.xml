@@ -128,10 +128,18 @@
     <string name="photo_widget_aspect_ratio_original_description">Potrivește fiecare fotografie</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Umple</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Potrivește dimensiunea widget-ului</string>
+    <string name="photo_widget_aspect_ratio_custom">Personalizat</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Setează propriul raport</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Raport personalizat</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Lățime</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Înălțime</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">Salvați modificările ca ciornă?</string>
     <string name="photo_widget_configure_navigate_back_warning">Orice modificări se vor pierde, vă întoarceți oricum?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">Pentru a finaliza restaurarea widget-ului, trebuie să îl adăugați pe ecranul de pornire. Ieșiți fără restaurare?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">Unele fotografii au fost tăiate pentru formatul actual. Le resetați la fotografiile originale sau păstrați tăierile așa cum sunt?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">Resetează tăierile</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Păstrează tăierile</string>
     <string name="photo_widget_configure_tab_content">Conținut</string>
     <string name="photo_widget_configure_tab_appearance">Aspect</string>
     <string name="photo_widget_configure_tab_text">Text</string>

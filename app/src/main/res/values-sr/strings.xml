@@ -128,10 +128,18 @@
     <string name="photo_widget_aspect_ratio_original_description">Ускладите сваку фотографију</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Попуни</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Ускладите величину виџета</string>
+    <string name="photo_widget_aspect_ratio_custom">Прилагођено</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Подесите сопствени однос</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Прилагођени однос</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Ширина</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Висина</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">Сачувај измене као нацрт?</string>
     <string name="photo_widget_configure_navigate_back_warning">Све измене ће бити изгубљене, желите ли се ипак вратити?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">Да бисте завршили враћање виџета, морате га додати на почетни екран. Желите ли да изађете без враћања?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">Неке фотографије су опсечене за тренутни формат. Желите ли да вратите оригиналне фотографије или да задржите опсецања?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">Ресетуј опсецања</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Задржи опсецања</string>
     <string name="photo_widget_configure_tab_content">Садржај</string>
     <string name="photo_widget_configure_tab_appearance">Изглед</string>
     <string name="photo_widget_configure_tab_text">Текст</string>

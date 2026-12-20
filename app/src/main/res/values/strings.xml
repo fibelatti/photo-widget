@@ -147,11 +147,19 @@
     <string name="photo_widget_aspect_ratio_original_description">Match each photo</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Fill</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Match the widget size</string>
+    <string name="photo_widget_aspect_ratio_custom">Custom</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Set your own ratio</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Custom ratio</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Width</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Height</string>
 
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">Save your changes as a draft?</string>
     <string name="photo_widget_configure_navigate_back_warning">Any changes will be lost, go back anyway?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">To finish restoring the widget you must add it to home screen. Exit without restoring?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">Some photos were cropped for the current format. Reset them to start over from the original photos, or keep the crops as they are?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">Reset crops</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Keep crops</string>
 
     <string name="photo_widget_configure_tab_content">Content</string>
     <string name="photo_widget_configure_tab_appearance">Appearance</string>

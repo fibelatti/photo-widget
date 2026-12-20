@@ -20,9 +20,11 @@ import com.fibelatti.photowidget.BuildConfig
 import com.fibelatti.photowidget.R
 import com.fibelatti.photowidget.configure.PhotoWidgetConfigureActivity
 import com.fibelatti.photowidget.configure.aspectRatio
+import com.fibelatti.photowidget.configure.customAspectRatio
 import com.fibelatti.photowidget.configure.sharedPhotos
 import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.platform.AppTheme
 import com.fibelatti.photowidget.platform.appLocaleSettingsIntent
@@ -107,7 +109,11 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun createNewWidget(aspectRatio: PhotoWidgetAspectRatio, source: PhotoWidgetSource?) {
+    private fun createNewWidget(
+        aspectRatio: PhotoWidgetAspectRatio,
+        customAspectRatio: PhotoWidgetCustomAspectRatio?,
+        source: PhotoWidgetSource?,
+    ) {
         if (widgetPinningNotAvailable()) {
             showMaterialAlertDialog {
                 setTitle(R.string.photo_widget_home_pinning_not_supported_title)
@@ -118,8 +124,17 @@ class HomeActivity : AppCompatActivity() {
             return
         }
 
-        val intent: Intent = preparedIntent?.apply { this.aspectRatio = aspectRatio }
-            ?: PhotoWidgetConfigureActivity.newWidgetIntent(context = this, aspectRatio = aspectRatio, source = source)
+        val intent: Intent = preparedIntent
+            ?.apply {
+                this.aspectRatio = aspectRatio
+                if (customAspectRatio != null) this.customAspectRatio = customAspectRatio
+            }
+            ?: PhotoWidgetConfigureActivity.newWidgetIntent(
+                context = this,
+                aspectRatio = aspectRatio,
+                customAspectRatio = customAspectRatio,
+                source = source,
+            )
 
         preparedIntent = null
 

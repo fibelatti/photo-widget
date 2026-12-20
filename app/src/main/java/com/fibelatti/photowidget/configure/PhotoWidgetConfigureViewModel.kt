@@ -12,6 +12,7 @@ import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
 import com.fibelatti.photowidget.model.PhotoWidgetLoadStage
 import com.fibelatti.photowidget.model.PhotoWidgetLoopingInterval
@@ -26,6 +27,8 @@ import com.fibelatti.photowidget.model.coerceTapActions
 import com.fibelatti.photowidget.model.coerceText
 import com.fibelatti.photowidget.model.copyStyle
 import com.fibelatti.photowidget.model.orderedPhotosForDisplay
+import com.fibelatti.photowidget.model.photoAspectRatio
+import com.fibelatti.photowidget.model.photoIds
 import com.fibelatti.photowidget.platform.savedState
 import com.fibelatti.photowidget.preferences.UserPreferencesStorage
 import com.fibelatti.photowidget.widget.DuplicatePhotoWidgetUseCase
@@ -82,6 +85,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
     private val restoreFromId: Int? by savedStateHandle.savedState()
     private val backupWidget: PhotoWidget? by savedStateHandle.savedState()
     private val aspectRatio: PhotoWidgetAspectRatio? by savedStateHandle.savedState()
+    private val customAspectRatio: PhotoWidgetCustomAspectRatio? by savedStateHandle.savedState()
     private val widgetSource: PhotoWidgetSource? by savedStateHandle.savedState()
     private val transparent: Boolean by savedStateHandle.savedState(default = false)
 
@@ -216,6 +220,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
             current.copy(
                 photoWidget = photoWidget.copy(
                     aspectRatio = resolvedAspectRatio,
+                    customAspectRatio = customAspectRatio ?: photoWidget.customAspectRatio,
                     cornerRadius = photoWidget.cornerRadius,
                     transparent = transparent || photoWidget.transparent,
                 ),
@@ -309,7 +314,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                             ),
                             selectedPhoto = widgetPhotos.current.firstOrNull(),
                             cropQueue = emptyList(),
-                        )
+                        ).resetCrops(photoIds = current.cropResetPhotoIds)
                     }
                 }
                 .launchIn(this)
@@ -321,11 +326,61 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
         changeSource(PhotoWidgetSource.GIF)
     }
 
-    fun setAspectRatio(photoWidgetAspectRatio: PhotoWidgetAspectRatio) {
+    fun setAspectRatio(
+        photoWidgetAspectRatio: PhotoWidgetAspectRatio,
+        customAspectRatio: PhotoWidgetCustomAspectRatio = _state.value.photoWidget.customAspectRatio,
+    ) {
+        viewModelScope.launch {
+            val photoWidget: PhotoWidget = _state.value.photoWidget
+            val currentRatio: Float? = photoWidget.aspectRatio.photoAspectRatio(photoWidget.customAspectRatio)
+            val newRatio: Float? = photoWidgetAspectRatio.photoAspectRatio(customAspectRatio)
+
+            // GIF frames are always prepared from the original photos, so there are no crops to reset
+            val hasAffectedCrops: Boolean = newRatio != currentRatio &&
+                photoWidget.source != PhotoWidgetSource.GIF &&
+                getCroppedPhotoIds(photos = photoWidget.photos).isNotEmpty()
+
+            if (hasAffectedCrops) {
+                _state += PhotoWidgetConfigureState.Message.ConfirmCropReset(
+                    aspectRatio = photoWidgetAspectRatio,
+                    customAspectRatio = customAspectRatio,
+                )
+            } else {
+                applyAspectRatio(
+                    photoWidgetAspectRatio = photoWidgetAspectRatio,
+                    customAspectRatio = customAspectRatio,
+                )
+            }
+        }
+    }
+
+    fun confirmAspectRatio(message: PhotoWidgetConfigureState.Message.ConfirmCropReset, resetCrops: Boolean) {
+        viewModelScope.launch {
+            if (resetCrops) {
+                val croppedPhotoIds: Set<String> = getCroppedPhotoIds(photos = _state.value.allPhotos)
+                _state.update { current -> current.resetCrops(photoIds = croppedPhotoIds) }
+            }
+
+            applyAspectRatio(
+                photoWidgetAspectRatio = message.aspectRatio,
+                customAspectRatio = message.customAspectRatio,
+            )
+        }
+    }
+
+    private suspend fun getCroppedPhotoIds(photos: List<LocalPhoto>): Set<String> {
+        return photoWidgetStorage.getCroppedPhotoIds(photos = photos.filterNot { it.cropReset })
+    }
+
+    private fun applyAspectRatio(
+        photoWidgetAspectRatio: PhotoWidgetAspectRatio,
+        customAspectRatio: PhotoWidgetCustomAspectRatio,
+    ) {
         _state.update { current ->
             current.copy(
                 photoWidget = current.photoWidget.copy(
                     aspectRatio = photoWidgetAspectRatio,
+                    customAspectRatio = customAspectRatio,
                     shapeId = if (photoWidgetAspectRatio == PhotoWidgetAspectRatio.SQUARE) {
                         current.photoWidget.shapeId
                     } else {
@@ -461,7 +516,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
 
             val currentState: PhotoWidgetConfigureState = _state.value
             if (currentState.photoWidget.cycleMode is PhotoWidgetCycleMode.AdvancedSchedule) {
-                val existingIds: Set<String> = currentState.photoWidget.photos.map { it.photoId }.toSet()
+                val existingIds: Set<String> = currentState.photoWidget.photos.photoIds()
                 val totalSize: Int = currentState.photoWidget.photos.size +
                     newDirPhotos.count { it.photoId !in existingIds }
                 if (totalSize > PhotoWidgetCycleMode.MAX_ADVANCED_SCHEDULE_PHOTOS) {
@@ -534,7 +589,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                             ?: widgetPhotos.current.firstOrNull(),
                         isProcessing = false,
                         cropQueue = emptyList(),
-                    )
+                    ).resetCrops(photoIds = current.cropResetPhotoIds)
                 }
             }
             .launchIn(viewModelScope)
@@ -560,6 +615,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                     source = source,
                     destination = destination,
                     aspectRatio = current.photoWidget.aspectRatio,
+                    customAspectRatio = current.photoWidget.customAspectRatio,
                 )
             }
         }
@@ -589,6 +645,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
                 photo.copy(
                     croppedPhotoPath = path,
                     cropping = false,
+                    cropReset = false,
                     timestamp = currentTimeMillis,
                 )
             } else {
@@ -597,12 +654,7 @@ class PhotoWidgetConfigureViewModel @Inject constructor(
         }
 
         _state.update { current ->
-            current.copy(
-                photoWidget = current.photoWidget.copy(
-                    photos = current.photoWidget.photos.map(updateMatchingPhoto),
-                    currentPhoto = current.photoWidget.currentPhoto?.let(updateMatchingPhoto),
-                ),
-                selectedPhoto = current.selectedPhoto?.let(updateMatchingPhoto),
+            current.mapPhotos(updateMatchingPhoto).copy(
                 cropQueue = current.cropQueue.filterNot { it.photoId == cropping.photoId },
             )
         }

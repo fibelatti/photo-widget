@@ -126,10 +126,18 @@
     <string name="photo_widget_aspect_ratio_original_description">各写真に合わせる</string>
     <string name="photo_widget_aspect_ratio_fill_widget">全体に合わせる</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">ウィジェットサイズに合わせる</string>
+    <string name="photo_widget_aspect_ratio_custom">カスタム</string>
+    <string name="photo_widget_aspect_ratio_custom_description">比率を自由に設定</string>
+    <string name="photo_widget_aspect_ratio_custom_title">カスタム比率</string>
+    <string name="photo_widget_aspect_ratio_custom_width">幅</string>
+    <string name="photo_widget_aspect_ratio_custom_height">高さ</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">変更を下書きとして保存しますか？</string>
     <string name="photo_widget_configure_navigate_back_warning">変更は失われます。戻ってもよろしいですか？</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">ウィジェットの復元を完了するには、ホーム画面に追加する必要があります。復元せずに終了しますか？</string>
+    <string name="photo_widget_configure_reset_crops_prompt">現在のフォーマットに合わせて切り抜かれた写真があります。元の写真に戻しますか？それとも切り抜きをそのまま維持しますか？</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">切り抜きをリセット</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">切り抜きを維持</string>
     <string name="photo_widget_configure_tab_content">コンテンツ</string>
     <string name="photo_widget_configure_tab_appearance">外観</string>
     <string name="photo_widget_configure_tab_text">テキスト</string>

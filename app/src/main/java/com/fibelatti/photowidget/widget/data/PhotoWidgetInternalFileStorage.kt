@@ -12,6 +12,7 @@ import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.PhotoWidgetTextFont
 import com.fibelatti.photowidget.model.PreparedCurrentPhoto
+import com.fibelatti.photowidget.model.photoIds
 import com.fibelatti.photowidget.platform.ImageFormat
 import com.fibelatti.photowidget.platform.ImageFormatDetector
 import com.fibelatti.photowidget.platform.PhotoDecoder
@@ -265,6 +266,51 @@ class PhotoWidgetInternalFileStorage @Inject constructor(
             Timber.e(it, "Failed to save the cropped photo")
             File(sourcePath).delete()
         }.isSuccess
+    }
+
+    /**
+     * Returns the IDs of the [photos] that were cropped and can be reset.
+     *
+     * Imported photos always have a cropped file, which is identical to the original until the photo
+     * is cropped.
+     */
+    suspend fun getCroppedPhotoIds(photos: Collection<LocalPhoto>): Set<String> = withContext(Dispatchers.IO) {
+        photos.filter { photo -> isCropped(photo) }.photoIds()
+    }
+
+    private suspend fun isCropped(localPhoto: LocalPhoto): Boolean = withContext(Dispatchers.IO) {
+        val croppedPhoto = File(localPhoto.croppedPhotoPath?.ifEmpty { null } ?: return@withContext false)
+        if (!croppedPhoto.isFile) return@withContext false
+        if (localPhoto.externalUri != null) return@withContext true
+
+        val originalPhoto = File(localPhoto.originalPhotoPath ?: return@withContext false)
+        return@withContext originalPhoto.isFile && originalPhoto.length() != croppedPhoto.length()
+    }
+
+    /**
+     * Discards the crop of [localPhoto], leaving it as if it was never cropped.
+     *
+     * @return the updated photo
+     */
+    suspend fun resetCrop(localPhoto: LocalPhoto): LocalPhoto {
+        val croppedPhotoPath: String? = localPhoto.croppedPhotoPath
+        val originalPhotoPath: String? = localPhoto.originalPhotoPath
+
+        return when {
+            croppedPhotoPath == null -> localPhoto.copy(cropReset = false)
+
+            localPhoto.externalUri != null -> {
+                withContext(Dispatchers.IO) { File(croppedPhotoPath).delete() }
+                localPhoto.copy(croppedPhotoPath = null, cropReset = false)
+            }
+
+            else -> {
+                if (originalPhotoPath != null && !restoreCroppedPhoto(originalPhotoPath, croppedPhotoPath)) {
+                    Timber.w("Failed to reset the crop %s", mapOf("photoId" to localPhoto.photoId))
+                }
+                localPhoto.copy(cropReset = false)
+            }
+        }
     }
 
     suspend fun isFile(path: String): Boolean = withContext(Dispatchers.IO) {

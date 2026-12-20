@@ -128,10 +128,18 @@
     <string name="photo_widget_aspect_ratio_original_description">התאם כל תמונה</string>
     <string name="photo_widget_aspect_ratio_fill_widget">מילוי</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">התאם את גודל הווידג\'ט</string>
+    <string name="photo_widget_aspect_ratio_custom">מותאם אישית</string>
+    <string name="photo_widget_aspect_ratio_custom_description">הגדר יחס משלך</string>
+    <string name="photo_widget_aspect_ratio_custom_title">יחס מותאם אישית</string>
+    <string name="photo_widget_aspect_ratio_custom_width">רוחב</string>
+    <string name="photo_widget_aspect_ratio_custom_height">גובה</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">לשמור את השינויים כטיוטה?</string>
     <string name="photo_widget_configure_navigate_back_warning">כל השינויים יאבדו, לחזור בכל זאת?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">כדי לסיים את שחזור הווידג\'ט עליך להוסיף אותו למסך הבית. לצאת מבלי לשחזר?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">חלק מהתמונות נחתכו עבור הפורמט הנוכחי. לאפס אותן לתמונות המקוריות, או להשאיר את החיתוכים כפי שהם?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">איפוס החיתוכים</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">השארת החיתוכים</string>
     <string name="photo_widget_configure_tab_content">תוכן</string>
     <string name="photo_widget_configure_tab_appearance">נראות</string>
     <string name="photo_widget_configure_tab_text">טקסט</string>

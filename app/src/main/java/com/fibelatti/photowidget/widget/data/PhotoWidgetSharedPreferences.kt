@@ -7,8 +7,10 @@ import com.fibelatti.photowidget.model.DirectorySorting
 import com.fibelatti.photowidget.model.DynamicColorType
 import com.fibelatti.photowidget.model.LegacyPhotoWidgetLoopingInterval
 import com.fibelatti.photowidget.model.MatchPhotoColorType
+import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
 import com.fibelatti.photowidget.model.PhotoWidgetLoopingInterval
 import com.fibelatti.photowidget.model.PhotoWidgetScreenSaver
@@ -279,6 +281,17 @@ class PhotoWidgetSharedPreferences @Inject constructor(
         val name = sharedPreferences.getString("${PreferencePrefix.RATIO}$appWidgetId", null)
 
         return enumValueOfOrNull<PhotoWidgetAspectRatio>(name) ?: userPreferencesStorage.defaultAspectRatio
+    }
+
+    fun saveWidgetCustomAspectRatio(appWidgetId: Int, customAspectRatio: PhotoWidgetCustomAspectRatio) {
+        sharedPreferences.edit {
+            putString("${PreferencePrefix.CUSTOM_RATIO}$appWidgetId", customAspectRatio.formatted)
+        }
+    }
+
+    fun getWidgetCustomAspectRatio(appWidgetId: Int): PhotoWidgetCustomAspectRatio {
+        val value = sharedPreferences.getString("${PreferencePrefix.CUSTOM_RATIO}$appWidgetId", null)
+        return PhotoWidgetCustomAspectRatio.parse(value) ?: PhotoWidgetCustomAspectRatio.DEFAULT
     }
 
     fun saveWidgetShapeId(appWidgetId: Int, shapeId: String) {
@@ -956,6 +969,7 @@ class PhotoWidgetSharedPreferences @Inject constructor(
         LEGACY_INDEX(value = "appwidget_index_"),
         LEGACY_PAST_INDICES(value = "appwidget_past_indices_"),
         RATIO(value = "appwidget_aspect_ratio_"),
+        CUSTOM_RATIO(value = "appwidget_custom_ratio_"),
         SHAPE(value = "appwidget_shape_"),
         SHAPE_ROTATION(value = "appwidget_shape_rotation_"),
 

@@ -8,6 +8,7 @@ import com.fibelatti.photowidget.model.GifFrames
 import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
 import com.fibelatti.photowidget.model.PhotoWidgetScreenSaver
 import com.fibelatti.photowidget.model.PhotoWidgetSource
@@ -714,6 +715,22 @@ class PhotoWidgetStorage @Inject constructor(
         return internalFileStorage.saveCroppedPhoto(sourcePath = sourcePath, destinationPath = destinationPath)
     }
 
+    /**
+     * Returns the IDs of the [photos] that were cropped and can be reset.
+     */
+    suspend fun getCroppedPhotoIds(photos: Collection<LocalPhoto>): Set<String> {
+        return internalFileStorage.getCroppedPhotoIds(photos = photos)
+    }
+
+    /**
+     * Discards the crop of the [photos] marked with [LocalPhoto.cropReset].
+     *
+     * @return all [photos], updated to reflect the change
+     */
+    suspend fun applyCropResets(photos: List<LocalPhoto>): List<LocalPhoto> {
+        return photos.map { photo -> if (photo.cropReset) internalFileStorage.resetCrop(photo) else photo }
+    }
+
     suspend fun replacePhotosForDeletion(appWidgetId: Int, photoIds: Collection<String>) {
         pendingDeletionPhotosDao.deletePhotosByWidgetId(widgetId = appWidgetId)
         appendPhotosForDeletion(appWidgetId = appWidgetId, photoIds = photoIds)
@@ -881,6 +898,14 @@ class PhotoWidgetStorage @Inject constructor(
 
     fun getWidgetAspectRatio(appWidgetId: Int): PhotoWidgetAspectRatio {
         return sharedPreferences.getWidgetAspectRatio(appWidgetId = appWidgetId)
+    }
+
+    fun saveWidgetCustomAspectRatio(appWidgetId: Int, customAspectRatio: PhotoWidgetCustomAspectRatio) {
+        sharedPreferences.saveWidgetCustomAspectRatio(appWidgetId = appWidgetId, customAspectRatio = customAspectRatio)
+    }
+
+    fun getWidgetCustomAspectRatio(appWidgetId: Int): PhotoWidgetCustomAspectRatio {
+        return sharedPreferences.getWidgetCustomAspectRatio(appWidgetId = appWidgetId)
     }
 
     fun saveWidgetShapeId(appWidgetId: Int, shapeId: String) {

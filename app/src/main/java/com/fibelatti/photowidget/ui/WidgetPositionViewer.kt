@@ -94,6 +94,7 @@ fun WidgetPositionViewer(
                 ShapedPhoto(
                     photo = photoWidget.currentPhoto,
                     aspectRatio = photoWidget.aspectRatio,
+                    customAspectRatio = photoWidget.customAspectRatio,
                     shapeId = photoWidget.shapeId,
                     shapeRotation = photoWidget.shapeRotation,
                     cornerRadius = photoWidget.cornerRadius,

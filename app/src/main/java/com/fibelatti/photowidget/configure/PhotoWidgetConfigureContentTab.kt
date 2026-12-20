@@ -71,6 +71,7 @@ import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetColors
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.Time
@@ -486,6 +487,7 @@ private fun PhotoGrid(
                     ShapedPhoto(
                         photo = photo,
                         aspectRatio = PhotoWidgetAspectRatio.SQUARE,
+                        customAspectRatio = PhotoWidgetCustomAspectRatio.DEFAULT,
                         shapeId = if (aspectRatio == PhotoWidgetAspectRatio.SQUARE) {
                             shapeId
                         } else {
@@ -657,6 +659,7 @@ private fun RemovedPhotosPicker(
                 ShapedPhoto(
                     photo = photo,
                     aspectRatio = PhotoWidgetAspectRatio.SQUARE,
+                    customAspectRatio = PhotoWidgetCustomAspectRatio.DEFAULT,
                     shapeId = if (aspectRatio == PhotoWidgetAspectRatio.SQUARE) {
                         shapeId
                     } else {

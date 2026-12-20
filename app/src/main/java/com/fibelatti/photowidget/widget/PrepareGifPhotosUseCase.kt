@@ -68,6 +68,7 @@ class PrepareGifPhotosUseCase @Inject constructor(
                             bitmap.withRoundedCorners(
                                 radius = photoWidget.cornerRadius * context.resources.displayMetrics.density,
                                 aspectRatio = photoWidget.aspectRatio,
+                                customAspectRatio = photoWidget.customAspectRatio,
                                 colors = photoWidget.colors,
                                 borderColor = borderColor,
                                 borderPercent = borderPercent,

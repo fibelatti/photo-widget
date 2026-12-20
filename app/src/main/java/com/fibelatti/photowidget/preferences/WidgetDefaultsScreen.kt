@@ -101,6 +101,7 @@ fun WidgetDefaultsScreen(
     PhotoWidgetAspectRatioBottomSheet(
         sheetState = aspectRatioPickerSheetState,
         onAspectRatioSelect = preferencesViewModel::saveDefaultAspectRatio,
+        aspectRatios = PhotoWidgetAspectRatio.entries - PhotoWidgetAspectRatio.CUSTOM,
     )
 
     SelectionDialogBottomSheet(

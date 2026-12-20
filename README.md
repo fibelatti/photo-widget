@@ -33,7 +33,7 @@ Features
 * Set an interval or schedule to create a slideshow and switch photos automatically
 * Your widgets are shortcuts — customize tap actions for each of your widgets, viewing your photos in full screen, opening an app or URL
 * Customizable borders, opacity, saturation, brightness, offset and padding to create your perfect home screen
-* 6 formats to choose from: Shapes, Square, Tall, Wide, Original and Fill
+* 7 formats to choose from: Shapes, Square, Tall, Wide, Original, Fill and Custom
 * 28 different shapes
 
 About the project

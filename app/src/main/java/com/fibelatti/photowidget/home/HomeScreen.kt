@@ -62,6 +62,7 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.fibelatti.photowidget.R
 import com.fibelatti.photowidget.backup.PhotoWidgetBackupScreen
 import com.fibelatti.photowidget.configure.BackgroundRestrictionBottomSheet
+import com.fibelatti.photowidget.configure.CustomAspectRatioBottomSheet
 import com.fibelatti.photowidget.configure.appWidgetId
 import com.fibelatti.photowidget.di.PhotoWidgetEntryPoint
 import com.fibelatti.photowidget.di.entryPoint
@@ -69,6 +70,7 @@ import com.fibelatti.photowidget.help.HelpBottomSheet
 import com.fibelatti.photowidget.licenses.OssLicensesScreen
 import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.PhotoWidgetStatus
 import com.fibelatti.photowidget.model.canLock
@@ -94,13 +96,15 @@ import com.fibelatti.ui.icons.SettingsSelected
 import com.fibelatti.ui.preview.PreviewAll
 import com.fibelatti.ui.theme.ExtendedTheme
 
+private typealias NewWidgetClick = (PhotoWidgetAspectRatio, PhotoWidgetCustomAspectRatio?, PhotoWidgetSource?) -> Unit
+
 @Suppress("ktlint:compose:vm-forwarding-check")
 @Composable
 fun HomeScreenNavDisplay(
     homeViewModel: HomeViewModel,
     preparedIntent: Intent?,
     onIntentConsume: () -> Unit,
-    onCreateNewWidgetClick: (PhotoWidgetAspectRatio, PhotoWidgetSource?) -> Unit,
+    onCreateNewWidgetClick: NewWidgetClick,
     onCreateTransparentWidgetClick: () -> Unit,
     onRestoreWidgetClick: (PhotoWidget) -> Unit,
     onAppLanguageClick: () -> Unit,
@@ -225,7 +229,7 @@ private fun HomeScreen(
     homeViewModel: HomeViewModel,
     preparedIntent: Intent?,
     onIntentConsume: () -> Unit,
-    onCreateNewWidgetClick: (PhotoWidgetAspectRatio, PhotoWidgetSource?) -> Unit,
+    onCreateNewWidgetClick: NewWidgetClick,
     onCreateTransparentWidgetClick: () -> Unit,
     onDefaultsClick: () -> Unit,
     onWidgetSettingsClick: () -> Unit,
@@ -356,7 +360,7 @@ private fun HomeScreen(
 
 @Composable
 fun HomeScreen(
-    onCreateNewWidgetClick: (PhotoWidgetAspectRatio, PhotoWidgetSource?) -> Unit,
+    onCreateNewWidgetClick: NewWidgetClick,
     onCreateTransparentWidgetClick: () -> Unit,
     showCreateWidgetFromSource: Boolean,
     currentWidgets: List<Pair<Int, PhotoWidget>>,
@@ -386,6 +390,7 @@ fun HomeScreen(
     val backgroundRestrictionSheetState = rememberAppSheetState()
     val dataSaverSheetState = rememberAppSheetState()
     val keepAliveSheetState = rememberAppSheetState()
+    val customAspectRatioSheetState = rememberAppSheetState()
 
     Scaffold(
         modifier = modifier,
@@ -415,7 +420,11 @@ fun HomeScreen(
                 HomeNavigationDestination.NEW_WIDGET -> {
                     NewWidgetScreen(
                         onCreateNewWidgetClick = { aspectRatio ->
-                            onCreateNewWidgetClick(aspectRatio, null)
+                            if (aspectRatio == PhotoWidgetAspectRatio.CUSTOM) {
+                                customAspectRatioSheetState.showBottomSheet()
+                            } else {
+                                onCreateNewWidgetClick(aspectRatio, null, null)
+                            }
                         },
                         onCreateTransparentWidgetClick = onCreateTransparentWidgetClick,
                         onHelpClick = helpSheetState::showBottomSheet,
@@ -431,7 +440,7 @@ fun HomeScreen(
                         onWidgetClick = onWidgetClick,
                         showCreateWidget = showCreateWidgetFromSource,
                         onCreateWidgetClick = { source ->
-                            onCreateNewWidgetClick(PhotoWidgetAspectRatio.SQUARE, source)
+                            onCreateNewWidgetClick(PhotoWidgetAspectRatio.SQUARE, null, source)
                         },
                         highlightTransparentWidgets = highlightTransparentWidgets,
                         onHighlightTransparentWidgetsChange = onHighlightTransparentWidgetsChange,
@@ -478,6 +487,14 @@ fun HomeScreen(
 
     KeepAliveServiceBottomSheet(
         sheetState = keepAliveSheetState,
+    )
+
+    CustomAspectRatioBottomSheet(
+        sheetState = customAspectRatioSheetState,
+        currentValue = PhotoWidgetCustomAspectRatio.DEFAULT,
+        onApplyClick = { customAspectRatio ->
+            onCreateNewWidgetClick(PhotoWidgetAspectRatio.CUSTOM, customAspectRatio, null)
+        },
     )
 }
 
@@ -556,7 +573,7 @@ private enum class HomeNavigationDestination(
 private fun HomeScreenPreview() {
     ExtendedTheme {
         HomeScreen(
-            onCreateNewWidgetClick = { _, _ -> },
+            onCreateNewWidgetClick = { _, _, _ -> },
             onCreateTransparentWidgetClick = {},
             showCreateWidgetFromSource = true,
             currentWidgets = emptyList(),

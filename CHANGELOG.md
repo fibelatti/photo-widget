@@ -10,11 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 * Use widgets as a screen saver while charging your phone
+* Custom format: pick the exact aspect ratio of your widget
 
 ### Changed
 
 * Improve value pickers used to customize the widget
 * Fill widgets now support padding
+* Choose whether to reset or keep existing crops when changing the format of a widget
 
 ## [v1.50.1] - 2026-11-29
 [v1.50.1]: https://github.com/fibelatti/photo-widget/releases/tag/v1.50.1

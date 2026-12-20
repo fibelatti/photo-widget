@@ -41,6 +41,7 @@ fun PhotoWidgetConfigureAppearanceTab(
     val state: PhotoWidgetConfigureState by viewModel.state.collectAsStateWithLifecycle()
 
     val aspectRatioPickerSheetState: AppSheetState = rememberAppSheetState()
+    val customAspectRatioPickerSheetState: AppSheetState = rememberAppSheetState()
     val shapePickerSheetState: AppSheetState = rememberAppSheetState()
     val shapeRotationPickerSheetState: AppSheetState = rememberAppSheetState()
     val cornerRadiusPickerSheetState: AppSheetState = rememberAppSheetState()
@@ -54,6 +55,7 @@ fun PhotoWidgetConfigureAppearanceTab(
     PhotoWidgetConfigureAppearanceTab(
         photoWidget = state.photoWidget,
         onAspectRatioClick = aspectRatioPickerSheetState::showBottomSheet,
+        onCustomAspectRatioClick = customAspectRatioPickerSheetState::showBottomSheet,
         onShapeClick = shapePickerSheetState::showBottomSheet,
         onShapeRotationClick = shapeRotationPickerSheetState::showBottomSheet,
         onCornerRadiusClick = cornerRadiusPickerSheetState::showBottomSheet,
@@ -69,7 +71,21 @@ fun PhotoWidgetConfigureAppearanceTab(
     // region Sheets
     PhotoWidgetAspectRatioBottomSheet(
         sheetState = aspectRatioPickerSheetState,
-        onAspectRatioSelect = viewModel::setAspectRatio,
+        onAspectRatioSelect = { newAspectRatio ->
+            if (newAspectRatio == PhotoWidgetAspectRatio.CUSTOM) {
+                customAspectRatioPickerSheetState.showBottomSheet()
+            } else {
+                viewModel.setAspectRatio(newAspectRatio)
+            }
+        },
+    )
+
+    CustomAspectRatioBottomSheet(
+        sheetState = customAspectRatioPickerSheetState,
+        currentValue = state.photoWidget.customAspectRatio,
+        onApplyClick = { newValue ->
+            viewModel.setAspectRatio(PhotoWidgetAspectRatio.CUSTOM, customAspectRatio = newValue)
+        },
     )
 
     AppBottomSheet(
@@ -170,6 +186,7 @@ fun PhotoWidgetConfigureAppearanceTab(
 fun PhotoWidgetConfigureAppearanceTab(
     photoWidget: PhotoWidget,
     onAspectRatioClick: () -> Unit,
+    onCustomAspectRatioClick: () -> Unit,
     onShapeClick: () -> Unit,
     onShapeRotationClick: () -> Unit,
     onCornerRadiusClick: () -> Unit,
@@ -193,6 +210,17 @@ fun PhotoWidgetConfigureAppearanceTab(
                 onClick = onAspectRatioClick,
                 shape = shape,
             )
+        }
+
+        if (photoWidget.aspectRatio == PhotoWidgetAspectRatio.CUSTOM) {
+            item { shape: Shape ->
+                PickerListItem(
+                    headlineText = stringResource(id = R.string.photo_widget_aspect_ratio_custom_title),
+                    currentValue = photoWidget.customAspectRatio.formatted,
+                    onClick = onCustomAspectRatioClick,
+                    shape = shape,
+                )
+            }
         }
 
         if (photoWidget.aspectRatio == PhotoWidgetAspectRatio.SQUARE) {
@@ -324,6 +352,7 @@ private fun PhotoWidgetConfigureAppearanceTabPreview() {
                 aspectRatio = PhotoWidgetAspectRatio.ROUNDED_SQUARE,
             ),
             onAspectRatioClick = {},
+            onCustomAspectRatioClick = {},
             onShapeClick = {},
             onShapeRotationClick = {},
             onCornerRadiusClick = {},
@@ -348,6 +377,7 @@ private fun PhotoWidgetConfigureAppearanceTabShapePreview() {
                 aspectRatio = PhotoWidgetAspectRatio.SQUARE,
             ),
             onAspectRatioClick = {},
+            onCustomAspectRatioClick = {},
             onShapeClick = {},
             onShapeRotationClick = {},
             onCornerRadiusClick = {},
@@ -372,6 +402,7 @@ private fun PhotoWidgetConfigureAppearanceTabFillPreview() {
                 aspectRatio = PhotoWidgetAspectRatio.FILL_WIDGET,
             ),
             onAspectRatioClick = {},
+            onCustomAspectRatioClick = {},
             onShapeClick = {},
             onShapeRotationClick = {},
             onCornerRadiusClick = {},

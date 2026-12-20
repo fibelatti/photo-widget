@@ -15,6 +15,7 @@ import com.fibelatti.ui.component.AppSheetState
 fun PhotoWidgetAspectRatioBottomSheet(
     sheetState: AppSheetState,
     onAspectRatioSelect: (PhotoWidgetAspectRatio) -> Unit,
+    aspectRatios: List<PhotoWidgetAspectRatio> = PhotoWidgetAspectRatio.entries,
 ) {
     AppBottomSheet(
         sheetState = sheetState,
@@ -24,6 +25,7 @@ fun PhotoWidgetAspectRatioBottomSheet(
                 onAspectRatioSelect(newAspectRatio)
                 sheetState.hideBottomSheet()
             },
+            aspectRatios = aspectRatios,
         )
     }
 }
@@ -31,6 +33,7 @@ fun PhotoWidgetAspectRatioBottomSheet(
 @Composable
 private fun AspectRatioPickerContent(
     onAspectRatioSelect: (PhotoWidgetAspectRatio) -> Unit,
+    aspectRatios: List<PhotoWidgetAspectRatio>,
 ) {
     DefaultSheetContent(
         title = stringResource(R.string.photo_widget_aspect_ratio_title),
@@ -38,6 +41,7 @@ private fun AspectRatioPickerContent(
         AspectRatioPicker(
             onAspectRatioSelect = onAspectRatioSelect,
             modifier = Modifier.fillMaxWidth(),
+            aspectRatios = aspectRatios,
         )
     }
 }

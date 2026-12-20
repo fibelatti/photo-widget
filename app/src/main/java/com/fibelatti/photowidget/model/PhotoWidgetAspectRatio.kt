@@ -2,6 +2,7 @@ package com.fibelatti.photowidget.model
 
 import androidx.annotation.StringRes
 import com.fibelatti.photowidget.R
+import kotlin.math.roundToInt
 
 enum class PhotoWidgetAspectRatio(
     val x: Float,
@@ -59,7 +60,41 @@ enum class PhotoWidgetAspectRatio(
         description = R.string.photo_widget_aspect_ratio_fill_widget_description,
         isConstrained = false,
     ),
+
+    /**
+     * An aspect ratio picked by the user, stored in [PhotoWidget.customAspectRatio]. [x] and [y]
+     * only stand in for it where the actual value is not needed.
+     */
+    CUSTOM(
+        x = 1f,
+        y = 1f,
+        label = R.string.photo_widget_aspect_ratio_custom,
+        description = R.string.photo_widget_aspect_ratio_custom_description,
+    ),
 }
 
 val PhotoWidgetAspectRatio.rawAspectRatio: Float
     get() = x / y
+
+/**
+ * The width over height of the photos shown by a widget with this aspect ratio, or null when each
+ * photo keeps its own. [customAspectRatio] is the value of [PhotoWidget.customAspectRatio], used
+ * by [PhotoWidgetAspectRatio.CUSTOM].
+ */
+fun PhotoWidgetAspectRatio.photoAspectRatio(customAspectRatio: PhotoWidgetCustomAspectRatio): Float? = when (this) {
+    PhotoWidgetAspectRatio.ORIGINAL, PhotoWidgetAspectRatio.FILL_WIDGET -> null
+    PhotoWidgetAspectRatio.CUSTOM -> customAspectRatio.width / customAspectRatio.height.toFloat()
+    else -> rawAspectRatio
+}
+
+/**
+ * The width and height of the crop window for this aspect ratio, in the whole numbers expected by
+ * the crop library. [customAspectRatio] is the value of [PhotoWidget.customAspectRatio], used by
+ * [PhotoWidgetAspectRatio.CUSTOM].
+ */
+fun PhotoWidgetAspectRatio.cropAspectRatio(
+    customAspectRatio: PhotoWidgetCustomAspectRatio,
+): Pair<Int, Int> = when (this) {
+    PhotoWidgetAspectRatio.CUSTOM -> customAspectRatio.width to customAspectRatio.height
+    else -> x.roundToInt() to y.roundToInt()
+}

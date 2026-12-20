@@ -22,8 +22,9 @@ import com.fibelatti.photowidget.di.PhotoWidgetEntryPoint
 import com.fibelatti.photowidget.di.entryPoint
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetColors
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetShapeBuilder
-import com.fibelatti.photowidget.model.rawAspectRatio
+import com.fibelatti.photowidget.model.photoAspectRatio
 import kotlin.math.min
 import kotlin.math.roundToInt
 import timber.log.Timber
@@ -45,11 +46,13 @@ fun Bitmap.scaledToMaxDimension(maxDimension: Int): Bitmap {
 fun Bitmap.withRoundedCorners(
     radius: Float,
     aspectRatio: PhotoWidgetAspectRatio = PhotoWidgetAspectRatio.ROUNDED_SQUARE,
+    customAspectRatio: PhotoWidgetCustomAspectRatio = PhotoWidgetCustomAspectRatio.DEFAULT,
     colors: PhotoWidgetColors = PhotoWidgetColors(),
     @ColorInt borderColor: Int? = null,
     @FloatRange(from = 0.0) borderPercent: Float = .0F,
 ): Bitmap = withTransformation(
     aspectRatio = aspectRatio,
+    customAspectRatio = customAspectRatio,
     colors = colors,
     borderColor = borderColor,
     borderPercent = borderPercent,
@@ -66,6 +69,7 @@ fun Bitmap.withPolygonalShape(
     @FloatRange(from = 0.0) borderPercent: Float = .0F,
 ): Bitmap = withTransformation(
     aspectRatio = PhotoWidgetAspectRatio.SQUARE,
+    customAspectRatio = PhotoWidgetCustomAspectRatio.DEFAULT,
     colors = colors,
     borderColor = borderColor,
     borderPercent = borderPercent,
@@ -101,12 +105,13 @@ fun Bitmap.withPolygonalShape(
 
 private inline fun Bitmap.withTransformation(
     aspectRatio: PhotoWidgetAspectRatio,
+    customAspectRatio: PhotoWidgetCustomAspectRatio,
     colors: PhotoWidgetColors,
     @ColorInt borderColor: Int?,
     @FloatRange(from = 0.0) borderPercent: Float,
     body: (Canvas, Rect, Paint) -> Unit,
 ): Bitmap {
-    val source: Rect = sourceRect(aspectRatio = aspectRatio)
+    val source: Rect = sourceRect(aspectRatio = aspectRatio, customAspectRatio = customAspectRatio)
     val destination = Rect(
         /* left = */ 0,
         /* top = */ 0,
@@ -160,19 +165,25 @@ private inline fun Bitmap.withTransformation(
     return output
 }
 
-private fun Bitmap.sourceRect(aspectRatio: PhotoWidgetAspectRatio): Rect {
+private fun Bitmap.sourceRect(
+    aspectRatio: PhotoWidgetAspectRatio,
+    customAspectRatio: PhotoWidgetCustomAspectRatio,
+): Rect {
     Timber.d(
         "Calculating source rect for bitmap %s",
-        mapOf("width" to width, "height" to height, "aspectRatio" to aspectRatio),
+        mapOf(
+            "width" to width,
+            "height" to height,
+            "aspectRatio" to aspectRatio,
+            "customAspectRatio" to customAspectRatio,
+        ),
     )
 
     return createCenteredRectWithAspectRatio(
         bitmapWidth = width.toFloat(),
         bitmapHeight = height.toFloat(),
-        aspectRatio = when (aspectRatio) {
-            PhotoWidgetAspectRatio.ORIGINAL, PhotoWidgetAspectRatio.FILL_WIDGET -> width / height.toFloat()
-            else -> aspectRatio.rawAspectRatio
-        },
+        aspectRatio = aspectRatio.photoAspectRatio(customAspectRatio = customAspectRatio)
+            ?: (width / height.toFloat()),
     ).toRect().also { Timber.d("Output rect: $it") }
 }
 

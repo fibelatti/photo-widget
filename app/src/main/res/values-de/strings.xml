@@ -127,10 +127,18 @@
     <string name="photo_widget_aspect_ratio_original_description">Jedes Foto anpassen</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Ausfüllen</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Widget-Größe anpassen</string>
+    <string name="photo_widget_aspect_ratio_custom">Benutzerdefiniert</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Eigenes Verhältnis festlegen</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Benutzerdefiniertes Verhältnis</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Breite</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Höhe</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">Änderungen als Entwurf speichern?</string>
     <string name="photo_widget_configure_navigate_back_warning">Alle Änderungen gehen verloren. Trotzdem zurückgehen?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">Um die Wiederherstellung des Widgets abzuschließen, müssen Sie es zum Startbildschirm hinzufügen. Ohne Wiederherstellung beenden?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">Einige Fotos wurden für das aktuelle Format zugeschnitten. Auf die Originalfotos zurücksetzen oder die Zuschnitte beibehalten?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">Zuschnitte zurücksetzen</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Zuschnitte behalten</string>
     <string name="photo_widget_configure_tab_content">Inhalt</string>
     <string name="photo_widget_configure_tab_appearance">Aussehen</string>
     <string name="photo_widget_configure_tab_text">Text</string>

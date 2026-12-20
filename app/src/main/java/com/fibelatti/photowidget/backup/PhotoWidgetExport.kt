@@ -6,6 +6,7 @@ import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
 import com.fibelatti.photowidget.model.PhotoWidgetColors
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetShapeRotation
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.PhotoWidgetTapActions
@@ -23,6 +24,7 @@ data class PhotoWidgetExport(
     val id: Int,
     val source: String?,
     val aspectRatio: String,
+    val customAspectRatio: String? = null,
     val shapeId: String,
     val shapeRotation: Int? = null,
     val cornerRadius: Int,
@@ -134,6 +136,8 @@ fun PhotoWidgetExport.toPhotoWidget(
         photos = photos,
         tapActions = PhotoWidgetTapActions().coerceTapActions(source = source),
         aspectRatio = enumValueOfOrNull<PhotoWidgetAspectRatio>(aspectRatio) ?: PhotoWidgetAspectRatio.SQUARE,
+        customAspectRatio = PhotoWidgetCustomAspectRatio.parse(customAspectRatio)
+            ?: PhotoWidgetCustomAspectRatio.DEFAULT,
         shapeId = shapeId,
         shapeRotation = PhotoWidgetShapeRotation.sanitize(shapeRotation ?: PhotoWidgetShapeRotation.DEFAULT),
         cornerRadius = cornerRadius,
@@ -206,6 +210,7 @@ fun PhotoWidget.toPhotoWidgetExport(id: Int): PhotoWidgetExport {
         id = id,
         source = source.name,
         aspectRatio = aspectRatio.name,
+        customAspectRatio = customAspectRatio.formatted,
         shapeId = shapeId,
         shapeRotation = shapeRotation,
         cornerRadius = cornerRadius,

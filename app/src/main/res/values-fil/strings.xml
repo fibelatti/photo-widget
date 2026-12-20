@@ -126,10 +126,18 @@
     <string name="photo_widget_aspect_ratio_original_description">Angkop sa bawat larawan</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Punuin</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Angkop sa laki ng widget</string>
+    <string name="photo_widget_aspect_ratio_custom">Custom</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Itakda ang sariling ratio</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Custom na ratio</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Lapad</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Taas</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">I-save ang mga pagbabago bilang draft?</string>
     <string name="photo_widget_configure_navigate_back_warning">Bumalik? Mawawala ang mga pagbabago.</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">Para matapos ang pagbabalik ng widget, kailangan mo itong idagdag sa home screen. Lumabas nang hindi ibinabalik?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">May mga larawang na-krop para sa kasalukuyang porma. I-reset ang mga ito sa orihinal na larawan, o panatilihin ang mga krop?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">I-reset ang mga krop</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Panatilihin ang mga krop</string>
     <string name="photo_widget_configure_tab_content">Laman</string>
     <string name="photo_widget_configure_tab_appearance">Itsura</string>
     <string name="photo_widget_configure_tab_text">Teksto</string>

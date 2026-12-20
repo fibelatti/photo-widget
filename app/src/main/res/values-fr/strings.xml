@@ -127,10 +127,18 @@
     <string name="photo_widget_aspect_ratio_original_description">Adapter à chaque photo</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Remplir</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Adapter à la taille du widget</string>
+    <string name="photo_widget_aspect_ratio_custom">Personnalisé</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Définir vos propres proportions</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Proportions personnalisées</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Largeur</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Hauteur</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">Enregistrer vos modifications comme brouillon ?</string>
     <string name="photo_widget_configure_navigate_back_warning">Tous les changements seront perdus, revenir quand même ?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">Pour terminer la restauration du widget, vous devez l\'ajouter à l\'écran d\'accueil. Quitter sans restaurer ?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">Certaines photos ont été rognées pour le format actuel. Les réinitialiser à partir des photos originales ou conserver les rognages tels quels ?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">Réinitialiser les rognages</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Conserver les rognages</string>
     <string name="photo_widget_configure_tab_content">Contenu</string>
     <string name="photo_widget_configure_tab_appearance">Apparence</string>
     <string name="photo_widget_configure_tab_text">Texte</string>

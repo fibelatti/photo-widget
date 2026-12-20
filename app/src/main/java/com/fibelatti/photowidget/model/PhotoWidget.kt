@@ -16,6 +16,7 @@ data class PhotoWidget(
     val cycleMode: PhotoWidgetCycleMode = PhotoWidgetCycleMode.DEFAULT,
     val tapActions: PhotoWidgetTapActions = PhotoWidgetTapActions(),
     val aspectRatio: PhotoWidgetAspectRatio = PhotoWidgetAspectRatio.SQUARE,
+    val customAspectRatio: PhotoWidgetCustomAspectRatio = PhotoWidgetCustomAspectRatio.DEFAULT,
     val shapeId: String = DEFAULT_SHAPE_ID,
     val shapeRotation: Int = PhotoWidgetShapeRotation.DEFAULT,
     val cornerRadius: Int = DEFAULT_CORNER_RADIUS,

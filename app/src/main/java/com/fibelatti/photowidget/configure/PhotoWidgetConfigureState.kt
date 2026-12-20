@@ -7,8 +7,10 @@ import com.fibelatti.photowidget.R
 import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.SyncDir
+import com.fibelatti.photowidget.model.photoIds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
@@ -63,6 +65,12 @@ data class PhotoWidgetConfigureState(
             val source: Uri,
             val destination: Uri,
             val aspectRatio: PhotoWidgetAspectRatio,
+            val customAspectRatio: PhotoWidgetCustomAspectRatio,
+        ) : Message()
+
+        data class ConfirmCropReset(
+            val aspectRatio: PhotoWidgetAspectRatio,
+            val customAspectRatio: PhotoWidgetCustomAspectRatio,
         ) : Message()
 
         data class RequestPin(val transparent: Boolean) : Message()
@@ -86,11 +94,11 @@ operator fun PhotoWidgetConfigureState.plus(photo: LocalPhoto): PhotoWidgetConfi
 }
 
 operator fun PhotoWidgetConfigureState.plus(photos: Collection<LocalPhoto>): PhotoWidgetConfigureState {
-    val existingIds: Set<String> = photoWidget.photos.map { it.photoId }.toSet()
+    val existingIds: Set<String> = photoWidget.photos.photoIds()
     // Photos are identified by their ID, so a re-picked directory must not add the same photo twice.
     val updatedPhotos: List<LocalPhoto> = photoWidget.photos +
         photos.distinctBy { it.photoId }.filterNot { it.photoId in existingIds }
-    val newIds: Set<String> = photos.map { it.photoId }.toSet()
+    val newIds: Set<String> = photos.photoIds()
 
     return copy(
         photoWidget = photoWidget.copy(
@@ -118,6 +126,37 @@ operator fun PhotoWidgetConfigureState.plus(dir: SyncDir): PhotoWidgetConfigureS
             syncedDir = photoWidget.syncedDir.filterNot { it.dir == dir.dir }.plus(dir).toSet(),
         ),
     )
+}
+
+/**
+ * The photos of the widget being configured, including the ones removed from it.
+ */
+val PhotoWidgetConfigureState.allPhotos: List<LocalPhoto>
+    get() = photoWidget.photos + photoWidget.removedPhotos
+
+/**
+ * The photos with a crop that will be reset once the widget is saved.
+ */
+val PhotoWidgetConfigureState.cropResetPhotoIds: Set<String>
+    get() = allPhotos.filter { it.cropReset }.photoIds()
+
+fun PhotoWidgetConfigureState.mapPhotos(transform: (LocalPhoto) -> LocalPhoto): PhotoWidgetConfigureState {
+    return copy(
+        photoWidget = photoWidget.copy(
+            photos = photoWidget.photos.map(transform),
+            currentPhoto = photoWidget.currentPhoto?.let(transform),
+            removedPhotos = photoWidget.removedPhotos.map(transform),
+        ),
+        selectedPhoto = selectedPhoto?.let(transform),
+    )
+}
+
+/**
+ * Marks the crops of [photoIds] to be reset once the widget is saved.
+ */
+fun PhotoWidgetConfigureState.resetCrops(photoIds: Set<String>): PhotoWidgetConfigureState {
+    if (photoIds.isEmpty()) return this
+    return mapPhotos { photo -> if (photo.photoId in photoIds) photo.copy(cropReset = true) else photo }
 }
 
 operator fun PhotoWidgetConfigureState.plus(message: PhotoWidgetConfigureState.Message?): PhotoWidgetConfigureState {

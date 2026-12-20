@@ -8,6 +8,8 @@ import kotlinx.parcelize.Parcelize
 /**
  * @property displayName the name of the original file, including its extension. Only known for
  * [PhotoWidgetSource.DIRECTORY] photos, and only once they have been listed from their source.
+ * @property cropReset whether the crop was reset while configuring the widget. The cropped photo is
+ * ignored from then on, but its file is only reset when the widget is saved.
  */
 @Parcelize
 @Immutable
@@ -20,7 +22,10 @@ data class LocalPhoto(
     val cropping: Boolean = false,
     val timestamp: Long = System.currentTimeMillis(),
     val displayName: String? = null,
+    val cropReset: Boolean = false,
 ) : Parcelable
+
+fun Collection<LocalPhoto>.photoIds(): Set<String> = mapTo(mutableSetOf()) { it.photoId }
 
 /**
  * Resolves the photo (or its ID) a widget is currently displaying: the one matching
@@ -39,13 +44,14 @@ fun <T> List<T>.resolveCurrentPhoto(
 /**
  * Returns the path of the photo to be displayed to the user.
  *
- * If the photo has been cropped and [viewOriginalPhoto] is false, the cropped photo path is
- * returned. Otherwise, the original photo path is returned (`originalPhotoPath` and
- * `externalUri` are mutually exclusive and only one of them is expected to be not null).
+ * If the photo has been cropped, its crop was not reset and [viewOriginalPhoto] is false, the
+ * cropped photo path is returned. Otherwise, the original photo path is returned
+ * (`originalPhotoPath` and `externalUri` are mutually exclusive and only one of them is expected to
+ * be not null).
  */
 fun LocalPhoto.getPhotoPath(viewOriginalPhoto: Boolean = false): String? {
     return when {
-        !croppedPhotoPath.isNullOrEmpty() && !viewOriginalPhoto -> croppedPhotoPath
+        !croppedPhotoPath.isNullOrEmpty() && !cropReset && !viewOriginalPhoto -> croppedPhotoPath
         originalPhotoPath != null -> originalPhotoPath
         externalUri != null -> externalUri.toString()
         else -> null

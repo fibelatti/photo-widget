@@ -7,6 +7,7 @@ import coil3.transform.Transformation
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
 import com.fibelatti.photowidget.model.PhotoWidgetColors
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.borderPercent
 import com.fibelatti.photowidget.model.resolveColor
 
@@ -40,17 +41,19 @@ class PolygonalShapeTransformation(
 class RoundedCornersTransformation(
     private val context: Context,
     private val aspectRatio: PhotoWidgetAspectRatio,
+    private val customAspectRatio: PhotoWidgetCustomAspectRatio,
     private val radius: Float,
     private val colors: PhotoWidgetColors,
     private val border: PhotoWidgetBorder,
 ) : Transformation() {
 
-    override val cacheKey: String = "rounded|$aspectRatio|$radius|$colors|$border"
+    override val cacheKey: String = "rounded|$aspectRatio|$customAspectRatio|$radius|$colors|$border"
 
     override suspend fun transform(input: Bitmap, size: Size): Bitmap {
         return input.withRoundedCorners(
             radius = radius,
             aspectRatio = aspectRatio,
+            customAspectRatio = customAspectRatio,
             colors = colors,
             borderColor = border.resolveColor(context = context, colorPalette = { getColorPalette(input) }),
             borderPercent = border.borderPercent(),

@@ -125,6 +125,7 @@ private fun ImportFromWidgetContent(
                     ShapedPhoto(
                         photo = widget.currentPhoto,
                         aspectRatio = widget.aspectRatio,
+                        customAspectRatio = widget.customAspectRatio,
                         shapeId = widget.shapeId,
                         shapeRotation = widget.shapeRotation,
                         cornerRadius = widget.cornerRadius,

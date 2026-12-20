@@ -111,6 +111,7 @@ class LoadPhotoWidgetUseCase @Inject constructor(
                 right = getWidgetTapAction(appWidgetId = appWidgetId, tapActionArea = TapActionArea.RIGHT),
             ),
             aspectRatio = aspectRatio,
+            customAspectRatio = getWidgetCustomAspectRatio(appWidgetId = appWidgetId),
             shapeId = getWidgetShapeId(appWidgetId = appWidgetId),
             shapeRotation = getWidgetShapeRotation(appWidgetId = appWidgetId),
             cornerRadius = cornerRadius,

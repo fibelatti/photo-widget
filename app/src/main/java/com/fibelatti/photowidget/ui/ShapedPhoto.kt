@@ -16,6 +16,7 @@ import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
 import com.fibelatti.photowidget.model.PhotoWidgetColors
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.getPhotoPath
 import com.fibelatti.photowidget.model.getPhotoVersion
 import com.fibelatti.photowidget.platform.PolygonalShapeTransformation
@@ -25,6 +26,7 @@ import com.fibelatti.photowidget.platform.RoundedCornersTransformation
 fun ShapedPhoto(
     photo: LocalPhoto?,
     aspectRatio: PhotoWidgetAspectRatio,
+    customAspectRatio: PhotoWidgetCustomAspectRatio,
     shapeId: String,
     shapeRotation: Int,
     cornerRadius: Int,
@@ -40,6 +42,7 @@ fun ShapedPhoto(
 
     val transformations: List<Transformation> = remember(
         aspectRatio,
+        customAspectRatio,
         shapeId,
         shapeRotation,
         cornerRadius,
@@ -59,6 +62,7 @@ fun ShapedPhoto(
             RoundedCornersTransformation(
                 context = localContext,
                 aspectRatio = aspectRatio,
+                customAspectRatio = customAspectRatio,
                 radius = cornerRadius * localDensity,
                 colors = colors,
                 border = border,

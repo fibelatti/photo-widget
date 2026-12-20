@@ -85,8 +85,8 @@ class SavePhotoWidgetUseCase @Inject constructor(
 
         photoWidgetStorage.syncWidgetPhotos(
             appWidgetId = appWidgetId,
-            currentPhotos = photoWidget.photos,
-            removedPhotos = photoWidget.removedPhotos,
+            currentPhotos = photoWidgetStorage.applyCropResets(photos = photoWidget.photos),
+            removedPhotos = photoWidgetStorage.applyCropResets(photos = photoWidget.removedPhotos),
         )
 
         val isDraftWidget: Boolean = PhotoWidget.isDraftWidgetId(appWidgetId)
@@ -177,6 +177,11 @@ class SavePhotoWidgetUseCase @Inject constructor(
         photoWidgetStorage.saveWidgetAspectRatio(
             appWidgetId = appWidgetId,
             aspectRatio = photoWidget.aspectRatio,
+        )
+
+        photoWidgetStorage.saveWidgetCustomAspectRatio(
+            appWidgetId = appWidgetId,
+            customAspectRatio = photoWidget.customAspectRatio,
         )
 
         photoWidgetStorage.saveWidgetShapeId(

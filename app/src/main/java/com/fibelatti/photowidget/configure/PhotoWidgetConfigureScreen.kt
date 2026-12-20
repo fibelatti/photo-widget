@@ -87,6 +87,7 @@ import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetColors
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.model.canSort
+import com.fibelatti.photowidget.model.cropAspectRatio
 import com.fibelatti.photowidget.platform.launchOrNotify
 import com.fibelatti.photowidget.platform.popNavKey
 import com.fibelatti.photowidget.ui.LocalSamplePhoto
@@ -102,7 +103,6 @@ import com.fibelatti.ui.icons.Trash
 import com.fibelatti.ui.preview.PreviewAll
 import com.fibelatti.ui.theme.ExtendedTheme
 import java.io.File
-import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 
@@ -154,6 +154,7 @@ fun PhotoWidgetConfigureScreen(
                 sourceUri = currentMessage.source.toString(),
                 destinationUri = currentMessage.destination.toString(),
                 aspectRatio = currentMessage.aspectRatio,
+                customAspectRatio = currentMessage.customAspectRatio,
             )
 
             configureBackStack.add(key)
@@ -212,6 +213,10 @@ fun PhotoWidgetConfigureScreen(
             }
 
             entry<PhotoWidgetConfigureNav.PhotoCrop> { key: PhotoWidgetConfigureNav.PhotoCrop ->
+                val (cropWidth: Int, cropHeight: Int) = key.aspectRatio.cropAspectRatio(
+                    customAspectRatio = key.customAspectRatio,
+                )
+
                 PhotoCropScreen(
                     sourceUri = key.sourceUri.toUri(),
                     cropImageOptions = CropImageOptions(
@@ -219,8 +224,8 @@ fun PhotoWidgetConfigureScreen(
                         showProgressBar = false,
                         maxZoom = 8,
                         fixAspectRatio = key.aspectRatio.isConstrained,
-                        aspectRatioX = key.aspectRatio.x.roundToInt(),
-                        aspectRatioY = key.aspectRatio.y.roundToInt(),
+                        aspectRatioX = cropWidth,
+                        aspectRatioY = cropHeight,
                     ),
                     onBackClick = {
                         viewModel.cropCancelled()

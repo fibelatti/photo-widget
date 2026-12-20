@@ -129,10 +129,18 @@
     <string name="photo_widget_aspect_ratio_original_description">Соответствовать каждому фото</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Заполнить</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Соответствовать размеру виджета</string>
+    <string name="photo_widget_aspect_ratio_custom">Пользовательский</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Задать своё соотношение сторон</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Своё соотношение сторон</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Ширина</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Высота</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">Сохранить изменения как черновик?</string>
     <string name="photo_widget_configure_navigate_back_warning">Все изменения будут потеряны, вернуться назад?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">Чтобы завершить восстановление виджета, вы должны добавить его на главный экран. Выйти без восстановления?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">Некоторые фотографии обрезаны под текущий формат. Вернуть оригинальные фотографии или оставить обрезку без изменений?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">Сбросить обрезку</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Оставить обрезку</string>
     <string name="photo_widget_configure_tab_content">Содержание</string>
     <string name="photo_widget_configure_tab_appearance">Внешний вид</string>
     <string name="photo_widget_configure_tab_text">Текст</string>

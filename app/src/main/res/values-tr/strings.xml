@@ -127,10 +127,18 @@
     <string name="photo_widget_aspect_ratio_original_description">Her fotoğrafla eşleş</string>
     <string name="photo_widget_aspect_ratio_fill_widget">Doldur</string>
     <string name="photo_widget_aspect_ratio_fill_widget_description">Widget boyutuna uyum sağla</string>
+    <string name="photo_widget_aspect_ratio_custom">Özel</string>
+    <string name="photo_widget_aspect_ratio_custom_description">Kendi oranınızı belirleyin</string>
+    <string name="photo_widget_aspect_ratio_custom_title">Özel oran</string>
+    <string name="photo_widget_aspect_ratio_custom_width">Genişlik</string>
+    <string name="photo_widget_aspect_ratio_custom_height">Yükseklik</string>
     <!-- Configure -->
     <string name="photo_widget_configure_save_draft_prompt">Değişikliklerinizi taslak olarak kaydedilsin mi?</string>
     <string name="photo_widget_configure_navigate_back_warning">Değişiklikler kaybolacak, yine de geri dönmek istiyor musunuz?</string>
     <string name="photo_widget_configure_navigate_back_warning_restore">Widget\'ı geri yüklemeyi tamamlamak için ana ekrana eklemeniz gerekir. Geri yüklemeden çıkılsın mı?</string>
+    <string name="photo_widget_configure_reset_crops_prompt">Bazı fotoğraflar mevcut biçime göre kırpıldı. Orijinal fotoğraflara sıfırlansın mı, yoksa kırpmalar olduğu gibi kalsın mı?</string>
+    <string name="photo_widget_configure_reset_crops_action_reset">Kırpmaları sıfırla</string>
+    <string name="photo_widget_configure_reset_crops_action_keep">Kırpmaları koru</string>
     <string name="photo_widget_configure_tab_content">İçerik</string>
     <string name="photo_widget_configure_tab_appearance">Görünüm</string>
     <string name="photo_widget_configure_tab_text">Metin</string>

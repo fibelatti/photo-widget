@@ -23,6 +23,7 @@ import androidx.lifecycle.lifecycleScope
 import com.fibelatti.photowidget.R
 import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetCycleMode
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.platform.AppTheme
@@ -177,6 +178,20 @@ class PhotoWidgetConfigureActivity : AppCompatActivity() {
                 // Do nothing, handled by PhotoWidgetConfigureScreen
             }
 
+            is PhotoWidgetConfigureState.Message.ConfirmCropReset -> {
+                showMaterialAlertDialog {
+                    setMessage(R.string.photo_widget_configure_reset_crops_prompt)
+                    setPositiveButton(R.string.photo_widget_configure_reset_crops_action_reset) { _, _ ->
+                        viewModel.confirmAspectRatio(message = message, resetCrops = true)
+                    }
+                    setNegativeButton(R.string.photo_widget_configure_reset_crops_action_keep) { _, _ ->
+                        viewModel.confirmAspectRatio(message = message, resetCrops = false)
+                    }
+                    setNeutralButton(R.string.photo_widget_action_cancel) { _, _ -> }
+                    setOnDismissListener { viewModel.messageHandled(message = message) }
+                }
+            }
+
             is PhotoWidgetConfigureState.Message.RequestPin -> {
                 requestPin(transparent = message.transparent)
                 viewModel.messageHandled(message = message)
@@ -305,11 +320,13 @@ class PhotoWidgetConfigureActivity : AppCompatActivity() {
         fun newWidgetIntent(
             context: Context,
             aspectRatio: PhotoWidgetAspectRatio? = null,
+            customAspectRatio: PhotoWidgetCustomAspectRatio? = null,
             source: PhotoWidgetSource? = null,
             sharedPhotos: List<Uri>? = null,
         ): Intent {
             return Intent(context, PhotoWidgetConfigureActivity::class.java).apply {
                 if (aspectRatio != null) this.aspectRatio = aspectRatio
+                if (customAspectRatio != null) this.customAspectRatio = customAspectRatio
                 if (source != null) this.widgetSource = source
                 if (sharedPhotos != null) this.sharedPhotos = sharedPhotos
             }

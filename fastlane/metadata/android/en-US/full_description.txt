@@ -18,7 +18,7 @@ It's <b>easy</b> and <b>simple</b> to add a new widget with your photos.
   viewing your photos in full screen, opening an app or URL
 * Customizable borders, opacity, saturation, brightness, offset and padding to
   create your perfect home screen
-* 6 formats to choose from: Shapes, Square, Tall, Wide, Original and Fill
+* 7 formats to choose from: Shapes, Square, Tall, Wide, Original, Fill and Custom
 * 28 different shapes
 
 <b>HOW TO USE</b>

@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -173,6 +174,7 @@ fun NewWidgetScreen(
 fun AspectRatioPicker(
     onAspectRatioSelect: (PhotoWidgetAspectRatio) -> Unit,
     modifier: Modifier = Modifier,
+    aspectRatios: List<PhotoWidgetAspectRatio> = PhotoWidgetAspectRatio.entries,
     state: LazyListState = rememberLazyListState(),
 ) {
     Column(
@@ -185,7 +187,7 @@ fun AspectRatioPicker(
             contentPadding = PaddingValues(horizontal = 16.dp),
         ) {
             itemsIndexed(
-                items = PhotoWidgetAspectRatio.entries,
+                items = aspectRatios,
                 key = { _, item -> item.name },
                 // Items share a content type when they share an item representation
                 contentType = { _, item ->
@@ -193,6 +195,7 @@ fun AspectRatioPicker(
                         PhotoWidgetAspectRatio.SQUARE,
                         PhotoWidgetAspectRatio.ORIGINAL,
                         PhotoWidgetAspectRatio.FILL_WIDGET,
+                        PhotoWidgetAspectRatio.CUSTOM,
                         -> item
 
                         else -> "default"
@@ -204,7 +207,7 @@ fun AspectRatioPicker(
                     onClick = { onAspectRatioSelect(item) },
                     shape = when (index) {
                         0 -> Shapes.StartShape
-                        PhotoWidgetAspectRatio.entries.lastIndex -> Shapes.EndShape
+                        aspectRatios.lastIndex -> Shapes.EndShape
                         else -> Shapes.MiddleShape
                     },
                     itemRepresentation = {
@@ -212,6 +215,7 @@ fun AspectRatioPicker(
                             PhotoWidgetAspectRatio.SQUARE -> ShapedAspectRatioItemRepresentation()
                             PhotoWidgetAspectRatio.ORIGINAL -> OriginalAspectRatioRepresentation()
                             PhotoWidgetAspectRatio.FILL_WIDGET -> FillAspectRatioRepresentation()
+                            PhotoWidgetAspectRatio.CUSTOM -> CustomAspectRatioRepresentation()
                             else -> DefaultAspectRatioItemRepresentation(item = item)
                         }
                     },
@@ -381,6 +385,38 @@ private fun OriginalAspectRatioRepresentation(
                 .aspectRatio(ratio = PhotoWidgetAspectRatio.WIDE.rawAspectRatio)
                 .background(
                     color = MaterialTheme.colorScheme.primaryContainer,
+                    shape = MaterialTheme.shapes.small,
+                ),
+        )
+    }
+}
+
+@Composable
+private fun CustomAspectRatioRepresentation(
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(all = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .border(
+                    width = 2.dp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    shape = MaterialTheme.shapes.small,
+                ),
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(fraction = .7f)
+                .aspectRatio(ratio = PhotoWidgetAspectRatio.WIDE.rawAspectRatio)
+                .background(
+                    color = MaterialTheme.colorScheme.onSurface,
                     shape = MaterialTheme.shapes.small,
                 ),
         )

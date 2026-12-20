@@ -44,6 +44,7 @@ import com.fibelatti.photowidget.model.LocalPhoto
 import com.fibelatti.photowidget.model.PhotoWidget
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
+import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetShapeRotation
 import com.fibelatti.photowidget.platform.AppTheme
 import com.fibelatti.photowidget.platform.disableWindowNavigationBarContrastEnforced
@@ -154,6 +155,7 @@ private fun ScreenContent(
                 ShapedPhoto(
                     photo = photo,
                     aspectRatio = PhotoWidgetAspectRatio.SQUARE,
+                    customAspectRatio = PhotoWidgetCustomAspectRatio.DEFAULT,
                     shapeId = PhotoWidget.DEFAULT_SHAPE_ID,
                     shapeRotation = PhotoWidgetShapeRotation.DEFAULT,
                     cornerRadius = PhotoWidget.DEFAULT_CORNER_RADIUS,
