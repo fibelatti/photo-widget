@@ -5,7 +5,8 @@ All notable user-facing changes to this app will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [v1.51.0] - 2026-12-20
+[v1.51.0]: https://github.com/fibelatti/photo-widget/releases/tag/v1.51.0
 
 ### Added
 
@@ -16,7 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Improve value pickers used to customize the widget
 * Fill widgets now support padding
-* Choose whether to reset or keep existing crops when changing the format of a widget
+* Choose whether to reset or keep crops when changing the format of a widget
+* Widget and photo grids adapt to the available screen size
+
+### Fixed
+
+* Saved drafts could be discarded when closing them without making changes
 
 ## [v1.50.1] - 2026-11-29
 [v1.50.1]: https://github.com/fibelatti/photo-widget/releases/tag/v1.50.1

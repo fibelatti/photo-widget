@@ -1,0 +1,8 @@
+This version brings the following updates:
+
+* Use widgets as a screen saver while charging your phone
+* Custom format: pick the exact aspect ratio of your widget
+* Padding support for fill widgets
+* Fix saved drafts being discarded by mistake
+
+Thanks for using the app!
