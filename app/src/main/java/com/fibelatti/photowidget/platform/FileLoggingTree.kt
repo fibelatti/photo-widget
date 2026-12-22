@@ -15,7 +15,7 @@ import kotlin.time.Clock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 import timber.log.Timber
@@ -44,7 +44,7 @@ class FileLoggingTree @Inject constructor(
 
     override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
         val timestamp: String = Clock.System.now()
-            .toLocalDateTime(timeZone = TimeZone.currentSystemDefault())
+            .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
             .format(format = LocalDateTime.Formats.ISO)
 
         val entry: String = buildString {
