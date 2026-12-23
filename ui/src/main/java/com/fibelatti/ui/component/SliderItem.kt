@@ -4,6 +4,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +59,7 @@ fun SliderItem(
                     state.value = newValue
                     onValueChange?.invoke(newValue)
                 },
+                modifier = Modifier.systemGestureExclusion(),
                 interactionSource = interactionSource,
                 thumb = { SliderSmallThumb(interactionSource = interactionSource) },
             )

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -119,6 +120,7 @@ fun NumberSliderItem(
         Slider(
             state = sliderState,
             onValueChange = { newValue -> updateValue(newValue.fastRoundToInt()) },
+            modifier = Modifier.systemGestureExclusion(),
             interactionSource = interactionSource,
             thumb = { SliderSmallThumb(interactionSource = interactionSource) },
         )
