@@ -55,6 +55,7 @@ fun NumberSliderItem(
     shape: Shape = Shapes.StandaloneShape,
 ) {
     val localHapticFeedback: HapticFeedback = LocalHapticFeedback.current
+    val interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
     val updateValue: (Int) -> Unit = { newValue ->
         val coercedValue: Int = newValue.coerceIn(valueRange)
         if (coercedValue != value) {
@@ -118,7 +119,8 @@ fun NumberSliderItem(
         Slider(
             state = sliderState,
             onValueChange = { newValue -> updateValue(newValue.fastRoundToInt()) },
-            thumb = { SliderSmallThumb() },
+            interactionSource = interactionSource,
+            thumb = { SliderSmallThumb(interactionSource = interactionSource) },
         )
     }
 }

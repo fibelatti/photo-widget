@@ -1,5 +1,6 @@
 package com.fibelatti.ui.component
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
@@ -10,6 +11,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
@@ -32,6 +34,7 @@ fun SliderItem(
     shape: Shape = Shapes.StandaloneShape,
 ) {
     val localHapticFeedback: HapticFeedback = LocalHapticFeedback.current
+    val interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
     SideEffect(state.value.fastRoundToInt()) {
         localHapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentTick)
     }
@@ -55,7 +58,8 @@ fun SliderItem(
                     state.value = newValue
                     onValueChange?.invoke(newValue)
                 },
-                thumb = { SliderSmallThumb() },
+                interactionSource = interactionSource,
+                thumb = { SliderSmallThumb(interactionSource = interactionSource) },
             )
         },
     )
