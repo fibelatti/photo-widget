@@ -27,7 +27,10 @@ class CreateBackupUseCase @Inject constructor(
     private val zipUtils: ZipUtils,
 ) {
 
-    suspend operator fun invoke(): File = withContext(Dispatchers.IO) {
+    /**
+     * @return the backup file, or `null` when there are no widgets to export
+     */
+    suspend operator fun invoke(): File? = withContext(Dispatchers.IO) {
         Timber.i("Creating backup. Loading widgets...")
 
         val widgetsToExport: Map<Int, PhotoWidget> = photoWidgetStorage.getKnownWidgetIds()
@@ -38,8 +41,14 @@ class CreateBackupUseCase @Inject constructor(
         val backupDir: File = createBackupFiles()
 
         val zipFile: File = try {
-            exportData(backupDir = backupDir, widgets = widgetsToExport)
-            exportPhotos(backupDir = backupDir, widgets = widgetsToExport)
+            val exportedWidgets: Map<Int, PhotoWidget> = exportPhotos(backupDir = backupDir, widgets = widgetsToExport)
+
+            if (exportedWidgets.isEmpty()) {
+                Timber.i("No widgets to export. Skipping backup.")
+                return@withContext null
+            }
+
+            exportData(backupDir = backupDir, widgets = exportedWidgets)
 
             zipUtils.writeToZip(sourceDir = backupDir, destinationDir = context.cacheDir)
         } finally {
@@ -77,10 +86,13 @@ class CreateBackupUseCase @Inject constructor(
         backupJson.writeText(text = json.encodeToString(export))
     }
 
-    private suspend fun exportPhotos(backupDir: File, widgets: Map<Int, PhotoWidget>) {
+    /**
+     * @return the widgets that had photos to export
+     */
+    private suspend fun exportPhotos(backupDir: File, widgets: Map<Int, PhotoWidget>): Map<Int, PhotoWidget> {
         Timber.d("Copying photo files...")
 
-        for (widgetId in widgets.keys) {
+        return widgets.filterKeys { widgetId: Int ->
             currentCoroutineContext().ensureActive()
             photoWidgetStorage.exportWidgetDir(appWidgetId = widgetId, destinationDir = backupDir)
         }

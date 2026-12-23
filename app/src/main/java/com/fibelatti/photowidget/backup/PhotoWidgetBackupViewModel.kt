@@ -17,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 @HiltViewModel
 class PhotoWidgetBackupViewModel @Inject constructor(
@@ -32,11 +33,16 @@ class PhotoWidgetBackupViewModel @Inject constructor(
         viewModelScope.launch {
             state = state.copy(isProcessing = true)
             try {
-                val backup: File = createBackupUseCase()
-                state = state.copy(isProcessing = false, preparedBackupFile = backup)
+                val backup: File? = createBackupUseCase()
+                state = if (backup != null) {
+                    state.copy(isProcessing = false, preparedBackupFile = backup)
+                } else {
+                    state.copy(isProcessing = false, messages = state.messages + State.Message.BackupFailed)
+                }
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to create the backup")
                 state = state.copy(isProcessing = false, messages = state.messages + State.Message.BackupFailed)
             }
         }
@@ -57,8 +63,9 @@ class PhotoWidgetBackupViewModel @Inject constructor(
                     }
                 }.fold(
                     onSuccess = { State.Message.BackupExportedSuccessfully },
-                    onFailure = {
+                    onFailure = { throwable: Throwable ->
                         ensureActive()
+                        Timber.e(throwable, "Failed to export the backup")
                         State.Message.BackupFailed
                     },
                 )
@@ -83,7 +90,8 @@ class PhotoWidgetBackupViewModel @Inject constructor(
                 )
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to restore from the backup")
                 state = state.copy(
                     isProcessing = false,
                     restoredBackupFile = null,

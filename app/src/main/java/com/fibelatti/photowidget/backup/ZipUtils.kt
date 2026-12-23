@@ -1,5 +1,6 @@
 package com.fibelatti.photowidget.backup
 
+import com.fibelatti.photowidget.platform.TextFontLoader
 import java.io.File
 import java.io.FileInputStream
 import java.nio.file.Files
@@ -64,7 +65,7 @@ class ZipUtils @Inject constructor() {
             }
         }
 
-        return filesToSize.reduce { (count1, size1), (count2, size2) ->
+        return filesToSize.fold(initial = 0 to 0L) { (count1, size1), (count2, size2) ->
             count1 + count2 to size1 + size2
         }
     }
@@ -144,9 +145,7 @@ class ZipUtils @Inject constructor() {
             }
         }
 
-        val mimeType: String = Files.probeContentType(Paths.get(destFile.path))
-
-        if (mimeType != "application/json" && !mimeType.startsWith("image/")) {
+        if (!isExpectedFile(file = destFile)) {
             Timber.w("Unexpected file found ($destFile)")
             destFile.delete()
             return -1
@@ -162,7 +161,18 @@ class ZipUtils @Inject constructor() {
         return totalBytesRead
     }
 
-    private fun sanitizeFileName(fileName: String): String {
+    private fun isExpectedFile(file: File): Boolean {
+        // Null when the file extension is missing or unknown
+        val mimeType: String? = Files.probeContentType(Paths.get(file.path))
+
+        return mimeType == "application/json" ||
+            mimeType?.startsWith("image/") == true ||
+            // Fonts are identified by their content since they keep the name given by the user, which may not
+            // have a known extension.
+            file.inputStream().use(TextFontLoader::hasFontSignature)
+    }
+
+    fun sanitizeFileName(fileName: String): String {
         var sanitized = fileName.replace(oldValue = "../", newValue = "").replace(oldValue = "..\\", newValue = "")
 
         sanitized = sanitized.trimStart('/', '\\')

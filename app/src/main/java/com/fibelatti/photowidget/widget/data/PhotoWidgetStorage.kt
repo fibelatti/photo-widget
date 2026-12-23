@@ -1289,9 +1289,12 @@ class PhotoWidgetStorage @Inject constructor(
         )
     }
 
-    suspend fun exportWidgetDir(appWidgetId: Int, destinationDir: File) {
+    /**
+     * @return whether the widget had photos to export, see [PhotoWidgetInternalFileStorage.exportWidgetDir]
+     */
+    suspend fun exportWidgetDir(appWidgetId: Int, destinationDir: File): Boolean {
         val directoryName: String = getOrCreateDirectoryName(appWidgetId)
-        internalFileStorage.exportWidgetDir(
+        return internalFileStorage.exportWidgetDir(
             directoryName = directoryName,
             appWidgetId = appWidgetId,
             destinationDir = destinationDir,

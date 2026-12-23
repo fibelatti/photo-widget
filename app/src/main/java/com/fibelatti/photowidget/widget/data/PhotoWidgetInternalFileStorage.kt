@@ -881,18 +881,26 @@ class PhotoWidgetInternalFileStorage @Inject constructor(
      *
      * The widget can be in use while this runs, so the files that are still being written are left
      * out, and the ones deleted in the meantime are skipped.
+     *
+     * @return false if there were no photos to copy, in which case nothing is exported
      */
-    suspend fun exportWidgetDir(directoryName: String, appWidgetId: Int, destinationDir: File) {
-        withContext(Dispatchers.IO) {
+    suspend fun exportWidgetDir(directoryName: String, appWidgetId: Int, destinationDir: File): Boolean {
+        return withContext(Dispatchers.IO) {
             val widgetDir: File = getWidgetDir(directoryName = directoryName)
             val exportDir = File(destinationDir, "$appWidgetId")
             val exportOriginalPhotosDir: File = getOriginalPhotosDir(exportDir).apply { mkdirs() }
 
-            for (croppedPhoto in listPhotoFiles(dir = widgetDir)) {
+            val exportedPhotosCount: Int = listPhotoFiles(dir = widgetDir).count { croppedPhoto: File ->
                 copyFileIfExists(
                     source = croppedPhoto,
                     target = File(exportDir, croppedPhoto.name),
                 )
+            }
+
+            if (exportedPhotosCount == 0) {
+                Timber.d("No photos to export %s", mapOf("appWidgetId" to appWidgetId))
+                exportDir.deleteRecursively()
+                return@withContext false
             }
 
             for (originalPhoto in listPhotoFiles(dir = getOriginalPhotosDir(widgetDir))) {
@@ -913,6 +921,8 @@ class PhotoWidgetInternalFileStorage @Inject constructor(
                     copyFileIfExists(source = font, target = File(exportFontDir, font.name))
                 }
             }
+
+            true
         }
     }
 

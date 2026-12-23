@@ -63,7 +63,8 @@ class RestoreBackupUseCase @Inject constructor(
                     )
                 },
                 customFontPath = { fileName: String ->
-                    File(photosDir, "${PhotoWidgetInternalFileStorage.FONTS_DIR_NAME}/$fileName").path
+                    val extractedName: String = zipUtils.sanitizeFileName(fileName = fileName)
+                    File(photosDir, "${PhotoWidgetInternalFileStorage.FONTS_DIR_NAME}/$extractedName").path
                 },
             )
         }

@@ -109,6 +109,7 @@ object PhotoWidgetModule {
     fun json(): Json = Json {
         encodeDefaults = true
         explicitNulls = false
+        ignoreUnknownKeys = true
         namingStrategy = JsonNamingStrategy.SnakeCase
     }
 }
