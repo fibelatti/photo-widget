@@ -19,6 +19,7 @@ import com.fibelatti.photowidget.model.PhotoWidgetColors
 import com.fibelatti.photowidget.model.PhotoWidgetCustomAspectRatio
 import com.fibelatti.photowidget.model.getPhotoPath
 import com.fibelatti.photowidget.model.getPhotoVersion
+import com.fibelatti.photowidget.model.photoAspectRatio
 import com.fibelatti.photowidget.platform.PolygonalShapeTransformation
 import com.fibelatti.photowidget.platform.RoundedCornersTransformation
 
@@ -82,6 +83,7 @@ fun ShapedPhoto(
         },
         modifier = modifier.fillMaxSize(),
         constraintMode = AsyncPhotoViewer.BitmapSizeConstraintMode.DISPLAY,
+        cropAspectRatio = aspectRatio.photoAspectRatio(customAspectRatio = customAspectRatio),
         transformations = transformations,
         enterTransition = enterTransition,
     )

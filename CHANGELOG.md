@@ -5,6 +5,12 @@ All notable user-facing changes to this app will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+* Blurry photos on widgets that crop them to match the selected format
+
 ## [v1.51.0] - 2026-12-20
 [v1.51.0]: https://github.com/fibelatti/photo-widget/releases/tag/v1.51.0
 

@@ -3,6 +3,7 @@ package com.fibelatti.photowidget.platform
 import android.content.Context
 import android.graphics.Bitmap
 import coil3.size.Size
+import coil3.size.pxOrElse
 import coil3.transform.Transformation
 import com.fibelatti.photowidget.model.PhotoWidgetAspectRatio
 import com.fibelatti.photowidget.model.PhotoWidgetBorder
@@ -30,6 +31,7 @@ class PolygonalShapeTransformation(
             colors = colors,
             borderColor = border.resolveColor(context = context, colorPalette = { getColorPalette(input) }),
             borderPercent = border.borderPercent(),
+            maxDimension = size.maxDimension(),
         )
     }
 
@@ -57,6 +59,7 @@ class RoundedCornersTransformation(
             colors = colors,
             borderColor = border.resolveColor(context = context, colorPalette = { getColorPalette(input) }),
             borderPercent = border.borderPercent(),
+            maxDimension = size.maxDimension(),
         )
     }
 
@@ -64,3 +67,6 @@ class RoundedCornersTransformation(
 
     override fun hashCode(): Int = cacheKey.hashCode()
 }
+
+/** The largest side of the requested size, or null when the photo was requested in its original size. */
+private fun Size.maxDimension(): Int? = maxOf(width.pxOrElse { 0 }, height.pxOrElse { 0 }).takeIf { it > 0 }

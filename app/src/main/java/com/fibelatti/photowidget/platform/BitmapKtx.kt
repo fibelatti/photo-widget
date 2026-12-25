@@ -43,6 +43,13 @@ fun Bitmap.scaledToMaxDimension(maxDimension: Int): Bitmap {
     )
 }
 
+/**
+ * Returns a copy cropped to the aspect ratio, with its corners rounded by [radius] px.
+ *
+ * [maxDimension] caps the largest side of the result, the photo is scaled down as it is cropped.
+ * [radius] is relative to a result of that size, and is reduced proportionally when the photo is
+ * too small to reach it, so the corners look the same once displayed.
+ */
 fun Bitmap.withRoundedCorners(
     radius: Float,
     aspectRatio: PhotoWidgetAspectRatio = PhotoWidgetAspectRatio.ROUNDED_SQUARE,
@@ -50,16 +57,28 @@ fun Bitmap.withRoundedCorners(
     colors: PhotoWidgetColors = PhotoWidgetColors(),
     @ColorInt borderColor: Int? = null,
     @FloatRange(from = 0.0) borderPercent: Float = .0F,
+    maxDimension: Int? = null,
 ): Bitmap = withTransformation(
     aspectRatio = aspectRatio,
     customAspectRatio = customAspectRatio,
     colors = colors,
     borderColor = borderColor,
     borderPercent = borderPercent,
+    maxDimension = maxDimension,
 ) { canvas: Canvas, rect: Rect, paint: Paint ->
-    canvas.drawRoundRect(rect.toRectF(), radius, radius, paint)
+    val outputRadius: Float = if (maxDimension != null) {
+        radius * maxOf(rect.width(), rect.height()) / maxDimension
+    } else {
+        radius
+    }
+    canvas.drawRoundRect(rect.toRectF(), outputRadius, outputRadius, paint)
 }
 
+/**
+ * Returns a square copy cropped to the given shape.
+ *
+ * [maxDimension] caps the side of the result.
+ */
 fun Bitmap.withPolygonalShape(
     context: Context,
     shapeId: String,
@@ -67,12 +86,14 @@ fun Bitmap.withPolygonalShape(
     colors: PhotoWidgetColors = PhotoWidgetColors(),
     @ColorInt borderColor: Int? = null,
     @FloatRange(from = 0.0) borderPercent: Float = .0F,
+    maxDimension: Int? = null,
 ): Bitmap = withTransformation(
     aspectRatio = PhotoWidgetAspectRatio.SQUARE,
     customAspectRatio = PhotoWidgetCustomAspectRatio.DEFAULT,
     colors = colors,
     borderColor = borderColor,
     borderPercent = borderPercent,
+    maxDimension = maxDimension,
 ) { canvas: Canvas, rect: Rect, paint: Paint ->
     try {
         val path: Path = PhotoWidgetShapeBuilder.getShapePath(
@@ -109,14 +130,20 @@ private inline fun Bitmap.withTransformation(
     colors: PhotoWidgetColors,
     @ColorInt borderColor: Int?,
     @FloatRange(from = 0.0) borderPercent: Float,
+    maxDimension: Int?,
     body: (Canvas, Rect, Paint) -> Unit,
 ): Bitmap {
     val source: Rect = sourceRect(aspectRatio = aspectRatio, customAspectRatio = customAspectRatio)
+    val outputScale: Float = if (maxDimension != null) {
+        (maxDimension.toFloat() / maxOf(source.width(), source.height())).coerceAtMost(1f)
+    } else {
+        1f
+    }
     val destination = Rect(
         /* left = */ 0,
         /* top = */ 0,
-        /* right = */ source.width().coerceForAspectRatio(aspectRatio),
-        /* bottom = */ source.height().coerceForAspectRatio(aspectRatio),
+        /* right = */ source.width().scaledBy(outputScale).coerceForAspectRatio(aspectRatio),
+        /* bottom = */ source.height().scaledBy(outputScale).coerceForAspectRatio(aspectRatio),
     )
 
     val output: Bitmap = createBitmap(destination.width(), destination.height())
@@ -131,6 +158,7 @@ private inline fun Bitmap.withTransformation(
     body(canvas, destination, basePaint)
 
     val bitmapPaint: Paint = Paint(basePaint).apply {
+        isFilterBitmap = true
         xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
 
         val brightness = colors.brightness * 255 / 100
@@ -150,7 +178,7 @@ private inline fun Bitmap.withTransformation(
         setColorFilter(colorFilter)
     }
 
-    canvas.drawBitmap(this, source, destination, bitmapPaint)
+    drawDownscaled(canvas = canvas, source = source, destination = destination, paint = bitmapPaint)
 
     if (borderColor != null && borderPercent > 0) {
         val strokePaint = Paint(basePaint).apply {
@@ -163,6 +191,32 @@ private inline fun Bitmap.withTransformation(
     }
 
     return output
+}
+
+private fun Int.scaledBy(scale: Float): Int = (this * scale).roundToInt().coerceAtLeast(1)
+
+/**
+ * Draws [source] into [destination], halving the receiver bitmap until less than a 2x reduction
+ * is left.
+ *
+ * Bilinear filtering reads only the 4 pixels closest to each output pixel, so reducing a photo
+ * further than that in a single step skips pixels and leaves jagged edges.
+ */
+private fun Bitmap.drawDownscaled(canvas: Canvas, source: Rect, destination: Rect, paint: Paint) {
+    var bitmap: Bitmap = this
+    var bitmapSource: Rect = source
+
+    while (bitmapSource.width() >= destination.width() * 2 && bitmapSource.height() >= destination.height() * 2) {
+        val halved: Bitmap = createBitmap(bitmapSource.width() / 2, bitmapSource.height() / 2)
+        val halvedRect = Rect(0, 0, halved.width, halved.height)
+
+        Canvas(halved).drawBitmap(bitmap, bitmapSource, halvedRect, Paint(Paint.FILTER_BITMAP_FLAG))
+
+        bitmap = halved
+        bitmapSource = halvedRect
+    }
+
+    canvas.drawBitmap(bitmap, bitmapSource, destination, paint)
 }
 
 private fun Bitmap.sourceRect(

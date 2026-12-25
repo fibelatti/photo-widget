@@ -57,6 +57,7 @@ fun AsyncPhotoViewer(
     modifier: Modifier = Modifier,
     version: Long? = null,
     constraintMode: AsyncPhotoViewer.BitmapSizeConstraintMode = AsyncPhotoViewer.BitmapSizeConstraintMode.DISPLAY,
+    cropAspectRatio: Float? = null,
     transformations: List<Transformation> = emptyList(),
     enterTransition: EnterTransition = fadeIn(animationSpec = tween(220, delayMillis = 90))
         .plus(scaleIn(initialScale = 0.96f, animationSpec = tween(220, delayMillis = 90))),
@@ -88,7 +89,15 @@ fun AsyncPhotoViewer(
     }
     val transformationsKey: String = remember(transformations) { transformations.joinToString { it.cacheKey } }
 
-    LaunchedEffect(data, isLoading, version, constraintMode, maxBitmapDimension, transformationsKey) {
+    LaunchedEffect(
+        data,
+        isLoading,
+        version,
+        constraintMode,
+        maxBitmapDimension,
+        cropAspectRatio,
+        transformationsKey,
+    ) {
         if (localInspectionMode) return@LaunchedEffect
 
         // The viewport size is read here rather than in composition so that layout updating it
@@ -112,6 +121,7 @@ fun AsyncPhotoViewer(
                         decoder.decode(
                             data = data,
                             maxDimension = maxDimensionBucketed,
+                            cropAspectRatio = cropAspectRatio,
                             transformations = transformations,
                             version = version,
                         )?.asImageBitmap()?.let {

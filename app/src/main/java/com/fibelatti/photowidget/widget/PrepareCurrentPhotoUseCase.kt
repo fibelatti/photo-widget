@@ -13,6 +13,7 @@ import com.fibelatti.photowidget.model.bitmapByteCount
 import com.fibelatti.photowidget.model.borderPercent
 import com.fibelatti.photowidget.model.displayValue
 import com.fibelatti.photowidget.model.getPhotoPath
+import com.fibelatti.photowidget.model.photoAspectRatio
 import com.fibelatti.photowidget.model.resolve
 import com.fibelatti.photowidget.model.resolveColor
 import com.fibelatti.photowidget.platform.ColorPalette
@@ -74,19 +75,19 @@ class PrepareCurrentPhotoUseCase @Inject constructor(
             typeface = labelTypeface,
         )
 
-        // Every aspect ratio but FILL_WIDGET draws the photo fitted inside the widget, so the
-        // widget's own size is all the resolution it can show. FILL_WIDGET crops the photo to
-        // cover the widget and can scale it well past that, so it keeps the budget as its bound.
+        // Every aspect ratio but FILL_WIDGET draws the rendered photo fitted inside the widget, so
+        // the widget's own size is all the resolution it can show. FILL_WIDGET leaves it to the host
+        // to crop the photo to cover the widget and can scale it well past that, so it keeps the
+        // budget as its bound.
         val coerceToWidgetSize: Boolean = photoWidget.aspectRatio != PhotoWidgetAspectRatio.FILL_WIDGET
+        val maxDimension: Int = context.getMaxWidgetPhotoDimension(
+            appWidgetId = appWidgetId,
+            recoveryAttempt = recoveryAttempt,
+            labelBytes = labelBytes,
+            coerceToWidgetSize = coerceToWidgetSize,
+        )
 
         val sourceBitmap: Bitmap = try {
-            val maxDimension: Int = context.getMaxWidgetPhotoDimension(
-                appWidgetId = appWidgetId,
-                recoveryAttempt = recoveryAttempt,
-                labelBytes = labelBytes,
-                coerceToWidgetSize = coerceToWidgetSize,
-            )
-
             Timber.d(
                 "Creating widget bitmap %s",
                 mapOf("maxDimension" to maxDimension, "recoveryAttempt" to recoveryAttempt),
@@ -96,6 +97,8 @@ class PrepareCurrentPhotoUseCase @Inject constructor(
                 decoder.decode(
                     data = currentPhotoPath,
                     maxDimension = maxDimension,
+                    cropAspectRatio = photoWidget.aspectRatio
+                        .photoAspectRatio(customAspectRatio = photoWidget.customAspectRatio),
                     version = photoVersion,
                 ),
             )
@@ -124,6 +127,7 @@ class PrepareCurrentPhotoUseCase @Inject constructor(
                 colors = photoWidget.colors,
                 borderColor = borderColor,
                 borderPercent = borderPercent,
+                maxDimension = maxDimension,
             )
         } else {
             sourceBitmap.withRoundedCorners(
@@ -133,6 +137,7 @@ class PrepareCurrentPhotoUseCase @Inject constructor(
                 colors = photoWidget.colors,
                 borderColor = borderColor,
                 borderPercent = borderPercent,
+                maxDimension = maxDimension,
             )
         }
 
