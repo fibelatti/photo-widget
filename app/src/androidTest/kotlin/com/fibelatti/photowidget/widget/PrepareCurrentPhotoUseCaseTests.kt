@@ -121,7 +121,9 @@ class PrepareCurrentPhotoUseCaseTests {
         writePhoto(width = 2000, height = 1200)
         resizeWidget(sizeDp = 100)
 
-        val bitmap: Bitmap = prepareCurrentPhoto(photoWidget = photoWidget(aspectRatio = PhotoWidgetAspectRatio.FILL_WIDGET)).bitmap
+        val bitmap: Bitmap = prepareCurrentPhoto(
+            photoWidget = photoWidget(aspectRatio = PhotoWidgetAspectRatio.FILL_WIDGET),
+        ).bitmap
 
         assertThat(bitmap.width).isGreaterThan(dpToPx(100))
     }
