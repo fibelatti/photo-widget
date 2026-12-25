@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [v1.51.1] - 2026-12-25
+[v1.51.1]: https://github.com/fibelatti/photo-widget/releases/tag/v1.51.1
+
 ### Fixed
 
 * Blurry photos on widgets that crop them to match the selected format
+* Custom fonts were not restored correctly from backups
+* Backups no longer include widgets without any photos
 
 ## [v1.51.0] - 2026-12-20
 [v1.51.0]: https://github.com/fibelatti/photo-widget/releases/tag/v1.51.0

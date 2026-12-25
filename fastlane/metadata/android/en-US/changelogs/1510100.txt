@@ -1,0 +1,6 @@
+This version brings the following updates:
+
+* Fix blurry photos on widgets that crop them to match the selected format
+* Fix custom fonts not being restored correctly from backups
+
+Thanks for using the app!
