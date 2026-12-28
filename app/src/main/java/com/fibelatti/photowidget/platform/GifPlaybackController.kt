@@ -101,7 +101,7 @@ class GifPlaybackController @Inject constructor(
                     val (imageViewId: Int, _) = PhotoWidgetRemoteViewsBuilder.imageViewIdsFor(photoWidget.aspectRatio)
 
                     GifPlayback(
-                        frames = photoWidget.photos.mapNotNull { it.laucherUri },
+                        frames = photoWidget.photos.mapNotNull { it.launcherUri },
                         interval = photoWidget.gifInterval,
                         imageViewId = imageViewId,
                     )
