@@ -1,0 +1,5 @@
+This version brings the following updates:
+
+* Fix gifs not playing when using the Fill format
+
+Thanks for using the app!

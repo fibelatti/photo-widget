@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [v1.51.2] - 2026-12-28
+[v1.51.2]: https://github.com/fibelatti/photo-widget/releases/tag/v1.51.2
+
+### Fixed
+
+* Gifs not playing when using the Fill format
+
 ## [v1.51.1] - 2026-12-25
 [v1.51.1]: https://github.com/fibelatti/photo-widget/releases/tag/v1.51.1
 
