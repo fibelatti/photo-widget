@@ -10,6 +10,7 @@ import com.fibelatti.photowidget.model.GifFrames
 import com.fibelatti.photowidget.model.PhotoWidgetLoadStage
 import com.fibelatti.photowidget.model.PhotoWidgetSource
 import com.fibelatti.photowidget.widget.LoadPhotoWidgetUseCase
+import com.fibelatti.photowidget.widget.PhotoWidgetRemoteViewsBuilder
 import com.fibelatti.photowidget.widget.data.PhotoWidgetStorage
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.ConcurrentHashMap
@@ -93,28 +94,34 @@ class GifPlaybackController @Inject constructor(
 
     private fun getGifPlaybackJob(appWidgetId: Int, packageName: String): Job {
         return coroutineScope.launch {
-            val gifFlow: Flow<Pair<List<Uri>, Long>> = loadPhotoWidgetUseCase(appWidgetId = appWidgetId)
+            val gifFlow: Flow<GifPlayback> = loadPhotoWidgetUseCase(appWidgetId = appWidgetId)
                 .filter { it.loadStage >= PhotoWidgetLoadStage.CACHED_PHOTOS }
                 .take(1)
                 .map { photoWidget ->
-                    photoWidget.photos.mapNotNull { it.launcherUri } to photoWidget.gifInterval
+                    val (imageViewId: Int, _) = PhotoWidgetRemoteViewsBuilder.imageViewIdsFor(photoWidget.aspectRatio)
+
+                    GifPlayback(
+                        frames = photoWidget.photos.mapNotNull { it.laucherUri },
+                        interval = photoWidget.gifInterval,
+                        imageViewId = imageViewId,
+                    )
                 }
             val playbackFlow: Flow<Boolean> = playbackAllowed.map { dict ->
                 dict.getOrDefault(appWidgetId, false)
             }
 
             try {
-                combine(flow = gifFlow, flow2 = playbackFlow) { gif: Pair<List<Uri>, Long>, shouldPlay: Boolean ->
-                    Triple(gif.first, gif.second, shouldPlay)
-                }.collectLatest { (frames: List<Uri>, interval: Long, shouldPlay: Boolean) ->
-                    while (shouldPlay && frames.isNotEmpty()) {
-                        frames.forEach { frame: Uri ->
+                combine(flow = gifFlow, flow2 = playbackFlow) { gif: GifPlayback, shouldPlay: Boolean ->
+                    gif to shouldPlay
+                }.collectLatest { (gif: GifPlayback, shouldPlay: Boolean) ->
+                    while (shouldPlay && gif.frames.isNotEmpty()) {
+                        gif.frames.forEach { frame: Uri ->
                             val remoteViews = RemoteViews(packageName, R.layout.photo_widget)
-                            remoteViews.setImageViewUri(R.id.iv_widget, frame)
+                            remoteViews.setImageViewUri(gif.imageViewId, frame)
 
                             widgetManager.partiallyUpdateAppWidget(appWidgetId, remoteViews)
 
-                            delay(timeMillis = interval.coerceAtLeast(GifFrames.MIN_INTERVAL_MS))
+                            delay(timeMillis = gif.interval.coerceAtLeast(GifFrames.MIN_INTERVAL_MS))
                         }
                     }
                 }
@@ -130,6 +137,12 @@ class GifPlaybackController @Inject constructor(
             }
         }
     }
+
+    private data class GifPlayback(
+        val frames: List<Uri>,
+        val interval: Long,
+        val imageViewId: Int,
+    )
 
     private companion object {
 
